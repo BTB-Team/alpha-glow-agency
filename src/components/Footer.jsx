@@ -1,5 +1,7 @@
-import { Link, useParams } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useStore } from '../store/useStore';
+import db from '../../db.json';
 import fa from '../locales/fa.json';
 import en from '../locales/en.json';
 
@@ -8,25 +10,62 @@ import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
   const { lang } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const { theme } = useStore();
-  // تنظیم زبان پیش‌فرض روی انگلیسی (en)
+
   const currentLang = lang === 'fa' ? 'fa' : 'en';
   const isRTL = currentLang === 'fa';
   const t = currentLang === 'en' ? en : fa;
 
+  const getLocalized = (field) => {
+    if (!field) return '';
+    return typeof field === 'object' ? field[currentLang] || field.en || '' : field;
+  };
+
+  // هماهنگ کامل با لینک‌های منوی هدر
   const quickLinks = [
     { to: `/${currentLang}`, label: t.nav?.home || (isRTL ? 'صفحه اصلی' : 'Home') },
-    { to: `/${currentLang}/services`, label: t.nav?.services || (isRTL ? 'خدمات ما' : 'Services') },
-    { to: `/${currentLang}/about`, label: t.nav?.about || (isRTL ? 'درباره ما' : 'About Us') },
-    { to: `/${currentLang}/contact`, label: t.nav?.contact || (isRTL ? 'تماس با ما' : 'Contact Us') },
+    { to: `/${currentLang}/about`, label: t.nav?.about || (isRTL ? 'درباره ما' : 'About') },
+    { to: `/${currentLang}/services`, label: t.nav?.services || (isRTL ? 'خدمات' : 'Services') },
+    { to: `/${currentLang}/portfolio`, label: t.nav?.portfolio || (isRTL ? 'نمونه‌کارها' : 'Portfolio') },
+    {
+      to: `/${currentLang}#faq`,
+      label: t.nav?.faq || (isRTL ? 'سوالات متداول' : 'FAQ'),
+      isHomeFaq: true,
+    },
+    { to: `/${currentLang}/contact`, label: t.nav?.contact || (isRTL ? 'تماس با ما' : 'Contact') },
   ];
 
-  const services = [
-    { to: `/${currentLang}/services/branding`, label: isRTL ? 'طراحی هویت برند' : 'Brand Identity' },
-    { to: `/${currentLang}/services/web-development`, label: isRTL ? 'طراحی و توسعه وب' : 'Web Development' },
-    { to: `/${currentLang}/services/3d-design`, label: isRTL ? 'طراحی سه‌بعدی و موشن' : '3D & Motion' },
-    { to: `/${currentLang}/services/marketing`, label: isRTL ? 'دیجیتال مارکتینگ' : 'Digital Marketing' },
-  ];
+  // خواندن مستقیم خدمات از منبع واحد db.json
+  const services = useMemo(() => {
+    const list = Array.isArray(db?.services) ? [...db.services] : [];
+    list.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+    return list.map((srv) => ({
+      id: srv.id || srv.slug,
+      to: `/${currentLang}/services?category=${encodeURIComponent(srv.slug)}`,
+      label: getLocalized(srv.title),
+    }));
+  }, [currentLang]);
+
+  const handleFaqClick = (e, link) => {
+    if (!link.isHomeFaq) return;
+    e.preventDefault();
+    const homePath = `/${currentLang}`;
+    const isOnHome = location.pathname === homePath || location.pathname === `${homePath}/`;
+
+    if (isOnHome) {
+      if (location.hash !== '#faq') {
+        navigate(`${homePath}#faq`, { replace: true });
+      }
+      document.getElementById('faq')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    } else {
+      navigate(`${homePath}#faq`);
+    }
+  };
 
   // لینک‌های واقعی شبکه‌های اجتماعی آژانس
   const socialLinks = [
@@ -78,12 +117,66 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full pt-28 pb-12 bg-slate-50 dark:bg-[#030712]">
-      <div className="container-custom">
+    <footer className="relative w-full overflow-hidden pt-24 pb-12 bg-slate-50 dark:bg-[#030712] transition-colors duration-500">
+      {/* خط جداکننده نوری ظریف در مرز بالایی فوتر (قرینه هیرو) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-slate-300/70 dark:via-sky-400/20 to-transparent"
+      />
+
+      {/* پس‌زمینه نقطه‌ای برای لایت‌مود */}
+      <div
+        aria-hidden="true"
+        className="dark:hidden pointer-events-none absolute inset-0 opacity-85"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(30, 58, 138, 0.28) 1.35px, transparent 1.35px)',
+          backgroundSize: '28px 28px',
+          maskImage:
+            'radial-gradient(ellipse 80% 75% at 50% 52%, #000 45%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 80% 75% at 50% 52%, #000 45%, transparent 100%)',
+        }}
+      />
+
+      {/* گرادیان ملایم سرمه‌ای برند در پایین صفحه (لایت‌مود) برای برجسته کردن شیشه بدون افت خوانایی */}
+      <div
+        aria-hidden="true"
+        className="dark:hidden pointer-events-none absolute inset-x-0 bottom-0 h-56 z-0"
+        style={{
+          background:
+            'linear-gradient(0deg, rgba(33, 54, 104, 0.22) 0%, rgba(33, 54, 104, 0.1) 45%, rgba(33, 54, 104, 0) 100%)',
+        }}
+      />
+
+      {/* پس‌زمینه نقطه‌ای برای دارک‌مود */}
+      <div
+        aria-hidden="true"
+        className="hidden dark:block pointer-events-none absolute inset-0 opacity-55"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(56, 189, 248, 0.24) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+          maskImage:
+            'radial-gradient(ellipse 75% 70% at 50% 65%, #000 35%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 75% 70% at 50% 65%, #000 35%, transparent 100%)',
+        }}
+      />
+
+      {/* هاله‌های نوری پس‌زمینه (فقط در دارک‌مود — قرینه هیرو در پایین فوتر) */}
+      <div
+        aria-hidden="true"
+        className="hidden dark:block pointer-events-none absolute -bottom-28 left-1/2 -translate-x-1/2 w-[520px] sm:w-[760px] h-[300px] sm:h-[380px] rounded-full blur-[110px] bg-sky-500/18"
+      />
+      <div
+        aria-hidden="true"
+        className="hidden dark:block pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-[320px] sm:w-[460px] h-[180px] rounded-full blur-[95px] bg-blue-700/20"
+      />
+
+      <div className="container-custom relative z-10">
         {/* بدنه فوتر با استایل شیشه‌ای کریستالی هماهنگ با هدر */}
-        {/*  rounded-[2.5rem]  */}
         <div className="alpha-glass-bar p-8 md:p-12 transition-colors duration-300">
-          
           {/* ستون‌های فوتر */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-10 border-b border-[#213668]/15 dark:border-white/10">
             {/* معرفی برند و لوگو */}
@@ -101,7 +194,7 @@ export default function Footer() {
               <p className="font-body text-xs md:text-sm text-[#213668]/85 dark:text-slate-300 leading-relaxed">
                 {t.footer?.slogan}
               </p>
-                
+
               {/* شبکه‌های اجتماعی با دکمه‌های شیشه‌ای */}
               <div className="flex items-center gap-2 mt-2 flex-wrap">
                 {socialLinks.map((social) => (
@@ -129,9 +222,13 @@ export default function Footer() {
                   <li key={link.to}>
                     <Link
                       to={link.to}
+                      onClick={(e) => handleFaqClick(e, link)}
                       className="group flex items-center gap-1.5 text-xs md:text-sm font-medium text-[#213668]/80 dark:text-slate-300 hover:text-[#213668] dark:hover:text-white transition-colors"
                     >
-                      <ArrowUpRight size={14} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all rtl:rotate-90" />
+                      <ArrowUpRight
+                        size={14}
+                        className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all rtl:rotate-90"
+                      />
                       <span>{link.label}</span>
                     </Link>
                   </li>
@@ -146,12 +243,15 @@ export default function Footer() {
               </h3>
               <ul className="flex flex-col gap-2.5">
                 {services.map((item) => (
-                  <li key={item.to}>
+                  <li key={item.id}>
                     <Link
                       to={item.to}
                       className="group flex items-center gap-1.5 text-xs md:text-sm font-medium text-[#213668]/80 dark:text-slate-300 hover:text-[#213668] dark:hover:text-white transition-colors"
                     >
-                      <ArrowUpRight size={14} className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all rtl:rotate-90" />
+                      <ArrowUpRight
+                        size={14}
+                        className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all rtl:rotate-90"
+                      />
                       <span>{item.label}</span>
                     </Link>
                   </li>
@@ -171,28 +271,33 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Mail size={16} className="text-[#213668] dark:text-blue-400 shrink-0" />
-                  <a href="mailto:alphaglowagency@gmail.com" className="hover:underline text-[#213668] dark:text-slate-200">
+                  <a
+                    href="mailto:alphaglowagency@gmail.com"
+                    className="hover:underline text-[#213668] dark:text-slate-200"
+                  >
                     alphaglowagency@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone size={16} className="text-[#213668] dark:text-blue-400 shrink-0" />
-                  <a href="tel:0794300565" className="hover:underline text-[#213668] dark:text-slate-200 dir-ltr">
+                  <a
+                    href="tel:0794300565"
+                    className="hover:underline text-[#213668] dark:text-slate-200 dir-ltr"
+                  >
                     0794300565
                   </a>
                 </div>
               </div>
             </div>
-
           </div>
 
           {/* کپی‌رایت پایین فوتر */}
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs font-semibold text-[#213668]/75 dark:text-slate-400">
             <p className="text-center sm:text-start">
-              © {new Date().getFullYear()} Alpha Glow Agency. {t.footer?.rights || (isRTL ? 'تمامی حقوق محفوظ است.' : 'All rights reserved.')}
+              © {new Date().getFullYear()} Alpha Glow Agency.{' '}
+              {t.footer?.rights || (isRTL ? 'تمامی حقوق محفوظ است.' : 'All rights reserved.')}
             </p>
           </div>
-
         </div>
       </div>
     </footer>

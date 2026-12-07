@@ -496,7 +496,7 @@ export default function Header() {
             <img
               src={`${import.meta.env.BASE_URL}logo-white.svg`}
               alt="Alpha Glow Agency"
-              className="h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-200 contrast-200"
+              className="h-10 md:h-12 lg:h-14 md:-my-1 lg:-my-2 w-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-200 contrast-200"
               onError={(e) => {
                 e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg`;
               }}
