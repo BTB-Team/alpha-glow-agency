@@ -167,7 +167,7 @@ export default function ContactSimpleForm() {
               </h3>
               <p className="text-sm text-slate-600 dark:text-white/85 max-w-md leading-relaxed">
                 {isRTL
-                  ? 'سپاس از تماس شما. تیم پشتیبانی آلفا گلو در کوتاه‌ترین زمان پاسخگوی شما خواهد بود.'
+                  ? 'سپاس از تماس شما. تیم پشتیبانی الفاگلو در کوتاه‌ترین زمان پاسخگوی شما خواهد بود.'
                   : 'Thank you for reaching out. Our support team will get back to you shortly.'}
               </p>
               <button

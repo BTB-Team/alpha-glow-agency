@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import gsap from 'gsap';
-import { HelpCircle, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { HelpCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import db from '../../db.json';
 import fa from '../locales/fa.json';
 import en from '../locales/en.json';
@@ -13,8 +13,8 @@ export const FAQ_LIMITS = {
 };
 
 /* آیکون اختصاصی پلک و مژه:
-   - حالت بسته (پاسخ پنهان): پلک بسته همراه با مژه‌ها
-   - حالت باز (پاسخ نمایان): چشم باز */
+- حالت بسته (پاسخ پنهان): پلک بسته همراه با مژه‌ها
+- حالت باز (پاسخ نمایان): چشم باز */
 function EyelidToggleIcon({ isOpen }) {
   return (
     <span className="relative w-5 h-5 flex items-center justify-center">
@@ -61,23 +61,16 @@ function EyelidToggleIcon({ isOpen }) {
 }
 
 function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
   const question = getLocalized(item.question);
   const answer = getLocalized(item.answer);
   const panelId = `faq-panel-${item.id}`;
 
   return (
     <div
-      onMouseMove={handleMouseMove}
-      className={`faq-item-card alpha-glass-bar rounded-[24px] overflow-hidden transition-all duration-300 ${
+      className={`faq-item-card alpha-glass-control !rounded-2xl overflow-hidden backdrop-blur-md transition-colors duration-300 ${
         isOpen
-          ? 'bg-white/95 dark:bg-[#091229]/90 shadow-[0_20px_50px_-16px_rgba(23,37,84,0.18)] dark:shadow-[0_24px_60px_-16px_rgba(14,165,233,0.22)]'
-          : 'bg-white/80 dark:bg-[#091229]/70'
+          ? 'bg-white dark:bg-white/[0.09] !border !border-[#0c1836]/30 dark:!border-white/30'
+          : 'bg-white/75 hover:bg-white/95 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] !border !border-[#0c1836]/15 dark:!border-white/15'
       }`}
     >
       <button
@@ -91,13 +84,13 @@ function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
           <span
             className={`shrink-0 text-xs sm:text-sm font-black tracking-[0.18em] pt-1 sm:pt-0 transition-colors ${
               isOpen
-                ? 'text-blue-900 dark:text-sky-400'
-                : 'text-slate-400 dark:text-slate-500'
+                ? 'text-[#0c1836] dark:text-white'
+                : 'text-[#0c1836]/40 dark:text-white/40'
             }`}
           >
             {String(index + 1).padStart(2, '0')}
           </span>
-          <h3 className="font-body font-bold text-slate-950 dark:text-white leading-snug">
+          <h3 className="font-body font-bold text-[#0c1836] dark:text-white leading-snug">
             {question}
           </h3>
         </div>
@@ -106,8 +99,8 @@ function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
           aria-hidden="true"
           className={`w-10 h-10 rounded-full shrink-0 flex items-center justify-center border transition-all duration-300 ${
             isOpen
-              ? 'bg-blue-950 text-white border-blue-950 dark:bg-sky-400 dark:text-slate-950 dark:border-sky-400 shadow-sm'
-              : 'bg-slate-100/90 text-slate-700 border-slate-300/80 dark:bg-white/8 dark:text-slate-200 dark:border-white/15'
+              ? 'bg-[#0c1836] text-white border-[#0c1836] dark:bg-white dark:text-[#0c1836] dark:border-white'
+              : 'bg-[#0c1836]/[0.05] text-[#0c1836] border-[#0c1836]/15 dark:bg-white/[0.06] dark:text-white/80 dark:border-white/15'
           }`}
         >
           <EyelidToggleIcon isOpen={isOpen} />
@@ -123,7 +116,7 @@ function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
       >
         <div className="overflow-hidden">
           <div className="px-5 sm:px-6 pb-6 pt-0 sm:ps-[62px]">
-            <div className="pt-3.5 border-t border-slate-200/80 dark:border-white/10">
+            <div className="pt-3.5 border-t border-[#0c1836]/10 dark:border-white/10">
               <p className="font-body text-slate-600 dark:text-slate-300 leading-relaxed">
                 {answer}
               </p>
@@ -235,24 +228,18 @@ export default function FAQSection({ activeService = null, id }) {
     ? services.find((s) => s.slug === activeService)
     : null;
   const serviceTitle = getLocalized(activeServiceObj?.title);
-  const ActionArrow = isRTL ? ArrowUpLeft : ArrowUpRight;
-
-  const handleSupportMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
+  const ArrowDir = isRTL ? ArrowLeft : ArrowRight;
 
   return (
     <section
       id={resolvedId}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 overflow-hidden bg-slate-100 dark:bg-[#030712] border-t border-slate-200/80 dark:border-white/10 transition-colors duration-500 scroll-mt-24"
+      className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 scroll-mt-24"
     >
-      {/* هاله نوری مرکزی پس‌زمینه */}
+      {/* هاله نوری بسیار ملایم هم‌رنگ پالت سرمه‌ای */}
       <div
         aria-hidden="true"
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-blue-500/8 dark:bg-sky-500/10 blur-[140px] pointer-events-none"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-[#213668]/6 dark:bg-[#213668]/25 blur-[140px] pointer-events-none"
       />
 
       <div className="container-custom max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
@@ -260,17 +247,21 @@ export default function FAQSection({ activeService = null, id }) {
         <div className="flex flex-col items-center text-center mb-10 md:mb-14">
           <div className="flex items-center gap-4 mb-3">
             <span className="w-10 md:w-14 h-[1.5px] bg-gradient-to-r from-transparent via-blue-500 to-sky-400" />
-            <span className="text-xs md:text-sm font-bold tracking-[0.24em] uppercase text-blue-900 dark:text-sky-300">
+            <span
+              className={`text-xs md:text-sm font-bold uppercase text-blue-900 dark:text-sky-300 font-body ${
+                isRTL ? 'tracking-[0.12em]' : 'tracking-[0.24em]'
+              }`}
+            >
               {tf.badge}
             </span>
             <span className="w-10 md:w-14 h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-sky-400" />
           </div>
 
-          <h2 className="font-heading font-black tracking-tight text-slate-950 dark:text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-[#0c1836] dark:text-white mb-4">
             {isServiceMode && serviceTitle ? (
               <>
                 <span>{tf.serviceTitlePrefix}</span>
-                <span className="bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
+                <span className="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
                   {serviceTitle}
                 </span>
                 {tf.serviceTitleSuffix && <span>{tf.serviceTitleSuffix}</span>}
@@ -278,14 +269,14 @@ export default function FAQSection({ activeService = null, id }) {
             ) : (
               <>
                 <span>{tf.titlePart1}</span>
-                <span className="bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
+                <span className="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
                   {tf.titleHighlight}
                 </span>
               </>
             )}
           </h2>
 
-          <p className="font-body text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="font-body text-slate-600 dark:text-slate-300 max-w-2xl">
             {tf.subtitle}
           </p>
         </div>
@@ -297,17 +288,17 @@ export default function FAQSection({ activeService = null, id }) {
               const isActive = selectedFilter === tab.key;
               return (
                 <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setSelectedFilter(tab.key)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-blue-950 text-white border-blue-950 dark:bg-sky-400 dark:text-slate-950 dark:border-sky-400 shadow-sm'
-                      : 'bg-white/80 hover:bg-white text-slate-700 border-slate-300/80 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 dark:border-white/15'
-                  }`}
-                >
-                  {tab.label}
-                </button>
+                key={tab.key}
+                type="button"
+                onClick={() => setSelectedFilter(tab.key)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold font-body border transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? 'bg-[#0c1836] hover:bg-[#172b5c] text-white border-[#0c1836] dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] dark:border-white shadow-sm'
+                    : 'alpha-glass-control bg-white/80 hover:!bg-[#0c1836] text-[#0c1836]/80 hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.06] dark:hover:!bg-white dark:text-white/80 dark:hover:text-[#0c1836] dark:!border-white/15 dark:hover:!border-white'
+                }`}
+              >
+                {tab.label}
+              </button>
               );
             })}
           </div>
@@ -329,20 +320,17 @@ export default function FAQSection({ activeService = null, id }) {
           ))}
         </div>
 
-        {/* کادر دعوت به تماس با لینک مستقیم به فرم صفحه تماس */}
-        <div
-          onMouseMove={handleSupportMouseMove}
-          className="alpha-glass-bar mt-10 md:mt-12 rounded-[26px] p-5 sm:p-6 bg-white/85 dark:bg-[#091229]/80 overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-5"
-        >
+        {/* کادر دعوت به تماس با گلس عمومی و گوشه‌های متعادل */}
+        <div className="alpha-glass-control !rounded-2xl mt-10 md:mt-12 p-5 sm:p-6 bg-white/80 dark:bg-white/[0.05] !border !border-[#0c1836]/15 dark:!border-white/15 backdrop-blur-md overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="relative z-10 flex items-center gap-3.5 text-center sm:text-start">
-            <div className="hidden sm:flex w-11 h-11 rounded-2xl bg-blue-950/6 dark:bg-sky-400/12 border border-blue-950/10 dark:border-sky-400/25 items-center justify-center text-blue-950 dark:text-sky-400 shrink-0">
-              <HelpCircle size={21} />
+            <div className="hidden sm:flex w-11 h-11 rounded-xl bg-[#0c1836]/[0.06] dark:bg-white/[0.08] border border-[#0c1836]/12 dark:border-white/15 items-center justify-center text-[#0c1836] dark:text-white shrink-0">
+              <HelpCircle size={20} />
             </div>
             <div>
-              <span className="block font-body font-bold text-slate-950 dark:text-white">
+              <span className="block font-body font-bold text-[#0c1836] dark:text-white">
                 {tf.support?.title}
               </span>
-              <span className="block text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+              <span className="block text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                 {tf.support?.description}
               </span>
             </div>
@@ -350,12 +338,12 @@ export default function FAQSection({ activeService = null, id }) {
 
           <Link
             to={`/${currentLang}/contact#contact-form`}
-            className="relative z-10 group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-950 hover:bg-blue-900 text-white dark:bg-sky-400 dark:hover:bg-sky-300 dark:text-slate-950 text-xs sm:text-sm font-bold shadow-md transition-all duration-300 hover:-translate-y-0.5"
+            className="alpha-glass-control relative z-10 group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold font-body bg-white/85 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/45 hover:!border-[#0c1836] dark:bg-white/15 dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/35 dark:hover:!border-white backdrop-blur-xl transition-all duration-300 hover:scale-[1.03]"
           >
             <span>{tf.support?.button}</span>
-            <ActionArrow
+            <ArrowDir
               size={16}
-              className="transition-transform duration-300 group-hover:-translate-y-0.5"
+              className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
             />
           </Link>
         </div>

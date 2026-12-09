@@ -533,11 +533,11 @@
       ],
       "title": {
         "en": "Alpha Glow Website",
-        "fa": "وب‌سایت آژانس آلفا گلو"
+        "fa": "وب‌سایت آژانس الفاگلو"
       },
       "client": {
         "en": "Alpha Glow Agency",
-        "fa": "آژانس دیجیتال آلفا گلو"
+        "fa": "آژانس دیجیتال الفاگلو"
       },
       "shortDescription": {
         "en": "Modern glassmorphic agency platform with 3D visual depth.",
@@ -545,7 +545,7 @@
       },
       "fullDescription": {
         "en": "Designed and developed the official bilingual web platform for Alpha Glow Agency featuring custom 3D glassmorphism, interactive GSAP animations, and high-speed performance.",
-        "fa": "طراحی و توسعه وب‌سایت رسمی و دوزبانه آژانس آلفا گلو با رابط کاربری شیشه‌ای (Glassmorphism)، انیمیشن‌های تعاملی و سرعت بارگذاری بالا."
+        "fa": "طراحی و توسعه وب‌سایت رسمی و دوزبانه آژانس الفاگلو با رابط کاربری شیشه‌ای (Glassmorphism)، انیمیشن‌های تعاملی و سرعت بارگذاری بالا."
       },
       "testimonials": [
         {
@@ -587,7 +587,7 @@
       },
       "fullDescription": {
         "en": "Developed the complete visual identity, stage backdrops, badges, and promotional branding for the CMX & Alpha Glow creative partnership.",
-        "fa": "طراحی هویت بصری، استندها، بج‌های شناسایی و اقلام تبلیغاتی در قالب همکاری خلاقانه CMX و آلفا گلو."
+        "fa": "طراحی هویت بصری، استندها، بج‌های شناسایی و اقلام تبلیغاتی در قالب همکاری خلاقانه CMX و الفاگلو."
       },
       "testimonials": [
         {
@@ -595,7 +595,7 @@
           "name": { "fa": "دکتر پارسا", "en": "Dr. Parsa" },
           "role": { "fa": "برگزارکننده رویداد CMX", "en": "Event Director at CMX" },
           "comment": {
-            "fa": "ترکیب هنر و استراتژی در آلفا گلو دقیقاً همان چیزی بود که برای یکپارچگی بصری رویداد نیاز داشتیم.",
+            "fa": "ترکیب هنر و استراتژی در الفاگلو دقیقاً همان چیزی بود که برای یکپارچگی بصری رویداد نیاز داشتیم.",
             "en": "The blend of art and strategy at Alpha Glow was exactly what we needed for a cohesive event identity."
           },
           "avatar": "",
@@ -663,7 +663,7 @@
       },
       "client": {
         "en": "Alpha Glow Custom Series",
-        "fa": "سفارشات اختصاصی آلفا گلو"
+        "fa": "سفارشات اختصاصی الفاگلو"
       },
       "shortDescription": {
         "en": "Eye-catching die-cut sticker and QR label graphics.",
@@ -875,7 +875,7 @@
     "mainImage": "banner/corporate-banner-main..webp",
     "floatImage": "banner/corporate-banner-float.webp",
     "title": {
-      "fa": "پیشنهاد ویژه آلفا گلو",
+      "fa": "پیشنهاد ویژه الفاگلو",
       "en": "Alpha Glow Speial Offer"
     },
     "subtitle": {
@@ -902,7 +902,7 @@
       "en": "digital masterpiece"
     },
     "subtitle": {
-      "fa": "تیم آلفا گلو آماده است تا از مرحله استراتژی و هویت بصری تا پیاده‌سازی وب و سه‌بعدی در کنار برند شما باشد.",
+      "fa": "تیم الفاگلو آماده است تا از مرحله استراتژی و هویت بصری تا پیاده‌سازی وب و سه‌بعدی در کنار برند شما باشد.",
       "en": "From brand identity and strategy to modern web development and interactive 3D experiences, we are ready to elevate your brand."
     },
     "primaryBtnText": {
@@ -975,7 +975,7 @@
           "📌 | از طراحی تا چاپ | ارسال سفارش به سراسر جهان"
         ],
         "en": [
-          "⚡ | \"Alpha Glow\" Where Brands Shine",
+          "⚡ | \"Alpha Glow\" Where Brands Start to Glow",
           "AF | Digital Agency in Afghanistan",
           "📌 | From Design to Print | Worldwide Delivery"
         ]
@@ -1002,7 +1002,7 @@
         "en": "Alpha Glow Agency"
       },
       "subtitle": {
-        "fa": "کانال رسمی تلگرام آلفا گلو",
+        "fa": "کانال رسمی تلگرام الفاگلو",
         "en": "Official Telegram Channel"
       },
       "stats": [
@@ -1017,7 +1017,7 @@
           "📩 | ثبت سفارش از طریق واتساپ و تلگرام"
         ],
         "en": [
-          "⚡ | \"Alpha Glow\" Where Brands Shine",
+          "⚡ | \"Alpha Glow\" Where Brands Start to Glow",
           "AF | Premier Digital Agency in Afghanistan",
           "📩 | Direct project orders via WhatsApp & Telegram"
         ]
@@ -1055,7 +1055,7 @@
       "bio": {
         "fa": [
           "آژانس خلاقیت در افغانستان برای طراحی وبسایت، برندینگ، گرافیک و چاپ",
-          "📍 کابل | شبکه رسمی ارتباطات حرفه‌ای و سازمانی آلفا گلو"
+          "📍 کابل | شبکه رسمی ارتباطات حرفه‌ای و سازمانی الفاگلو"
         ],
         "en": [
           "A creative agency in Afghanistan for design Website, Branding, Graphic and printing",
@@ -1134,7 +1134,7 @@
       ],
       "bio": {
         "fa": [
-          "💬 ارتباط مستقیم و سریع با تیم مدیریت پروژه آلفا گلو",
+          "💬 ارتباط مستقیم و سریع با تیم مدیریت پروژه الفاگلو",
           "🚀 استعلام قیمت، مشاوره رایگان و پیگیری لحظه‌ای سفارش‌ها",
           "📦 پذیرش سفارش‌های طراحی، وب و چاپ از سراسر جهان"
         ],

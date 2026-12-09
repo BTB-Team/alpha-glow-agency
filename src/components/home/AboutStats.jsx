@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Briefcase, Layers, Users, Calendar } from 'lucide-react';
 import db from '../../../db.json';
@@ -11,45 +12,142 @@ const iconMap = {
   Calendar,
 };
 
+// تفکیک عدد از پیشوند و پسوند (مثلاً "+150" یا "98%" یا "5+")
+const parseStatValue = (raw) => {
+  const str = String(raw ?? '').trim();
+  const match = str.match(/^([^0-9.]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+  if (!match) {
+    return { prefix: '', target: 0, decimals: 0, suffix: str, isNumeric: false };
+  }
+  const numStr = match[2];
+  const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+  return {
+    prefix: match[1] || '',
+    target: parseFloat(numStr),
+    decimals,
+    suffix: match[3] || '',
+    isNumeric: true,
+  };
+};
+
+function AnimatedCounter({ value, shouldStart, duration = 1600 }) {
+  const parsed = parseStatValue(value);
+  const [display, setDisplay] = useState(parsed.isNumeric ? 0 : value);
+
+  useEffect(() => {
+    if (!parsed.isNumeric || !shouldStart) return;
+
+    let rafId = null;
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      // منحنی نرم (Ease-Out Cubic) برای کند شدن لطیف در انتهای شمارش
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = parsed.target * eased;
+
+      setDisplay(
+        parsed.decimals > 0
+          ? current.toFixed(parsed.decimals)
+          : Math.round(current)
+      );
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [shouldStart, parsed.target, parsed.decimals, parsed.isNumeric, duration]);
+
+  if (!parsed.isNumeric) return <>{value}</>;
+
+  return (
+    <>
+      {parsed.prefix}
+      {display}
+      {parsed.suffix}
+    </>
+  );
+}
+
 export default function AboutStats() {
   const { lang } = useParams();
   const currentLang = lang === 'fa' ? 'fa' : 'en';
+  const isRTL = currentLang === 'fa';
   const t = currentLang === 'en' ? en : fa;
 
   const stats = db?.about?.stats || [];
+  const sectionRef = useRef(null);
+  const [hasEntered, setHasEntered] = useState(false);
+
+  // شروع شمارش فقط زمانی که سکشن وارد دید کاربر شود
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!stats.length) return null;
 
   return (
-    /* grid-cols-2 برای حفظ چیدمان دو ستونه در موبایل و lg:grid-cols-4 برای دسکتاپ */
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 w-full mt-12 md:mt-16">
-      {stats.map((stat) => {
-        const StatIcon = iconMap[stat.icon] || Briefcase;
-        const label = t.homeAbout?.stats?.[stat.id];
+    <section
+      ref={sectionRef}
+      dir={isRTL ? 'rtl' : 'ltr'}
+      className="relative w-full py-10 sm:py-14 md:py-16 overflow-hidden select-none bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500"
+    >
+      <div className="container-custom relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          {stats.map((stat, idx) => {
+            const StatIcon = iconMap[stat.icon] || Briefcase;
+            const label = t.homeAbout?.stats?.[stat.id];
 
-        return (
-          <div
-            key={stat.id}
-            className="alpha-glass-control alpha-bottom-lamp group rounded-2xl px-3.5 py-3.5 sm:px-5 sm:py-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-2.5 sm:gap-4 cursor-pointer"
-          >
-            {/* عدد و عنوان */}
-            <div className="relative z-10 flex flex-col items-start text-start min-w-0">
-              <span
-                dir="ltr"
-                className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent leading-none mb-1 sm:mb-1.5"
+            return (
+              <div
+                key={stat.id}
+                className="alpha-glass-control alpha-bottom-lamp group rounded-2xl px-4 py-4 sm:px-5 sm:py-5 bg-white/80 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.11] !border !border-[#0c1836]/15 hover:!border-[#0c1836]/40 dark:!border-white/15 dark:hover:!border-white/35 shadow-[0_8px_24px_rgba(12,24,54,0.06)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-2.5 sm:gap-4"
               >
-                {stat.value}
-              </span>
-              <span className="text-[11px] sm:text-xs md:text-sm font-bold font-body text-slate-700 dark:text-slate-200 group-hover:text-blue-950 dark:group-hover:text-white transition-colors duration-300 leading-snug">
-                {label}
-              </span>
-            </div>
+                {/* عدد بالارونده و عنوان */}
+                <div className="relative z-10 flex flex-col items-start text-start min-w-0">
+                  <span
+                    dir="ltr"
+                    className="text-2xl sm:text-3xl md:text-4xl font-black font-heading tracking-tight bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent leading-none mb-1.5 tabular-nums"
+                  >
+                    <AnimatedCounter
+                      value={stat.value}
+                      shouldStart={hasEntered}
+                      duration={1500 + idx * 180}
+                    />
+                  </span>
+                  <span className="text-[11px] sm:text-xs md:text-sm font-bold font-body text-[#0c1836]/80 dark:text-slate-200 group-hover:text-[#0c1836] dark:group-hover:text-white transition-colors duration-300 leading-snug">
+                    {label}
+                  </span>
+                </div>
 
-            {/* آیکن هماهنگ با استایل شیشه‌ای */}
-            <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-xl alpha-glass-control flex items-center justify-center text-blue-800 dark:text-sky-300 shrink-0 transition-transform duration-300 group-hover:scale-105">
-              <StatIcon className="w-4 h-4 sm:w-[19px] sm:h-[19px]" strokeWidth={1.8} />
-            </div>
-          </div>
-        );
-      })}
-    </div>
+                {/* آیکن شیشه‌ای */}
+                <div className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-xl alpha-glass-control bg-[#0c1836]/[0.05] dark:bg-white/[0.08] !border !border-[#0c1836]/12 dark:!border-white/15 flex items-center justify-center text-[#0c1836] dark:text-sky-300 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                  <StatIcon className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.8} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

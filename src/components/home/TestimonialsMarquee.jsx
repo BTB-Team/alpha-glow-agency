@@ -51,7 +51,7 @@ export default function TestimonialsMarquee() {
             </span>
           </h2>
           <p className="font-body text-slate-600 dark:text-slate-400 max-w-lg text-sm md:text-base">
-            {t.homeTestimonials?.subtitle || (isRTL ? 'تجربه همکاری با آلفا گلو از زبان برندها' : 'Real feedback from our valued partners.')}
+            {t.homeTestimonials?.subtitle || (isRTL ? 'تجربه همکاری با الفاگلو از زبان برندها' : 'Real feedback from our valued partners.')}
           </p>
         </div>
       </div>
