@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
+import { useStore } from '../store/useStore';
 
 export default function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
   const [fadeOut, setFadeOut] = useState(false);
+  const setAppReady = useStore((state) => state.setAppReady);
 
   useEffect(() => {
     // زمان کل نمایش پرلودر (۹.۵ ثانیه تا حرکت کاملاً آرام و باوقار کامل انجام شود)
     const timer = setTimeout(() => {
       setFadeOut(true); // شروع افکت محو شدن نرم
+      setAppReady(true); // اعلام شروع انیمیشن هیرو
       const removeTimer = setTimeout(() => {
         setIsLoading(false);
       }, 200);
@@ -15,7 +18,7 @@ export default function Preloader() {
     }, 9000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [setAppReady]);
 
   if (!isLoading) return null;
 

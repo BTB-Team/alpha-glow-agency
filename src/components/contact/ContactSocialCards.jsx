@@ -50,7 +50,7 @@ export default function ContactSocialCards() {
           <div className="flex items-center gap-4 mb-3">
             <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-r from-transparent via-blue-500 to-sky-400" />
             <span className="text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-blue-900 dark:text-sky-300 font-body">
-              {isRTL ? 'شبکه‌های اجتماعی آلفا گلو' : 'OFFICIAL SOCIAL PROFILES'}
+              {isRTL ? 'شبکه‌های اجتماعی الفاگلو' : 'OFFICIAL SOCIAL PROFILES'}
             </span>
             <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-sky-400" />
           </div>
@@ -58,7 +58,7 @@ export default function ContactSocialCards() {
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-slate-900 dark:text-white">
             <span>{isRTL ? 'ارتباط مستقیم با ' : 'Connect With '}</span>
             <span className="bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
-              {isRTL ? 'آلفا گلو' : 'Alpha Glow'}
+              {isRTL ? 'الفاگلو' : 'Alpha Glow'}
             </span>
           </h2>
         </div>

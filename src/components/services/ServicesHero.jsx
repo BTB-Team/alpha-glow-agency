@@ -32,7 +32,7 @@ export const resolveServiceImage = (imgName) => {
   return `/images/services/${imgName}`;
 };
 
-// پالت عمیق و هماهنگ با هویت رنگی برند آلفا گلو (سورمه‌ای، کبالت، اقیانوسی و نیلی)
+// پالت عمیق و هماهنگ با هویت رنگی برند الفاگلو (سورمه‌ای، کبالت، اقیانوسی و نیلی)
 const SERVICE_SCENES = {
   'website-design': {
     sphereMain:
@@ -108,7 +108,7 @@ const SERVICE_SCENES = {
   },
 };
 
-/* حلقه سه‌بعدی (Torus) با عمق و نورپردازی متناسب با تم آلفا گلو */
+/* حلقه سه‌بعدی (Torus) با عمق و نورپردازی متناسب با تم الفاگلو */
 function TorusRing3D({ id, stops, className = '' }) {
   return (
     <svg
@@ -338,7 +338,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      aria-label={isRTL ? 'معرفی خدمات آلفا گلو' : 'Alpha Glow Services Hero'}
+      aria-label={isRTL ? 'معرفی خدمات الفاگلو' : 'Alpha Glow Services Hero'}
       className="relative w-full min-h-[100svh] lg:h-[100svh] lg:min-h-[740px] lg:max-h-[980px] overflow-hidden flex items-center justify-center pt-28 pb-10 sm:pt-32 sm:pb-12 px-4 sm:px-8 lg:px-12 bg-gradient-to-br from-[#c9dcf0] via-[#dbe8f6] to-[#bdd2ea] dark:from-[#030714] dark:via-[#081229] dark:to-[#040a1a] transition-colors duration-700 select-none"
     >
       {/* نوار عمق بسیار لطیف در بالای صفحه برای جلوه بهتر هدر شیشه‌ای سفید در حالت روشن */}
@@ -486,7 +486,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-blue-800 dark:bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.9)]" />
             <span className="font-body !text-[12px] sm:!text-[13px] font-bold tracking-[0.26em] uppercase text-black dark:text-white/85">
-              {isRTL ? 'خدمات آلفا گلو' : 'ALPHA GLOW SERVICES'}
+              {isRTL ? 'خدمات الفاگلو' : 'ALPHA GLOW SERVICES'}
             </span>
           </div>
 

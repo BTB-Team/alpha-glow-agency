@@ -393,7 +393,7 @@ export default function ProjectRequestModal({ isOpen: controlledOpen, onClose, d
         <div className="alpha-form-header">
           <div>
             <span className="alpha-form-eyebrow">
-              {isRTL ? 'شروع همکاری با آلفا گلو' : 'START YOUR PROJECT'}
+              {isRTL ? 'شروع همکاری با الفاگلو' : 'START YOUR PROJECT'}
             </span>
             <h3 className="alpha-form-title">
               {isRTL ? 'ثبت درخواست پروژه جدید' : 'Submit Project Request'}
@@ -455,7 +455,7 @@ export default function ProjectRequestModal({ isOpen: controlledOpen, onClose, d
 
             <p className="text-sm sm:text-base text-white/90 dark:text-white/85 max-w-lg leading-relaxed">
               {isRTL
-                ? `${submittedData.fullName} عزیز، جزئیات سفارش شما در سیستم مدیریت آژانس آلفا گلو ثبت گردید. کارشناسان ما در اسرع وقت از طریق ایمیل یا واتساپ با شما تماس می‌گیرند.`
+                ? `${submittedData.fullName} عزیز، جزئیات سفارش شما در سیستم مدیریت آژانس الفاگلو ثبت گردید. کارشناسان ما در اسرع وقت از طریق ایمیل یا واتساپ با شما تماس می‌گیرند.`
                 : `Thank you, ${submittedData.fullName}. Your request has been securely logged in Alpha Glow's system. Our team will reach out via Email or WhatsApp shortly.`}
             </p>
 

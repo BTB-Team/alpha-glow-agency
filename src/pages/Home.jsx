@@ -9,6 +9,7 @@ import HomeAbout from '../components/home/HomeAbout';
 import HomePortfolio from '../components/home/HomePortfolio';
 import HomeServices from '../components/home/HomeServices';
 import TestimonialsMarquee from '../components/home/TestimonialsMarquee';
+import AboutStats from '../components/home/AboutStats';
 
 export default function Home() {
   const { hash, key } = useLocation();
@@ -34,6 +35,7 @@ export default function Home() {
 
       {/* هیرو شامل پس‌زمینه سینمایی و محتواست */}
       <Hero />
+      <AboutStats />
       <HomeServices />
       <HomePortfolio />
       <HomeAbout />
