@@ -104,49 +104,107 @@ export default function ContactSimpleForm() {
   return (
     <section
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-12 md:py-20 overflow-hidden bg-slate-50 dark:bg-[#030712] transition-colors duration-500"
+      className="relative w-full py-16 md:py-24 overflow-hidden bg-slate-100 dark:bg-[#030712] transition-colors duration-500"
     >
-      {/* هاله‌های نوری ملایم پس‌زمینه */}
-      <div className="absolute top-1/4 right-1/4 w-80 h-80 bg-blue-500/10 dark:bg-blue-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-sky-400/15 dark:bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* هاله نوری ملایم هم‌رنگ پالت اصلی پروژه */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] rounded-full bg-[#213668]/8 dark:bg-[#213668]/25 blur-[140px]"
+      />
 
+      {/* CTA تمام‌عرض ثبت سفارش پروژه (عریض‌تر از فرم) */}
+      <div className="container-custom max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-14 md:mb-18">
+        <div className="alpha-glass-control relative overflow-hidden !rounded-3xl p-6 sm:p-8 lg:p-10 !bg-white dark:!bg-[#081229]/75 !border !border-[#0c1836]/20 dark:!border-sky-400/20 backdrop-blur-xl shadow-[0_20px_50px_-15px_rgba(12,24,54,0.14)] dark:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65)]">
+          {/* درخشش خطی ظریف روی لبه بالایی کارت */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-12 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/40 dark:via-sky-300/60 to-transparent"
+          />
+
+          {/* هاله نوری ملایم داخل کارت */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -end-16 w-64 h-64 rounded-full bg-blue-500/10 dark:bg-sky-400/15 blur-3xl"
+          />
+
+          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex flex-col items-center md:items-start text-center md:text-start max-w-2xl">
+              <div className="inline-flex items-center gap-2 mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
+                <span
+                  className={`font-body !text-[11px] font-bold uppercase text-blue-900 dark:text-sky-300 ${
+                    isRTL ? 'tracking-[0.1em]' : 'tracking-[0.22em]'
+                  }`}
+                >
+                  {isRTL ? 'سفارش اختصاصی پروژه' : 'START A PROJECT'}
+                </span>
+              </div>
+
+              <h3 className="font-heading font-black !text-lg sm:!text-xl lg:!text-2xl !leading-snug bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent mb-1.5">
+                {isRTL
+                  ? 'قصد ثبت سفارش طراحی وب، برندینگ یا گرافیک را دارید؟'
+                  : 'Looking to start a Web, Branding, or Graphic Design project?'}
+              </h3>
+
+              <p className="font-body !text-xs sm:!text-sm !leading-relaxed text-slate-600 dark:text-slate-300/85">
+                {isRTL
+                  ? 'برای ثبت دقیق جزئیات پروژه از فرم اختصاصی سفارش استفاده کنید.'
+                  : 'Use our dedicated project form to share your requirements.'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}
+              className="group shrink-0 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] font-body !text-xs sm:!text-sm font-bold shadow-[0_12px_28px_-8px_rgba(12,24,54,0.4)] dark:shadow-[0_12px_28px_-8px_rgba(56,189,248,0.3)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span>{isRTL ? 'ثبت سفارش پروژه' : 'Start a Project'}</span>
+              <svg
+                className={`w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 ${
+                  isRTL ? '-scale-x-100' : ''
+                }`}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* بخش فرم پیام سریع (عرض استاندارد و متمرکز) */}
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* تیتر سکشن */}
         <div className="flex flex-col items-center text-center mb-10 md:mb-12">
           <div className="flex items-center gap-4 mb-3">
             <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-r from-transparent via-blue-500 to-sky-400" />
-            <span className="text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-blue-900 dark:text-sky-300 font-body">
+            <span
+              className={`text-xs md:text-sm font-bold uppercase text-blue-900 dark:text-sky-300 font-body ${
+                isRTL ? 'tracking-[0.12em]' : 'tracking-[0.25em]'
+              }`}
+            >
               {isRTL ? 'ارسال پیام مستقیم' : 'DIRECT MESSAGE'}
             </span>
             <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-sky-400" />
           </div>
 
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-[#0c1836] dark:text-white">
             <span>{isRTL ? 'ارسال ' : 'Send Us a '}</span>
-            <span className="bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
+            <span className="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
               {isRTL ? 'پیام سریع' : 'Quick Message'}
             </span>
           </h2>
         </div>
 
-        {/* کارت شیشه‌ای فرم تماس ساده با کلاس‌های مشترک */}
-        <div className="relative w-full overflow-hidden alpha-glass-bar alpha-form-surface md:p-10">
-          {/* بنر کوچک راهنما برای باز کردن مودال ثبت پروژه */}
-          <div className="alpha-form-banner">
-            <span className="alpha-form-banner-text">
-              {isRTL
-                ? 'قصد ثبت سفارش پروژه طراحی وب، گرافیک یا برندینگ را دارید؟'
-                : 'Looking to start a Web, Branding, or Graphic Design project?'}
-            </span>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}
-              className="alpha-form-btn-secondary shrink-0 !py-1.5 !px-3.5 !text-xs font-bold"
-            >
-              {isRTL ? 'باز کردن فرم ثبت پروژه' : 'Open Project Form'}
-            </button>
-          </div>
-          
+        {/* کارت شیشه‌ای فرم تماس ساده */}
+        <div className="relative w-full overflow-hidden alpha-glass-control alpha-form-surface !rounded-3xl !bg-white dark:!bg-white/[0.04] !border !border-[#0c1836]/20 dark:!border-white/15 backdrop-blur-md shadow-[0_20px_50px_-15px_rgba(12,24,54,0.12)] dark:shadow-none p-6 sm:p-8 md:p-10">
           {isSent ? (
             <div className="py-8 text-center flex flex-col items-center space-y-4">
               <div className="alpha-form-success-icon">
@@ -162,10 +220,10 @@ export default function ContactSimpleForm() {
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
               </div>
-              <h3 className="text-lg sm:text-xl font-extrabold text-[#213668] dark:text-white">
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#0c1836] dark:text-white">
                 {isRTL ? 'پیام شما با موفقیت ارسال شد!' : 'Message Sent Successfully!'}
               </h3>
-              <p className="text-sm text-slate-600 dark:text-white/85 max-w-md leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md leading-relaxed">
                 {isRTL
                   ? 'سپاس از تماس شما. تیم پشتیبانی الفاگلو در کوتاه‌ترین زمان پاسخگوی شما خواهد بود.'
                   : 'Thank you for reaching out. Our support team will get back to you shortly.'}

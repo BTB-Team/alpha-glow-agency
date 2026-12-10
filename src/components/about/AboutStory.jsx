@@ -1,5 +1,4 @@
 import { useParams } from 'react-router-dom';
-import aboutStoryImg from '../../assets/images/about/about-story.webp';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
 
@@ -52,15 +51,6 @@ export default function AboutStory() {
               {story.titleHighlight}
             </span>
           </h2>
-        </div>
-
-        {/* تصویر اصلی در بالای متن (بزرگ و در مرکز توجه) */}
-        <div className="w-full flex justify-center mb-12 md:mb-16">
-          <img
-            src={aboutStoryImg}
-            alt={story.titleHighlight}
-            className="w-full max-w-2xl md:max-w-3xl h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
-          />
         </div>
 
         {/* بخش متون داستان (تک‌ستونه، صاف و با فاصله‌گذاری استاندارد) */}

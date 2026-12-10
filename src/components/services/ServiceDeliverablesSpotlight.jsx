@@ -50,25 +50,25 @@ function SpotlightDeliverableCard({ item, index, getLocalized }) {
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="deliv-grid-card alpha-glass-bar group rounded-[28px] p-7 sm:p-8 lg:p-9 overflow-hidden hover:-translate-y-1.5 flex flex-col justify-between text-start"
+      className="deliv-grid-card alpha-glass-control group !rounded-[28px] p-7 sm:p-8 lg:p-9 bg-white/[0.04] hover:bg-white/[0.07] !border !border-white/12 hover:!border-white/25 backdrop-blur-md overflow-hidden transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between text-start"
     >
       {/* ردیف بالای کارت: آیکون + شماره معماری */}
       <div className="relative z-10 flex items-center justify-between gap-4 mb-7">
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-950/6 dark:bg-sky-400/12 border border-blue-950/10 dark:border-sky-400/25 flex items-center justify-center text-blue-950 dark:text-sky-400 group-hover:scale-105 group-hover:bg-blue-950 group-hover:text-white dark:group-hover:bg-sky-400 dark:group-hover:text-slate-950 transition-all duration-300">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/[0.07] border border-white/15 flex items-center justify-center text-sky-300 group-hover:scale-105 group-hover:bg-white group-hover:text-[#0c1836] group-hover:border-white transition-all duration-300">
           <IconComp size={23} />
         </div>
 
-        <span className="font-heading text-3xl sm:text-4xl font-black text-slate-300/70 dark:text-white/10 group-hover:text-blue-900/25 dark:group-hover:text-sky-400/35 transition-colors select-none">
+        <span className="font-heading text-3xl sm:text-4xl font-black text-white/10 group-hover:text-sky-300/30 transition-colors select-none tabular-nums">
           {String(index + 1).padStart(2, '0')}
         </span>
       </div>
 
       {/* محتوای متنی کارت */}
       <div className="relative z-10">
-        <h3 className="font-body font-bold text-slate-950 dark:text-white mb-2.5 group-hover:text-blue-950 dark:group-hover:text-sky-200 transition-colors">
+        <h3 className="font-body font-bold text-white mb-2.5 group-hover:text-sky-200 transition-colors">
           {title}
         </h3>
-        <p className="font-body text-slate-600 dark:text-slate-400">
+        <p className="font-body text-slate-300/85 leading-relaxed">
           {description}
         </p>
       </div>
@@ -76,10 +76,10 @@ function SpotlightDeliverableCard({ item, index, getLocalized }) {
       {/* خط تاکیدی پایین کارت */}
       <div
         aria-hidden="true"
-        className="relative z-10 mt-6 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center gap-2"
+        className="relative z-10 mt-6 pt-4 border-t border-white/10 flex items-center gap-2"
       >
-        <span className="w-6 h-[2px] rounded-full bg-blue-900/35 dark:bg-sky-400/45 group-hover:w-14 group-hover:bg-blue-900 dark:group-hover:bg-sky-400 transition-all duration-300" />
-        <span className="w-1.5 h-1.5 rounded-full bg-sky-400/80" />
+        <span className="w-6 h-[2px] rounded-full bg-white/30 group-hover:w-14 group-hover:bg-sky-300 transition-all duration-300" />
+        <span className="w-1.5 h-1.5 rounded-full bg-sky-300/80" />
       </div>
     </div>
   );
@@ -169,35 +169,43 @@ export default function ServiceDeliverablesSpotlight({
     <section
       ref={sectionRef}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 overflow-hidden bg-slate-100 dark:bg-[#030712] border-t border-slate-200/80 dark:border-white/10 transition-colors duration-500"
+      className="relative w-full py-20 md:py-28 overflow-hidden bg-[#0c1836] dark:bg-[#030712] border-t border-white/10 transition-colors duration-500"
     >
-      {/* هاله نوری مرکزی بسیار نرم */}
+      {/* هاله‌های نوری عمیق و هماهنگ با پالت برند در هر دو حالت لایت و دارک */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] rounded-full bg-blue-500/8 dark:bg-sky-500/10 blur-[140px] pointer-events-none"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[#213668]/55 dark:bg-[#213668]/35 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[420px] rounded-full bg-sky-400/12 dark:bg-sky-500/10 blur-[150px]"
       />
 
       <div className="container-custom max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* هدر وسط‌چین سکشن */}
         <div className="flex flex-col items-center text-center mb-12 md:mb-16">
           <div className="flex items-center gap-4 mb-3">
-            <span className="w-10 md:w-14 h-[1.5px] bg-gradient-to-r from-transparent via-blue-500 to-sky-400" />
-            <span className="text-xs md:text-sm font-bold tracking-[0.24em] uppercase text-blue-900 dark:text-sky-300">
+            <span className="w-10 md:w-14 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/70 to-sky-300" />
+            <span
+              className={`text-xs md:text-sm font-bold uppercase text-sky-300 font-body ${
+                isRTL ? 'tracking-[0.12em]' : 'tracking-[0.24em]'
+              }`}
+            >
               {td.badge || (isRTL ? 'موارد تحویلی' : 'DELIVERABLES')}
             </span>
-            <span className="w-10 md:w-14 h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-sky-400" />
+            <span className="w-10 md:w-14 h-[1.5px] bg-gradient-to-l from-transparent via-sky-400/70 to-sky-300" />
           </div>
 
-          <h2 className="font-heading font-black tracking-tight text-slate-950 dark:text-white mb-4">
+          <h2 className="font-heading font-black tracking-tight text-white mb-4">
             <span>
               {td.titlePart1 || (isRTL ? 'دقیقاً چه چیزهایی' : 'What You')}{' '}
             </span>
-            <span className="bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
+            <span className="bg-gradient-to-br from-white via-sky-200 to-sky-400 bg-clip-text text-transparent font-heading">
               {td.titleHighlight || (isRTL ? 'تحویل می‌گیرید؟' : 'Will Receive')}
             </span>
           </h2>
 
-          <p className="font-body text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="font-body text-slate-300/85 max-w-2xl">
             {td.subtitle ||
               (isRTL
                 ? 'تمامی خروجی‌ها با استانداردهای حرفه‌ای، نظم کامل و آمادگی برای استفاده فوری در کسب‌وکار شما ارائه می‌شوند.'
@@ -222,18 +230,18 @@ export default function ServiceDeliverablesSpotlight({
 
         {/* CTA کوچک یادآوری و جابه‌جایی سریع به سایر خدمات */}
         {otherServices.length > 0 && (
-          <div className="mt-10 md:mt-12 rounded-3xl p-5 sm:p-6 bg-white/85 dark:bg-[#091229]/75 border border-slate-200/90 dark:border-white/12 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-5">
+          <div className="alpha-glass-control mt-10 md:mt-12 !rounded-3xl p-5 sm:p-6 bg-white/[0.04] !border !border-white/12 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-5">
             <div className="flex items-center gap-3.5 text-center lg:text-start">
-              <div className="hidden sm:flex w-10 h-10 rounded-2xl bg-blue-950/6 dark:bg-sky-400/12 border border-blue-950/10 dark:border-sky-400/25 items-center justify-center text-blue-950 dark:text-sky-400 shrink-0">
+              <div className="hidden sm:flex w-10 h-10 rounded-2xl bg-white/[0.07] border border-white/15 items-center justify-center text-sky-300 shrink-0">
                 <Compass size={19} />
               </div>
               <div>
-                <p className="text-sm sm:text-base font-bold text-slate-950 dark:text-white">
+                <p className="text-sm sm:text-base font-bold text-white">
                   {isRTL
                     ? 'موارد تحویلی سایر خدمات ما را هم ببینید'
                     : 'Explore deliverables for our other services'}
                 </p>
-                <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                <span className="text-xs sm:text-sm text-slate-300/80">
                   {isRTL
                     ? 'با انتخاب هر خدمت، تمام محتوای صفحه به آن سرویس تغییر می‌کند.'
                     : 'Select any service below to switch the entire page.'}
@@ -247,7 +255,7 @@ export default function ServiceDeliverablesSpotlight({
                   key={srv.id}
                   type="button"
                   onClick={() => handleSwitchService(srv.slug)}
-                  className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-blue-950 text-slate-800 hover:text-white dark:bg-white/6 dark:hover:bg-sky-400 dark:text-slate-200 dark:hover:text-slate-950 border border-slate-300/80 hover:border-blue-950 dark:border-white/15 dark:hover:border-sky-400 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer"
+                  className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.07] hover:bg-white text-white hover:text-[#0c1836] border border-white/15 hover:border-white text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer"
                 >
                   <span>{getLocalized(srv.title)}</span>
                   <SwitchArrow

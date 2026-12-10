@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
 import db from '../../../db.json';
 // import founderImg from '../../assets/images/about/founder.webp';
-import founderImg from '../../assets/images/about/founder-2.webp';
+import founderImg from '../../assets/images/about/founder.webp';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
 
