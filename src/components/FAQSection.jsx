@@ -1,6 +1,5 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import gsap from 'gsap';
 import { HelpCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import db from '../../db.json';
 import fa from '../locales/fa.json';
@@ -17,8 +16,7 @@ export const FAQ_LIMITS = {
 - حالت باز (پاسخ نمایان): چشم باز */
 function EyelidToggleIcon({ isOpen }) {
   return (
-    <span className="relative w-5 h-5 flex items-center justify-center">
-      {/* حالت چشم بسته با مژه‌ها */}
+    <span className="relative w-5 h-5 flex items-center justify-center shrink-0">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -26,7 +24,7 @@ function EyelidToggleIcon({ isOpen }) {
         strokeWidth="1.9"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`absolute inset-0 w-5 h-5 transition-all duration-300 ease-out ${
+        className={`absolute inset-0 w-5 h-5 transition-all duration-200 ease-out ${
           isOpen
             ? 'opacity-0 scale-75 -translate-y-0.5'
             : 'opacity-100 scale-100 translate-y-0'
@@ -39,7 +37,6 @@ function EyelidToggleIcon({ isOpen }) {
         <path d="M19 13l1.5 2.8" />
       </svg>
 
-      {/* حالت چشم باز */}
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -47,7 +44,7 @@ function EyelidToggleIcon({ isOpen }) {
         strokeWidth="1.9"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`absolute inset-0 w-5 h-5 transition-all duration-300 ease-out ${
+        className={`absolute inset-0 w-5 h-5 transition-all duration-200 ease-out ${
           isOpen
             ? 'opacity-100 scale-100 translate-y-0'
             : 'opacity-0 scale-75 translate-y-0.5'
@@ -67,12 +64,28 @@ function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
 
   return (
     <div
-      className={`faq-item-card alpha-glass-control !rounded-2xl overflow-hidden backdrop-blur-md transition-colors duration-300 ${
+      style={
         isOpen
-          ? 'bg-white dark:bg-white/[0.09] !border !border-[#0c1836]/30 dark:!border-white/30'
-          : 'bg-white/75 hover:bg-white/95 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] !border !border-[#0c1836]/15 dark:!border-white/15'
+          ? {
+              boxShadow:
+                '0 0 32px rgba(33, 54, 104, 0.24), 0 12px 30px rgba(12, 24, 54, 0.14)',
+            }
+          : undefined
+      }
+      className={`faq-item-card alpha-glass-control !rounded-2xl relative overflow-hidden backdrop-blur-md transition-all duration-300 ${
+        isOpen
+          ? 'bg-white dark:bg-white/[0.13] !border !border-[#0c1836]/60 dark:!border-white/50'
+          : 'bg-white/70 hover:bg-white/90 dark:bg-white/[0.03] dark:hover:bg-white/[0.06] !border !border-[#0c1836]/12 dark:!border-white/12 opacity-90 hover:opacity-100'
       }`}
     >
+      {/* هاله نورانی نرم داخلی فقط برای آیتم باز */}
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 -inset-x-6 h-28 bg-gradient-to-b from-[#213668]/20 dark:from-white/15 to-transparent blur-2xl"
+        />
+      )}
+
       <button
         type="button"
         onClick={onToggle}
@@ -84,8 +97,8 @@ function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
           <span
             className={`shrink-0 text-xs sm:text-sm font-black tracking-[0.18em] pt-1 sm:pt-0 transition-colors ${
               isOpen
-                ? 'text-[#0c1836] dark:text-white'
-                : 'text-[#0c1836]/40 dark:text-white/40'
+                ? 'text-[#0c1836] dark:text-sky-200'
+                : 'text-[#0c1836]/35 dark:text-white/35'
             }`}
           >
             {String(index + 1).padStart(2, '0')}
@@ -99,8 +112,8 @@ function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
           aria-hidden="true"
           className={`w-10 h-10 rounded-full shrink-0 flex items-center justify-center border transition-all duration-300 ${
             isOpen
-              ? 'bg-[#0c1836] text-white border-[#0c1836] dark:bg-white dark:text-[#0c1836] dark:border-white'
-              : 'bg-[#0c1836]/[0.05] text-[#0c1836] border-[#0c1836]/15 dark:bg-white/[0.06] dark:text-white/80 dark:border-white/15'
+              ? 'bg-[#0c1836] text-white border-[#0c1836] dark:bg-white dark:text-[#0c1836] dark:border-white shadow-[0_0_16px_rgba(33,54,104,0.35)] dark:shadow-[0_0_18px_rgba(255,255,255,0.28)]'
+              : 'bg-[#0c1836]/[0.05] text-[#0c1836] border-[#0c1836]/15 dark:bg-white/[0.06] dark:text-white/75 dark:border-white/15'
           }`}
         >
           <EyelidToggleIcon isOpen={isOpen} />
@@ -116,7 +129,7 @@ function AccordionItem({ item, index, isOpen, onToggle, getLocalized }) {
       >
         <div className="overflow-hidden">
           <div className="px-5 sm:px-6 pb-6 pt-0 sm:ps-[62px]">
-            <div className="pt-3.5 border-t border-[#0c1836]/10 dark:border-white/10">
+            <div className="pt-3.5 border-t border-[#0c1836]/12 dark:border-white/12">
               <p className="font-body text-slate-600 dark:text-slate-300 leading-relaxed">
                 {answer}
               </p>
@@ -143,19 +156,16 @@ export default function FAQSection({ activeService = null, id }) {
   const allFaqs = Array.isArray(db?.faqs) ? db.faqs : [];
   const hasGeneralFaqs = allFaqs.some((f) => f.category === 'general');
 
-  // پیش‌فرض روی فیلتر عمومی (general) برای جلوگیری از شلوغی اولیه
   const [selectedFilter, setSelectedFilter] = useState(
     hasGeneralFaqs ? 'general' : 'all'
   );
   const [openId, setOpenId] = useState(null);
-  const listRef = useRef(null);
 
   const getLocalized = (field) => {
     if (!field) return '';
     return typeof field === 'object' ? field[currentLang] || field.en || '' : field;
   };
 
-  // ترتیب تب‌ها در صفحه اصلی: ابتدا عمومی (پیش‌فرض)، سپس خدمات و در انتها همه سوالات
   const homeFilters = useMemo(() => {
     if (isServiceMode) return [];
     const availableCats = new Set(allFaqs.map((f) => f.category));
@@ -176,7 +186,6 @@ export default function FAQSection({ activeService = null, id }) {
     return list;
   }, [isServiceMode, allFaqs, services, tf, currentLang]);
 
-  // استخراج سوالات بر اساس صفحه فعال
   const visibleFaqs = useMemo(() => {
     if (!allFaqs.length) return [];
 
@@ -202,25 +211,7 @@ export default function FAQSection({ activeService = null, id }) {
 
   useEffect(() => {
     setOpenId(visibleFaqs[0]?.id || null);
-
-    if (!listRef.current || !visibleFaqs.length) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.faq-item-card',
-        { opacity: 0, y: 16 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.45,
-          stagger: 0.05,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        }
-      );
-    }, listRef);
-
-    return () => ctx.revert();
-  }, [activeService, selectedFilter]);
+  }, [activeService, selectedFilter, visibleFaqs]);
 
   if (!allFaqs.length) return null;
 
@@ -234,14 +225,8 @@ export default function FAQSection({ activeService = null, id }) {
     <section
       id={resolvedId}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 scroll-mt-24"
+      className="relative w-full py-20 md:py-28 bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 scroll-mt-24"
     >
-      {/* هاله نوری بسیار ملایم هم‌رنگ پالت سرمه‌ای */}
-      <div
-        aria-hidden="true"
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-[#213668]/6 dark:bg-[#213668]/25 blur-[140px] pointer-events-none"
-      />
-
       <div className="container-custom max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
         {/* هدر وسط‌چین تک‌ستونه */}
         <div className="flex flex-col items-center text-center mb-10 md:mb-14">
@@ -288,24 +273,24 @@ export default function FAQSection({ activeService = null, id }) {
               const isActive = selectedFilter === tab.key;
               return (
                 <button
-                key={tab.key}
-                type="button"
-                onClick={() => setSelectedFilter(tab.key)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold font-body border transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-[#0c1836] hover:bg-[#172b5c] text-white border-[#0c1836] dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] dark:border-white shadow-sm'
-                    : 'alpha-glass-control bg-white/80 hover:!bg-[#0c1836] text-[#0c1836]/80 hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.06] dark:hover:!bg-white dark:text-white/80 dark:hover:text-[#0c1836] dark:!border-white/15 dark:hover:!border-white'
-                }`}
-              >
-                {tab.label}
-              </button>
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setSelectedFilter(tab.key)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold font-body border transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#0c1836] hover:bg-[#172b5c] text-white border-[#0c1836] dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] dark:border-white shadow-sm'
+                      : 'alpha-glass-control bg-white/80 hover:!bg-[#0c1836] text-[#0c1836]/80 hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.06] dark:hover:!bg-white dark:text-white/80 dark:hover:text-[#0c1836] dark:!border-white/15 dark:hover:!border-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
               );
             })}
           </div>
         )}
 
         {/* لیست تک‌ستونه آکاردئون‌ها */}
-        <div ref={listRef} className="flex flex-col gap-3.5">
+        <div className="flex flex-col gap-3">
           {visibleFaqs.map((item, idx) => (
             <AccordionItem
               key={item.id}
@@ -320,14 +305,15 @@ export default function FAQSection({ activeService = null, id }) {
           ))}
         </div>
 
-        {/* کادر دعوت به تماس با گلس عمومی و گوشه‌های متعادل */}
-        <div className="alpha-glass-control !rounded-2xl mt-10 md:mt-12 p-5 sm:p-6 bg-white/80 dark:bg-white/[0.05] !border !border-[#0c1836]/15 dark:!border-white/15 backdrop-blur-md overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div className="relative z-10 flex items-center gap-3.5 text-center sm:text-start">
-            <div className="hidden sm:flex w-11 h-11 rounded-xl bg-[#0c1836]/[0.06] dark:bg-white/[0.08] border border-[#0c1836]/12 dark:border-white/15 items-center justify-center text-[#0c1836] dark:text-white shrink-0">
-              <HelpCircle size={20} />
-            </div>
+        {/* کادر دعوت به تماس مینیمال با گلس عمومی */}
+        <div className="alpha-glass-control !rounded-2xl mt-10 md:mt-12 px-5 py-4 sm:px-6 sm:py-5 bg-white/80 dark:bg-white/[0.04] !border !border-[#0c1836]/15 dark:!border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="relative z-10 flex items-center gap-3 text-center sm:text-start">
+            <HelpCircle
+              size={20}
+              className="hidden sm:block text-[#0c1836] dark:text-white shrink-0"
+            />
             <div>
-              <span className="block font-body font-bold text-[#0c1836] dark:text-white">
+              <span className="block font-body font-bold text-sm sm:text-base text-[#0c1836] dark:text-white">
                 {tf.support?.title}
               </span>
               <span className="block text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
@@ -338,12 +324,12 @@ export default function FAQSection({ activeService = null, id }) {
 
           <Link
             to={`/${currentLang}/contact#contact-form`}
-            className="alpha-glass-control relative z-10 group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold font-body bg-white/85 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/45 hover:!border-[#0c1836] dark:bg-white/15 dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/35 dark:hover:!border-white backdrop-blur-xl transition-all duration-300 hover:scale-[1.03]"
+            className="alpha-glass-control relative z-10 group shrink-0 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold font-body bg-white/85 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/45 hover:!border-[#0c1836] dark:bg-white/15 dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/35 dark:hover:!border-white transition-all duration-200 hover:scale-[1.02]"
           >
             <span>{tf.support?.button}</span>
             <ArrowDir
               size={16}
-              className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+              className="transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
             />
           </Link>
         </div>

@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Clock,
-  Sparkles,
   ArrowUpLeft,
   ArrowUpRight,
   ArrowLeft,
@@ -305,11 +304,11 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
       id="service-details-section"
       ref={sectionRef}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 bg-slate-100 dark:bg-[#030712] transition-colors duration-500 scroll-mt-6"
+      className="relative w-full py-20 md:py-28 bg-slate-50 dark:bg-[#030712] transition-colors duration-500 scroll-mt-6"
     >
-      {/* ظرف جداگانه برای هاله نوری تا هیچ تداخلی با pin تایم‌لاین ایجاد نشود */}
+      {/* ظرف جداگانه برای هاله نوری هم‌رنگ پالت پروژه بدون تداخل با pin تایم‌لاین */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-blue-500/8 dark:bg-sky-500/10 blur-[130px]" />
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-[#213668]/6 dark:bg-[#213668]/20 blur-[130px]" />
       </div>
 
       <div className="container-custom max-w-6xl mx-auto px-4 sm:px-6 relative z-10 space-y-14 md:space-y-20">
@@ -322,16 +321,20 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
         >
           <div className="lg:col-span-7 flex flex-col items-start text-start">
             <div className="editorial-copy-item flex items-center gap-3 mb-4">
-              <span className="font-body text-xs md:text-sm font-extrabold tracking-[0.22em] text-blue-900 dark:text-sky-400">
+              <span className="font-body text-xs md:text-sm font-extrabold tracking-[0.22em] text-[#0c1836] dark:text-sky-300">
                 {String(activeIndex + 1).padStart(2, '0')}
               </span>
-              <span className="w-10 h-[1.5px] bg-gradient-to-r from-blue-600 to-sky-400" />
-              <span className="font-body text-xs md:text-sm font-bold tracking-[0.22em] uppercase text-slate-600 dark:text-slate-400">
+              <span className="w-10 h-[1.5px] bg-gradient-to-r from-[#0c1836] to-[#213668]/40 dark:from-sky-400 dark:to-white/20" />
+              <span
+                className={`font-body text-xs md:text-sm font-bold uppercase text-slate-600 dark:text-slate-400 ${
+                  isRTL ? 'tracking-[0.12em]' : 'tracking-[0.22em]'
+                }`}
+              >
                 {to.badge || (isRTL ? 'معرفی تخصصی خدمت' : 'SERVICE OVERVIEW')}
               </span>
             </div>
 
-            <h2 className="editorial-copy-item font-heading font-black tracking-tight text-slate-950 dark:text-white mb-5">
+            <h2 className="editorial-copy-item font-heading font-black tracking-tight bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent mb-5">
               {title}
             </h2>
 
@@ -344,7 +347,7 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
               <button
                 type="button"
                 onClick={() => openProjectModal({ service: service.slug })}
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-blue-950 hover:bg-blue-900 text-white dark:bg-sky-400 dark:hover:bg-sky-300 dark:text-slate-950 font-body font-bold text-sm lg:text-base shadow-[0_14px_30px_-8px_rgba(23,37,84,0.35)] dark:shadow-[0_14px_30px_-8px_rgba(56,189,248,0.4)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] font-body font-bold text-sm lg:text-base shadow-[0_14px_30px_-8px_rgba(12,24,54,0.3)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
               >
                 <span>
                   {to.orderButton || (isRTL ? 'ثبت سفارش این خدمت' : 'Request This Service')}
@@ -359,17 +362,17 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
                 <button
                   type="button"
                   onClick={handleGoNextService}
-                  className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-blue-50 text-slate-900 border border-slate-300 hover:border-blue-950/60 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-white dark:border-slate-700 dark:hover:border-sky-400/70 font-body text-sm lg:text-base font-semibold shadow-sm transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+                  className="alpha-glass-control group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/80 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.05] dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/15 dark:hover:!border-white font-body text-sm lg:text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <span className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">
+                  <span className="text-xs lg:text-sm font-medium opacity-70">
                     {isRTL ? 'خدمت بعدی:' : 'Next:'}
                   </span>
-                  <span className="font-bold text-blue-950 dark:text-sky-300">
+                  <span className="font-bold">
                     {getLocalized(nextService.title)}
                   </span>
                   <NextServiceArrow
                     size={17}
-                    className={`text-blue-950 dark:text-sky-400 transition-transform duration-300 ${
+                    className={`transition-transform duration-300 ${
                       isRTL ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'
                     }`}
                   />
@@ -378,16 +381,16 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
             </div>
           </div>
 
-          <div className="editorial-copy-item lg:col-span-5 w-full border-y border-slate-300/80 dark:border-white/12 divide-y divide-slate-300/70 dark:divide-white/10">
+          <div className="editorial-copy-item lg:col-span-5 w-full border-y border-[#0c1836]/15 dark:border-white/12 divide-y divide-[#0c1836]/12 dark:divide-white/10">
             {timeline && (
               <div className="py-4 flex items-center justify-between gap-4">
                 <span className="inline-flex items-center gap-2 font-body text-sm lg:text-base font-semibold text-slate-600 dark:text-slate-400">
-                  <Clock size={17} className="text-blue-900 dark:text-sky-400 shrink-0" />
+                  <Clock size={17} className="text-[#0c1836] dark:text-white/80 shrink-0" />
                   <span>
                     {to.timelineLabel || (isRTL ? 'بازه زمانی تقریبی' : 'Estimated Timeline')}
                   </span>
                 </span>
-                <strong className="font-body text-sm lg:text-base font-extrabold text-slate-950 dark:text-white">
+                <strong className="font-body text-sm lg:text-base font-extrabold text-[#0c1836] dark:text-white">
                   {timeline}
                 </strong>
               </div>
@@ -395,15 +398,14 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
 
             {idealForList.length > 0 && (
               <div className="py-4 space-y-3">
-                <span className="inline-flex items-center gap-2 font-body text-sm lg:text-base font-semibold text-slate-600 dark:text-slate-400">
-                  <Sparkles size={16} className="text-blue-900 dark:text-sky-400 shrink-0" />
-                  <span>{to.idealForLabel || (isRTL ? 'مناسب برای' : 'Ideal For')}</span>
+                <span className="block font-body text-sm lg:text-base font-semibold text-slate-600 dark:text-slate-400">
+                  {to.idealForLabel || (isRTL ? 'مناسب برای' : 'Ideal For')}
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {idealForList.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="px-3.5 py-1.5 rounded-full font-body text-xs lg:text-sm font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-white/5 border border-slate-300/80 dark:border-white/15"
+                      className="px-3.5 py-1.5 rounded-full font-body text-xs lg:text-sm font-semibold text-[#0c1836] dark:text-slate-200 bg-white dark:bg-white/[0.05] border border-[#0c1836]/15 dark:border-white/15"
                     >
                       {tag}
                     </span>
@@ -418,7 +420,7 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
             ۲. ویترین تعاملی تصاویر خدمت
            ==================================================================== */}
         <div className="w-full space-y-4">
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[560px] rounded-[28px] overflow-hidden bg-slate-200 dark:bg-slate-900 border border-slate-200/90 dark:border-white/15 shadow-[0_24px_64px_-16px_rgba(15,23,42,0.22)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)]">
+          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[560px] rounded-[28px] overflow-hidden bg-slate-200 dark:bg-[#050c20] border border-[#0c1836]/12 dark:border-white/15 shadow-[0_24px_64px_-16px_rgba(12,24,54,0.18)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)]">
             <div ref={mainPhotoRef} className="w-full h-full">
               <EditorialImage
                 key={`${service.slug}-${activePhotoIdx}`}
@@ -431,15 +433,15 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
 
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/70 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#030712]/70 to-transparent pointer-events-none"
             />
 
             <div className="absolute bottom-4 inset-x-4 sm:bottom-5 sm:inset-x-5 flex items-center justify-between gap-3 z-10">
-              <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-slate-950/65 backdrop-blur-md border border-white/20 font-body text-xs lg:text-sm font-bold tracking-[0.2em] text-white">
+              <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#030712]/65 backdrop-blur-md border border-white/20 font-body text-xs lg:text-sm font-bold tracking-[0.2em] text-white">
                 {String(activePhotoIdx + 1).padStart(2, '0')} / {String(galleryCount).padStart(2, '0')}
               </div>
 
-              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-950/65 backdrop-blur-md border border-white/20">
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#030712]/65 backdrop-blur-md border border-white/20">
                 <button
                   type="button"
                   onClick={() => handleStepPhoto(-1)}
@@ -497,7 +499,7 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
           </div>
         </div>
 
-        {/* ====================================================================
+            {/* ====================================================================
             ۳. تایم‌لاین زنده اختصاصی خدمت (پنهان تا وسط صفحه -> نمایان شدن نقطه به نقطه با اسکرول)
            ==================================================================== */}
         {stepCount > 0 && (
@@ -552,7 +554,7 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
                 </div>
               )}
 
-              {/* نقاط و توضیحات (بدون هاردکد سایز روی h3 و p برای پیروی از تایپوگرافی پروژه) */}
+              {/* نقاط و توضیحات */}
               <div className={`grid grid-cols-1 ${gridColsClass} gap-6 lg:gap-5 relative z-20`}>
                 {roadmap.map((node, idx) => {
                   const stepLabel = node.step || String(idx + 1).padStart(2, '0');

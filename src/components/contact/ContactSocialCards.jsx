@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import db from '../../../db.json';
+
 const socialMeta = {
   instagram: {
     href: 'https://www.instagram.com/alpha.glow_agency?cplk=bXlucTI5YTNuZmcy&utm_source=qr',
@@ -39,12 +40,11 @@ export default function ContactSocialCards() {
 
   return (
     <section className="relative w-full py-12 md:py-20 overflow-hidden bg-slate-50 dark:bg-[#030712] transition-colors duration-500">
-      {/* هاله‌های نوری ملایم پس‌زمینه */}
-      <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-blue-500/10 dark:bg-blue-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-sky-400/15 dark:bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* هاله‌های نوری ملایم پس‌زمینه (فقط در لایت‌مود) */}
+      <div className="dark:hidden absolute top-1/3 left-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="dark:hidden absolute bottom-1/4 right-1/4 w-80 h-80 bg-sky-400/15 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* تیتر سکشن */}
         <div className="flex flex-col items-center text-center mb-12 md:mb-16">
           <div className="flex items-center gap-4 mb-3">
@@ -63,7 +63,7 @@ export default function ContactSocialCards() {
           </h2>
         </div>
 
-        {/* چیدمان Flex وسط‌چین با پشتیبانی کامل از لایت‌مد و دارک‌مد */}
+        {/* چیدمان Flex وسط‌چین: لایت‌مود مثل قبل، دارک‌مود شیشه مات مینیمال بدون نور اضافه */}
         <div className="flex flex-wrap justify-center items-stretch gap-5 xl:gap-6 w-full">
           {profiles.map((item) => {
             const meta = socialMeta[item.id] || socialMeta.instagram;
@@ -78,26 +78,24 @@ export default function ContactSocialCards() {
               <div
                 key={item.id}
                 dir="ltr"
-                className="group relative w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[390px] min-w-0 rounded-[20px] p-4 sm:p-5 text-left transition-all duration-500 hover:-translate-y-1 flex flex-col justify-between overflow-hidden backdrop-blur-xl bg-gradient-to-br from-white/90 via-sky-50/80 to-blue-100/70 dark:from-[#213668]/80 dark:via-[#152347]/85 dark:to-[#0f172a]/92 text-[#213668] dark:text-white border border-sky-400/45 dark:border-sky-200/35 shadow-[0_14px_34px_-8px_rgba(33,54,104,0.14),0_0_20px_-4px_rgba(56,189,248,0.22),inset_0_1px_2px_rgba(255,255,255,0.95)] dark:shadow-[0_14px_34px_-8px_rgba(0,0,0,0.45),0_0_20px_-4px_rgba(56,189,248,0.28),inset_0_1px_1.5px_rgba(255,255,255,0.6),inset_0_-1px_1px_rgba(56,189,248,0.3)]"
+                className="group relative w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[390px] min-w-0 rounded-[20px] p-4 sm:p-5 text-left transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden backdrop-blur-xl bg-gradient-to-br from-white/90 via-sky-50/80 to-blue-100/70 dark:bg-none dark:bg-white/[0.04] dark:hover:bg-white/[0.07] text-[#213668] dark:text-white border border-sky-400/45 dark:border-white/12 dark:hover:border-white/25 shadow-[0_14px_34px_-8px_rgba(33,54,104,0.14),0_0_20px_-4px_rgba(56,189,248,0.22),inset_0_1px_2px_rgba(255,255,255,0.95)] dark:shadow-none"
               >
-                {/* خط نوری ظریف روی لبه بالایی و پایینی کارت */}
+                {/* خط نوری و هاله گوشه (فقط در لایت‌مود؛ در دارک‌مود حذف شدند) */}
                 <div
-                  className="absolute inset-x-6 top-0 h-[1.5px] rounded-full opacity-85 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                  className="dark:hidden absolute inset-x-6 top-0 h-[1.5px] rounded-full opacity-85 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   style={{
                     backgroundImage: `linear-gradient(90deg, transparent, ${item.accentFrom}, ${item.accentVia}, transparent)`,
                     boxShadow: `0 0 10px ${item.accentFrom}`,
                   }}
                 />
                 <div
-                  className="absolute inset-x-10 bottom-0 h-[1px] rounded-full opacity-55 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none"
+                  className="dark:hidden absolute inset-x-10 bottom-0 h-[1px] rounded-full opacity-55 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none"
                   style={{
                     backgroundImage: `linear-gradient(90deg, transparent, ${item.accentVia}, transparent)`,
                   }}
                 />
-
-                {/* هاله نوری ظریف گوشه بالا چپ متناسب با رنگ برند پلتفرم */}
                 <div
-                  className="absolute -top-10 -left-10 w-28 h-28 rounded-full blur-2xl opacity-20 dark:opacity-30 group-hover:opacity-45 transition-opacity duration-500 pointer-events-none"
+                  className="dark:hidden absolute -top-10 -left-10 w-28 h-28 rounded-full blur-2xl opacity-20 group-hover:opacity-45 transition-opacity duration-500 pointer-events-none"
                   style={{
                     background: `radial-gradient(circle, ${item.accentFrom}, transparent 70%)`,
                   }}
@@ -111,18 +109,17 @@ export default function ContactSocialCards() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={item.platform}
-                      className="relative shrink-0 p-[2px] rounded-full transition-transform duration-500 group-hover:scale-105"
+                      className="relative shrink-0 p-[2px] rounded-full transition-transform duration-300 group-hover:scale-105 shadow-sm dark:shadow-none"
                       style={{
                         backgroundImage: `linear-gradient(135deg, ${item.accentFrom}, ${item.accentVia}, ${item.accentTo})`,
-                        boxShadow: `0 0 14px -3px ${item.accentVia}`,
                       }}
                     >
                       <div
-                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center border border-white dark:border-slate-950/80 text-white shadow-inner"
+                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center border border-white dark:border-[#030712] text-white shadow-inner"
                         style={{ backgroundImage: meta.avatarBg }}
                       >
                         <svg
-                          className="w-6 h-6 sm:w-7 sm:h-7 fill-current drop-shadow-sm"
+                          className="w-6 h-6 sm:w-7 sm:h-7 fill-current"
                           viewBox="0 0 24 24"
                         >
                           <path d={meta.path} />
@@ -136,7 +133,7 @@ export default function ContactSocialCards() {
                         <span className="text-[11px] sm:text-xs font-extrabold tracking-wide uppercase text-[#213668] dark:text-white truncate">
                           {title}
                         </span>
-                        <span className="text-blue-700 dark:text-sky-300 font-bold text-[10px] shrink-0 px-1.5 py-0.5 rounded bg-blue-600/10 dark:bg-white/10 border border-blue-500/15 dark:border-white/10">
+                        <span className="text-blue-700 dark:text-slate-300 font-bold text-[10px] shrink-0 px-1.5 py-0.5 rounded bg-blue-600/10 dark:bg-white/[0.06] border border-blue-500/15 dark:border-white/10">
                           {item.platform}
                         </span>
                       </div>
@@ -148,7 +145,7 @@ export default function ContactSocialCards() {
                             <span className="text-xs font-extrabold text-slate-900 dark:text-white leading-none">
                               {stat.value}
                             </span>
-                            <span className="text-[9.5px] text-slate-500 dark:text-white/70 font-normal mt-0.5">
+                            <span className="text-[9.5px] text-slate-500 dark:text-slate-400 font-normal mt-0.5">
                               {stat.label?.[currentLang] || stat.label?.en}
                             </span>
                           </div>
@@ -162,10 +159,10 @@ export default function ContactSocialCards() {
                     dir={isRTL ? 'rtl' : 'ltr'}
                     className={`mt-3 space-y-0.5 w-full ${isRTL ? 'text-right' : 'text-left'}`}
                   >
-                    <p className="text-[10.5px] font-bold text-blue-700 dark:text-sky-300 truncate">
+                    <p className="text-[10.5px] font-bold text-blue-700 dark:text-sky-300/90 truncate">
                       {subtitle}
                     </p>
-                    <p className="text-[11px] text-slate-600 dark:text-white/85 leading-snug truncate">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300/80 leading-snug truncate">
                       {shortBio}
                     </p>
                   </div>
@@ -177,12 +174,7 @@ export default function ContactSocialCards() {
                     href={targetUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 py-1.5 px-2.5 rounded-[9px] text-[11px] font-semibold text-white text-center transition-all duration-300 hover:brightness-110 flex items-center justify-center gap-1 min-w-0 shadow-sm"
-                    style={{
-                      background:
-                        'linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(14, 165, 233, 0.8))',
-                      border: '1px solid rgba(255, 255, 255, 0.35)',
-                    }}
+                    className="flex-1 py-1.5 px-2.5 rounded-[9px] text-[11px] font-semibold text-white dark:text-[#0c1836] bg-gradient-to-br from-blue-600/90 to-sky-500/80 dark:bg-none dark:bg-white dark:hover:bg-sky-100 border border-white/35 dark:border-white text-center transition-all duration-300 hover:brightness-110 dark:hover:brightness-100 flex items-center justify-center gap-1 min-w-0 shadow-sm dark:shadow-none"
                   >
                     <span className="truncate">{primaryBtn}</span>
                     <ArrowUpRight size={12} className="shrink-0" />
@@ -192,7 +184,7 @@ export default function ContactSocialCards() {
                     href={targetUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 py-1.5 px-2.5 rounded-[9px] text-[11px] font-semibold text-[#213668] dark:text-white/95 bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/20 border border-blue-900/15 dark:border-white/20 text-center transition-all duration-300 truncate min-w-0"
+                    className="flex-1 py-1.5 px-2.5 rounded-[9px] text-[11px] font-semibold text-[#213668] dark:text-white/90 bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/[0.06] dark:hover:bg-white/12 border border-blue-900/15 dark:border-white/12 text-center transition-all duration-300 truncate min-w-0"
                   >
                     {secondaryBtn}
                   </a>
@@ -202,19 +194,17 @@ export default function ContactSocialCards() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={item.platform}
-                    className="w-7 h-7 rounded-[9px] bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/20 border border-blue-900/15 dark:border-white/20 flex items-center justify-center text-[#213668] dark:text-white shrink-0 transition-all duration-300"
+                    className="w-7 h-7 rounded-[9px] bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/[0.06] dark:hover:bg-white/12 border border-blue-900/15 dark:border-white/12 flex items-center justify-center text-[#213668] dark:text-white/90 shrink-0 transition-all duration-300"
                   >
                     <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                       <path d={meta.path} />
                     </svg>
                   </a>
                 </div>
-
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );
