@@ -109,7 +109,7 @@ export default function AboutFounder() {
                   <Sparkles
                     size={34}
                     strokeWidth={2.5}
-                    className="text-blue-700 dark:text-sky-400 shrink-0 mt-1"
+                    className="text-blue-700 dark:text-slate-100 shrink-0 mt-1"
                   />
                   <p className="font-body font-medium text-slate-800 dark:text-slate-100 text-xs sm:text-sm md:text-[15px] leading-7 sm:leading-8 text-justify">
                     {visionQuote}

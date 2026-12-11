@@ -10,6 +10,7 @@ import HomePortfolio from '../components/home/HomePortfolio';
 import HomeServices from '../components/home/HomeServices';
 import TestimonialsMarquee from '../components/home/TestimonialsMarquee';
 import AboutStats from '../components/home/AboutStats';
+import ClientsLogoStack from '../components/home/ClientsLogoStack';
 
 export default function Home() {
   const { hash, key } = useLocation();
@@ -38,6 +39,7 @@ export default function Home() {
       <AboutStats />
       <HomeServices />
       <HomePortfolio />
+      <ClientsLogoStack/>
       <HomeAbout />
       <TestimonialsMarquee />
       <CorporateBanner />
