@@ -1,5 +1,6 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { useStore } from '../store/useStore'; // اگر فایل داخل پوشه home است، مسیر را به ../../store/useStore تغییر بده
 import db from '/db.json';
 
 // باندل کردن خودکار تصاویر داخل src/assets/images توسط Vite برای گیت‌هاب پیجز
@@ -8,13 +9,24 @@ const assetImages = import.meta.glob(
   { eager: true, import: 'default' }
 );
 
-export default function CorporateBanner() {
+export default function CorporateBanner({ onAction }) {
   const { lang } = useParams();
   const currentLang = lang === 'fa' ? 'fa' : 'en';
   const isRTL = currentLang === 'fa';
+  const openProjectModal = useStore((state) => state.openProjectModal);
 
   const bannerData = db?.promotionalBanner;
   if (!bannerData) return null;
+
+  const handleOpenModal = () => {
+    if (onAction) {
+      onAction();
+    } else if (openProjectModal) {
+      openProjectModal();
+    } else {
+      window.dispatchEvent(new CustomEvent('open-project-modal'));
+    }
+  };
 
   const getImageUrl = (path) => {
     if (!path) return '';
@@ -71,16 +83,17 @@ export default function CorporateBanner() {
               {subtitle}
             </p>
 
-            <Link
-              to={`/${currentLang}${bannerData.buttonLink}`}
-              className="alpha-glass-control group inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white/12 hover:!bg-white text-white hover:text-[#0c1836] !border !border-white/30 hover:!border-white font-body font-bold text-xs sm:text-sm backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.3)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300"
+            <button
+              type="button"
+              onClick={handleOpenModal}
+              className="alpha-glass-control group inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white/12 hover:!bg-white text-white hover:text-[#0c1836] !border !border-white/30 hover:!border-white font-body font-bold text-xs sm:text-sm backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.3)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"
             >
               <span>{buttonText}</span>
               <ArrowDir
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               />
-            </Link>
+            </button>
           </div>
 
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
