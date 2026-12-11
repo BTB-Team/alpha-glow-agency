@@ -44,13 +44,6 @@ export default function AboutStory() {
             </span>
             <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-sky-400" />
           </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-slate-900 dark:text-white">
-            <span>{story.titlePart1} </span>
-            <span className="bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
-              {story.titleHighlight}
-            </span>
-          </h2>
         </div>
 
         {/* بخش متون داستان (تک‌ستونه، صاف و با فاصله‌گذاری استاندارد) */}

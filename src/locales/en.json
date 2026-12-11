@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "services": "Services",
+    "services": "What We Do",
     "about": "About Us",
     "contact": "Contact Us"
   },
@@ -14,7 +14,7 @@
     "quickLinks": "Quick Links",
     "servicesTitle": "Our Services",
     "contactTitle": "Get In Touch",
-    "address": "Tech & Innovation District",
+    "address": "Kabul, Afghanistan",
     "email": "info@alphaglow.agency",
     "phone": "+1 (555) 019-2834",
     "rights": "All rights reserved. Powered by Alpha Glow Agency."
@@ -142,11 +142,11 @@
   "titleHighlight": "Alpha Glow",
   "subtitle": "Where art, strategy, and technology converge to craft lasting and luminous brand identities."
  },
- "aboutStory": {
-  "badge": "OUR STORY",
-  "titlePart1": "The Journey of",
-  "titleHighlight": "Alpha Glow",
-  "lead": "Every great beginning starts with a single small step.",
+  "aboutStory": {
+    "badge": "Every brand has a story. Here's ours.",
+    "titlePart1": "The Journey of",
+    "titleHighlight": "Alpha Glow",
+    "lead": "Great beginning starts with a small step.",
   "paragraphs": [
     "Alpha Glow began on August 4, 2025, with an Instagram page and a single goal: turning creativity into valuable services for businesses.",
     "In the first three months, despite continuous efforts, we did not achieve the results we expected. Instead of stopping, we decided to study the market more closely, analyze trending content, and find fresh ways to showcase our work.",
@@ -252,6 +252,19 @@
       "description": "Tell us about your project and we will get back with clear, tailored answers.",
       "button": "Ask a Question"
     }
+  },
+  "clientsStack": {
+    "eyebrow": "ALPHA GLOW CLIENTS",
+    "title": "Brands That Trust Us",
+    "scrollHint": "Scroll to browse"
+  },
+  "brandStoryCta": {
+    "badge": "START THE CONVERSATION",
+    "titleLine1": "Every brand has a story.",
+    "titleLine2": "What's yours?",
+    "subtitle": "Book a free 30-minute call, and we'll start with the questions that matter.",
+    "orderButton": "Start a Project",
+    "callButton": "Book a call"
   }
 
 }

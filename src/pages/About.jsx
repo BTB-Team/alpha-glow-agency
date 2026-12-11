@@ -3,7 +3,8 @@ import AboutHero from "../components/about/AboutHero";
 import AboutMissionVision from "../components/about/AboutMissionVision";
 import AboutStory from "../components/about/AboutStory";
 import AboutCTA from "../components/AboutCTA";
-import AboutStats from "../components/home/AboutStats";
+import BrandStoryCTA from "../components/BrandStoryCTA";
+
 
 export default function About() {
   return (
@@ -12,7 +13,7 @@ export default function About() {
       <AboutStory/>
       <AboutMissionVision/>
       <AboutFounder/>
-      <AboutCTA/>
+      <BrandStoryCTA/>
     </>
   );
 }

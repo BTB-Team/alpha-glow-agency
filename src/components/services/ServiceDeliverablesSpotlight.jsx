@@ -171,15 +171,6 @@ export default function ServiceDeliverablesSpotlight({
       dir={isRTL ? 'rtl' : 'ltr'}
       className="relative w-full py-20 md:py-28 overflow-hidden bg-[#0c1836] dark:bg-[#030712] border-t border-white/10 transition-colors duration-500"
     >
-      {/* هاله‌های نوری عمیق و هماهنگ با پالت برند در هر دو حالت لایت و دارک */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[#213668]/55 dark:bg-[#213668]/35 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[420px] rounded-full bg-sky-400/12 dark:bg-sky-500/10 blur-[150px]"
-      />
 
       <div className="container-custom max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* هدر وسط‌چین سکشن */}
