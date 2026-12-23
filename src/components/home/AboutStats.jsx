@@ -120,13 +120,13 @@ export default function AboutStats() {
             return (
               <div
                 key={stat.id}
-                className="alpha-glass-control alpha-bottom-lamp group rounded-2xl px-4 py-4 sm:px-5 sm:py-5 bg-white/80 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.11] !border !border-[#0c1836]/15 hover:!border-[#0c1836]/40 dark:!border-white/15 dark:hover:!border-white/35 shadow-[0_8px_24px_rgba(12,24,54,0.06)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-2.5 sm:gap-4"
+                className="alpha-glass-control alpha-bottom-lamp group h-full rounded-2xl px-4 py-4 sm:px-5 sm:py-5 bg-white/80 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.11] !border !border-[#0c1836]/15 hover:!border-[#0c1836]/40 dark:!border-white/15 dark:hover:!border-white/35 shadow-[0_8px_24px_rgba(12,24,54,0.06)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-start justify-between gap-2.5 sm:gap-4"
               >
-                {/* عدد بالارونده و عنوان */}
+                {/* عدد بالارونده و عنوان (هم‌تراز از بالا در تمام کارت‌ها) */}
                 <div className="relative z-10 flex flex-col items-start text-start min-w-0">
                   <span
                     dir="ltr"
-                    className="text-2xl sm:text-3xl md:text-4xl font-black font-heading tracking-tight bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent leading-none mb-1.5 tabular-nums"
+                    className="text-2xl sm:text-3xl md:text-4xl font-black font-heading tracking-tight bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent leading-none mb-2 tabular-nums"
                   >
                     <AnimatedCounter
                       value={stat.value}
@@ -139,8 +139,8 @@ export default function AboutStats() {
                   </span>
                 </div>
 
-                {/* آیکن شیشه‌ای */}
-                <div className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-xl alpha-glass-control bg-[#0c1836]/[0.05] dark:bg-white/[0.08] !border !border-[#0c1836]/12 dark:!border-white/15 flex items-center justify-center text-[#0c1836] dark:text-sky-300 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                {/* آیکن شیشه‌ای (وسط‌چین عمودی) */}
+                <div className="relative z-10 self-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl alpha-glass-control bg-[#0c1836]/[0.05] dark:bg-white/[0.08] !border !border-[#0c1836]/12 dark:!border-white/15 flex items-center justify-center text-[#0c1836] dark:text-sky-300 shrink-0 transition-transform duration-300 group-hover:scale-105">
                   <StatIcon className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.8} />
                 </div>
               </div>

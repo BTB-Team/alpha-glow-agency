@@ -865,7 +865,7 @@
   "about": {
      "logoImage": "home-about.webp",
     "stats": [
-      { "id": "projects", "value": "+100", "icon": "Briefcase" },
+      { "id": "projects", "value": "+350", "icon": "Briefcase" },
       { "id": "orders", "value": "+500", "icon": "Layers" },
       { "id": "clients", "value": "+80", "icon": "Users" },
       { "id": "experience", "value": "+1", "icon": "Calendar" }
