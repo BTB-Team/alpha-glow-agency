@@ -57,6 +57,99 @@ const sanitize = (val) =>
     .replace(/[<>]/g, '')
     .trim();
 
+const toEnglishDigits = (val) =>
+  String(val || '')
+    .replace(/[۰-۹]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 1728))
+    .replace(/[٠-٩]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 1584));
+
+// کامپوننت Select اختصاصی با رنگ‌بندی کاملاً سفید و سرمه‌ای (بدون آبی پیش‌فرض مرورگر)
+function CustomSelect({ value, options, onChange, detectedLang, hasError }) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutsideClick = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [open]);
+
+  const selectedOption = options.find((opt) => opt.id === value) || options[0];
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        className={`w-full flex items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm font-body bg-white dark:bg-white/[0.04] text-[#0c1836] dark:text-white border transition-all duration-200 outline-none cursor-pointer ${
+          hasError
+            ? 'border-rose-500/80'
+            : open
+            ? 'border-[#0c1836] dark:border-white'
+            : 'border-[#0c1836]/20 hover:border-[#0c1836]/50 dark:border-white/15 dark:hover:border-white/40'
+        }`}
+      >
+        <span className="truncate">{selectedOption?.label[detectedLang]}</span>
+        <svg
+          className={`w-4 h-4 shrink-0 text-[#0c1836]/70 dark:text-white/70 transition-transform duration-200 ${
+            open ? 'rotate-180' : ''
+          }`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      {open && (
+        <div className="absolute z-30 mt-1.5 w-full rounded-xl p-1.5 bg-white dark:bg-[#081229] border border-[#0c1836]/20 dark:border-white/20 shadow-[0_16px_40px_-10px_rgba(12,24,54,0.28)] dark:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.85)] space-y-1">
+          {options.map((item) => {
+            const isSelected = item.id === value;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  onChange(item.id);
+                  setOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-body transition-colors duration-150 cursor-pointer text-start ${
+                  isSelected
+                    ? 'bg-[#0c1836] text-white font-bold dark:bg-white dark:text-[#0c1836]'
+                    : 'text-[#0c1836] hover:bg-[#0c1836]/[0.08] dark:text-white/90 dark:hover:bg-white/[0.12]'
+                }`}
+              >
+                <span>{item.label[detectedLang]}</span>
+                {isSelected && (
+                  <svg
+                    className="w-3.5 h-3.5 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ProjectRequestModal({
   isOpen: controlledOpen,
   onClose,
@@ -223,8 +316,9 @@ export default function ProjectRequestModal({
         ? 'لطفاً یک ایمیل معتبر وارد کنید.'
         : 'Please enter a valid email address.';
     }
+    const normalizedPhone = toEnglishDigits(sanitize(formData.phone));
     const phonePattern = /^[+\d\s()-]{7,20}$/;
-    if (!phonePattern.test(sanitize(formData.phone))) {
+    if (!phonePattern.test(normalizedPhone)) {
       errs.phone = isRTL
         ? 'لطفاً شماره تماس یا واتساپ معتبر وارد کنید.'
         : 'Please enter a valid phone or WhatsApp number.';
@@ -295,7 +389,7 @@ export default function ProjectRequestModal({
       id: requestCode,
       fullName: sanitize(formData.fullName),
       email: sanitize(formData.email),
-      phone: sanitize(formData.phone),
+      phone: toEnglishDigits(sanitize(formData.phone)),
       country: sanitize(formData.country),
       service: formData.services.join(', '),
       services: formData.services,
@@ -329,6 +423,20 @@ export default function ProjectRequestModal({
       setTimeout(() => {
         setIsSubmitting(false);
         setSubmittedData(orderRecord);
+        setStep(1);
+        setFormData({
+          fullName: '',
+          email: '',
+          phone: '',
+          country: '',
+          services: [],
+          budgetRange: '$500 - $1,500',
+          customBudget: '',
+          timeline: '2 - 4 Weeks',
+          description: '',
+          honeypot: '',
+        });
+        setErrors({});
       }, 450);
     } catch {
       setIsSubmitting(false);
@@ -355,14 +463,14 @@ export default function ProjectRequestModal({
   };
 
   const inputClass = (hasErr) =>
-    `w-full rounded-xl px-4 py-3 text-sm font-body bg-slate-50 dark:bg-white/[0.04] text-[#0c1836] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 border transition-all duration-200 outline-none ${
+    `w-full rounded-xl px-4 py-3 text-sm font-body bg-white dark:bg-white/[0.04] text-[#0c1836] dark:text-white placeholder:text-[#0c1836]/40 dark:placeholder:text-white/40 border transition-all duration-200 outline-none ${
       hasErr
         ? 'border-rose-500/80 focus:border-rose-500'
-        : 'border-[#0c1836]/15 dark:border-white/15 focus:border-[#0c1836] dark:focus:border-sky-400'
+        : 'border-[#0c1836]/20 hover:border-[#0c1836]/45 focus:border-[#0c1836] dark:border-white/15 dark:hover:border-white/35 dark:focus:border-white'
     }`;
 
   const labelClass =
-    'block text-xs sm:text-[13px] font-bold font-body text-[#0c1836]/85 dark:text-slate-200 mb-2';
+    'block text-xs sm:text-[13px] font-bold font-body text-[#0c1836]/90 dark:text-white/90 mb-2';
 
   return (
     <div
@@ -375,25 +483,25 @@ export default function ProjectRequestModal({
         className="fixed inset-0 bg-[#030712]/70 dark:bg-[#020617]/85 backdrop-blur-md transition-opacity duration-300"
       />
 
-      {/* بدنه اصلی مودال هماهنگ با تم پروژه */}
-      <div className="alpha-glass-control relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain alpha-no-scrollbar !rounded-3xl p-6 sm:p-8 !bg-white dark:!bg-[#081229]/95 !border !border-[#0c1836]/15 dark:!border-sky-400/20 backdrop-blur-2xl shadow-[0_30px_90px_-20px_rgba(12,24,54,0.28)] dark:shadow-[0_35px_95px_-20px_rgba(0,0,0,0.85)]">
-        {/* درخشش خطی ظریف روی لبه بالایی مودال */}
+      {/* بدنه اصلی مودال با پالت کاملاً سفید و سرمه‌ای */}
+      <div className="alpha-glass-control relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain alpha-no-scrollbar !rounded-3xl p-6 sm:p-8 !bg-white dark:!bg-[#081229]/95 !border !border-[#0c1836]/15 dark:!border-white/15 backdrop-blur-2xl shadow-[0_30px_90px_-20px_rgba(12,24,54,0.28)] dark:shadow-[0_35px_95px_-20px_rgba(0,0,0,0.85)]">
+        {/* خط ظریف لبه بالایی مودال */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/40 dark:via-sky-300/60 to-transparent"
+          className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#0c1836]/25 dark:via-white/35 to-transparent"
         />
 
         {/* هدر مودال + دکمه بستن */}
-        <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[#0c1836]/10 dark:border-white/10">
+        <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[#0c1836]/12 dark:border-white/12">
           <div>
             <span
-              className={`inline-block text-[11px] font-bold uppercase text-blue-900 dark:text-sky-300 font-body mb-1 ${
+              className={`inline-block text-[11px] font-bold uppercase text-[#0c1836]/65 dark:text-white/70 font-body mb-1 ${
                 isRTL ? 'tracking-[0.1em]' : 'tracking-[0.22em]'
               }`}
             >
               {isRTL ? 'شروع همکاری با الفاگلو' : 'START YOUR PROJECT'}
             </span>
-            <h3 className="text-xl sm:text-2xl font-black font-heading bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent">
+            <h3 className="text-xl sm:text-2xl font-black font-heading text-[#0c1836] dark:text-white">
               {isRTL ? 'ثبت درخواست پروژه' : 'Submit Project Request'}
             </h3>
           </div>
@@ -402,7 +510,7 @@ export default function ProjectRequestModal({
             type="button"
             onClick={handleClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 hover:bg-[#0c1836] text-[#0c1836] hover:text-white dark:bg-white/[0.07] dark:hover:bg-white dark:text-white dark:hover:text-[#0c1836] transition-all duration-200 cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-full flex items-center justify-center bg-[#0c1836]/[0.07] hover:bg-[#0c1836] text-[#0c1836] hover:text-white dark:bg-white/[0.08] dark:hover:bg-white dark:text-white dark:hover:text-[#0c1836] transition-all duration-200 cursor-pointer shrink-0"
           >
             <svg
               className="w-4 h-4"
@@ -442,8 +550,8 @@ export default function ProjectRequestModal({
                     <span
                       className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center transition-colors ${
                         isActive || isDone
-                          ? 'bg-[#0c1836] text-white dark:bg-sky-400 dark:text-[#030712]'
-                          : 'bg-slate-200 text-slate-500 dark:bg-white/10 dark:text-slate-400'
+                          ? 'bg-[#0c1836] text-white dark:bg-white dark:text-[#0c1836]'
+                          : 'bg-[#0c1836]/10 text-[#0c1836]/55 dark:bg-white/10 dark:text-white/50'
                       }`}
                     >
                       {item.num}
@@ -452,17 +560,17 @@ export default function ProjectRequestModal({
                       className={`text-xs font-bold font-body transition-colors ${
                         isActive
                           ? 'text-[#0c1836] dark:text-white'
-                          : 'text-slate-400 dark:text-slate-500'
+                          : 'text-[#0c1836]/45 dark:text-white/45'
                       }`}
                     >
                       {item.label}
                     </span>
                   </div>
-                  <div className="w-full h-1 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                  <div className="w-full h-1 rounded-full bg-[#0c1836]/12 dark:bg-white/12 overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
                         isActive || isDone
-                          ? 'w-full bg-[#0c1836] dark:bg-sky-400'
+                          ? 'w-full bg-[#0c1836] dark:bg-white'
                           : 'w-0'
                       }`}
                     />
@@ -474,9 +582,9 @@ export default function ProjectRequestModal({
         )}
 
         {submittedData ? (
-          /* پیام تأیید پس از ثبت موفق سفارش */
+          /* پیام تأیید پس از ثبت موفق سفارش (فونت ۱۶ پیکسل بدون font-body) */
           <div className="py-4 text-center flex flex-col items-center justify-center space-y-4">
-            <div className="w-14 h-14 rounded-full flex items-center justify-center bg-[#0c1836] text-white dark:bg-sky-400 dark:text-[#030712] shadow-lg">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center bg-[#0c1836] text-white dark:bg-white dark:text-[#0c1836] shadow-lg">
               <svg
                 className="w-7 h-7"
                 viewBox="0 0 24 24"
@@ -490,36 +598,36 @@ export default function ProjectRequestModal({
               </svg>
             </div>
 
-            <span className="px-3.5 py-1 rounded-full text-xs font-bold font-body bg-[#0c1836]/8 text-[#0c1836] dark:bg-sky-400/15 dark:text-sky-300 border border-[#0c1836]/15 dark:border-sky-400/30">
+            <span className="px-3.5 py-1 rounded-full text-[16px] font-bold bg-[#0c1836]/[0.07] text-[#0c1836] dark:bg-white/10 dark:text-white border border-[#0c1836]/15 dark:border-white/25">
               {isRTL
                 ? `شماره پیگیری: ${submittedData.id}`
                 : `Request ID: ${submittedData.id}`}
             </span>
 
-            <h4 className="text-lg sm:text-xl font-black font-heading text-[#0c1836] dark:text-white">
+            <h4 className="text-[16px] font-bold text-[#0c1836] dark:text-white">
               {isRTL
                 ? 'درخواست پروژه شما با موفقیت ثبت شد!'
                 : 'Your Project Request Has Been Received!'}
             </h4>
 
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-md leading-relaxed font-body">
+            <p className="text-[16px] text-[#0c1836]/75 dark:text-white/75 max-w-md leading-relaxed">
               {isRTL
                 ? `${submittedData.fullName} عزیز، جزئیات سفارش شما ثبت شد. تیم الفاگلو در کوتاه‌ترین زمان از طریق ایمیل یا واتساپ با شما تماس می‌گیرد.`
                 : `Thank you, ${submittedData.fullName}. Your request is logged and our team will reach out via Email or WhatsApp shortly.`}
             </p>
 
             {/* خلاصه فشرده سفارش */}
-            <div className="w-full rounded-2xl p-4 bg-slate-50 dark:bg-white/[0.04] border border-[#0c1836]/10 dark:border-white/10 text-xs sm:text-sm space-y-2.5 text-start font-body">
+            <div className="w-full rounded-2xl p-4 bg-[#0c1836]/[0.04] dark:bg-white/[0.04] border border-[#0c1836]/12 dark:border-white/12 text-[16px] space-y-2.5 text-start">
               <div className="flex justify-between gap-4">
-                <span className="text-slate-500 dark:text-slate-400 shrink-0">
+                <span className="text-[#0c1836]/60 dark:text-white/60 shrink-0">
                   {isRTL ? 'خدمات:' : 'Services:'}
                 </span>
-                <span className="font-bold text-[#0c1836] dark:text-sky-300 text-end">
+                <span className="font-bold text-[#0c1836] dark:text-white text-end">
                   {submittedData.service}
                 </span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="text-slate-500 dark:text-slate-400 shrink-0">
+                <span className="text-[#0c1836]/60 dark:text-white/60 shrink-0">
                   {isRTL ? 'بودجه و زمان:' : 'Budget & Timeline:'}
                 </span>
                 <span dir="ltr" className="font-bold text-[#0c1836] dark:text-white">
@@ -527,10 +635,10 @@ export default function ProjectRequestModal({
                 </span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="text-slate-500 dark:text-slate-400 shrink-0">
+                <span className="text-[#0c1836]/60 dark:text-white/60 shrink-0">
                   {isRTL ? 'تماس:' : 'Contact:'}
                 </span>
-                <span dir="ltr" className="font-semibold text-slate-700 dark:text-slate-200">
+                <span dir="ltr" className="font-semibold text-[#0c1836]/85 dark:text-white/85">
                   {submittedData.country} ({submittedData.phone})
                 </span>
               </div>
@@ -541,7 +649,7 @@ export default function ProjectRequestModal({
                 href="https://wa.me/message/5YJKPWGRTLRHD1"
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] transition-all"
+                className="px-5 py-2.5 rounded-full text-[16px] font-bold bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-white/85 dark:text-[#0c1836] transition-all"
               >
                 {isRTL ? 'پیگیری در واتساپ' : 'Message on WhatsApp'}
               </a>
@@ -549,7 +657,7 @@ export default function ProjectRequestModal({
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[#0c1836]/20 dark:border-white/20 text-[#0c1836] dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-full text-[16px] font-semibold border border-[#0c1836]/25 dark:border-white/25 text-[#0c1836] dark:text-white hover:bg-[#0c1836]/[0.07] dark:hover:bg-white/10 transition-all cursor-pointer"
               >
                 {isRTL ? 'ثبت درخواست جدید' : 'Submit Another'}
               </button>
@@ -576,7 +684,7 @@ export default function ProjectRequestModal({
             {step === 1 ? (
               /* مرحله اول: جزئیات پروژه */
               <div className="space-y-5">
-                {/* انتخاب خدمات با دکمه‌های تمیز (بدون Dropdown شلوغ) */}
+                {/* انتخاب خدمات با پالت کاملاً سفید و سرمه‌ای */}
                 <div>
                   <label className={labelClass}>
                     {isRTL ? 'خدمات موردنیاز *' : 'Required Services *'}
@@ -591,16 +699,16 @@ export default function ProjectRequestModal({
                           onClick={() => toggleService(srv.id)}
                           className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs sm:text-sm font-bold font-body border transition-all duration-200 cursor-pointer text-start ${
                             isChecked
-                              ? 'bg-[#0c1836] text-white border-[#0c1836] dark:bg-sky-400 dark:text-[#030712] dark:border-sky-400 shadow-sm'
-                              : 'bg-slate-50 text-[#0c1836]/80 border-[#0c1836]/15 hover:border-[#0c1836]/40 dark:bg-white/[0.04] dark:text-slate-200 dark:border-white/15 dark:hover:border-white/35'
+                              ? 'bg-[#0c1836] text-white border-[#0c1836] hover:bg-[#172b5c] dark:bg-white dark:text-[#0c1836] dark:border-white dark:hover:bg-white/90 shadow-sm'
+                              : 'bg-white text-[#0c1836] border-[#0c1836]/20 hover:bg-[#0c1836]/[0.07] hover:border-[#0c1836]/50 dark:bg-white/[0.04] dark:text-white/90 dark:border-white/15 dark:hover:bg-white/[0.12] dark:hover:border-white/40'
                           }`}
                         >
                           <span>{srv.label[detectedLang]}</span>
                           <span
                             className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                               isChecked
-                                ? 'border-white dark:border-[#030712] bg-white/20 dark:bg-[#030712]/15'
-                                : 'border-[#0c1836]/30 dark:border-white/30'
+                                ? 'border-white dark:border-[#0c1836] bg-white/20 dark:bg-[#0c1836]/15'
+                                : 'border-[#0c1836]/35 dark:border-white/35'
                             }`}
                           >
                             {isChecked && (
@@ -626,27 +734,19 @@ export default function ProjectRequestModal({
                   )}
                 </div>
 
-                {/* بودجه و زمان */}
+                {/* بودجه و زمان با Dropdown اختصاصی سفید و سرمه‌ای */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className={labelClass}>
                       {isRTL ? 'بودجه تقریبی *' : 'Estimated Budget *'}
                     </label>
-                    <select
+                    <CustomSelect
                       value={formData.budgetRange}
-                      onChange={(e) => handleFieldChange('budgetRange', e.target.value)}
-                      className={`${inputClass(errors.budget)} cursor-pointer`}
-                    >
-                      {BUDGET_RANGES.map((item) => (
-                        <option
-                          key={item.id}
-                          value={item.id}
-                          className="bg-white text-[#0c1836] dark:bg-[#081229] dark:text-white"
-                        >
-                          {item.label[detectedLang]}
-                        </option>
-                      ))}
-                    </select>
+                      options={BUDGET_RANGES}
+                      onChange={(val) => handleFieldChange('budgetRange', val)}
+                      detectedLang={detectedLang}
+                      hasError={Boolean(errors.budget)}
+                    />
 
                     {formData.budgetRange === 'custom' && (
                       <input
@@ -666,31 +766,23 @@ export default function ProjectRequestModal({
                     <label className={labelClass}>
                       {isRTL ? 'زمان‌بندی موردنظر *' : 'Preferred Timeline *'}
                     </label>
-                    <select
+                    <CustomSelect
                       value={formData.timeline}
-                      onChange={(e) => handleFieldChange('timeline', e.target.value)}
-                      className={`${inputClass(errors.timeline)} cursor-pointer`}
-                    >
-                      {TIMELINES.map((item) => (
-                        <option
-                          key={item.id}
-                          value={item.id}
-                          className="bg-white text-[#0c1836] dark:bg-[#081229] dark:text-white"
-                        >
-                          {item.label[detectedLang]}
-                        </option>
-                      ))}
-                    </select>
+                      options={TIMELINES}
+                      onChange={(val) => handleFieldChange('timeline', val)}
+                      detectedLang={detectedLang}
+                      hasError={Boolean(errors.timeline)}
+                    />
                   </div>
                 </div>
 
                 {/* توضیحات کوتاه پروژه */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-xs sm:text-[13px] font-bold font-body text-[#0c1836]/85 dark:text-slate-200">
+                    <label className="text-xs sm:text-[13px] font-bold font-body text-[#0c1836]/90 dark:text-white/90">
                       {isRTL ? 'توضیحات پروژه *' : 'Project Brief *'}
                     </label>
-                    <span className="text-[11px] font-body text-slate-400 tabular-nums">
+                    <span className="text-[11px] font-body text-[#0c1836]/45 dark:text-white/45 tabular-nums">
                       {formData.description.length}/1000
                     </span>
                   </div>
@@ -719,7 +811,7 @@ export default function ProjectRequestModal({
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] text-xs sm:text-sm font-bold font-body shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-white/85 dark:text-[#0c1836] text-xs sm:text-sm font-bold font-body shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                   >
                     <span>{isRTL ? 'مرحله بعد' : 'Continue'}</span>
                     <svg
@@ -815,11 +907,11 @@ export default function ProjectRequestModal({
                 </div>
 
                 {/* فوتر مرحله دوم: بازگشت + ثبت نهایی */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#0c1836]/10 dark:border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#0c1836]/12 dark:border-white/12">
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold font-body text-[#0c1836] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold font-body text-[#0c1836] dark:text-white hover:bg-[#0c1836]/[0.07] dark:hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     <svg
                       className={`w-4 h-4 ${isRTL ? '' : 'rotate-180'}`}
@@ -839,7 +931,7 @@ export default function ProjectRequestModal({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-sky-100 dark:text-[#0c1836] text-xs sm:text-sm font-bold font-body shadow-md transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
+                    className="group inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0c1836] hover:bg-[#172b5c] text-white dark:bg-white dark:hover:bg-white/85 dark:text-[#0c1836] text-xs sm:text-sm font-bold font-body shadow-md transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
                   >
                     <span>
                       {isSubmitting

@@ -11,9 +11,9 @@ export default function CustomCursor() {
     if (!ctx) return;
 
     let rafId;
-    const points = [];
-    const maxPoints = 20;
-    let currentPos = null;
+    const particles = [];
+    const ripples = [];
+    let lastSpawnTime = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -26,82 +26,159 @@ export default function CustomCursor() {
 
     resize();
 
-    const handlePointerMove = (e) => {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      currentPos = { x: e.clientX, y: e.clientY };
-      points.push({ x: e.clientX, y: e.clientY, life: 1 });
-      if (points.length > maxPoints) {
-        points.shift();
+    // ساخت ذرات به‌صورت هاله‌ای در اطراف موس (نه روی یک خط)
+    const spawnFairyDust = (x, y, isBurst = false) => {
+      const spreadAngle = Math.random() * Math.PI * 2;
+      // شعاع پخش هاله‌ای اطراف کرسر (بین ۶ تا ۳۴ پیکسل)
+      const spreadDist = isBurst ? Math.random() * 8 : 6 + Math.random() * 28;
+      const startX = x + Math.cos(spreadAngle) * spreadDist;
+      const startY = y + Math.sin(spreadAngle) * spreadDist;
+
+      const moveAngle = Math.random() * Math.PI * 2;
+      const speed = isBurst ? 0.8 + Math.random() * 1.6 : 0.12 + Math.random() * 0.4;
+
+      particles.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(moveAngle) * speed,
+        vy: isBurst ? Math.sin(moveAngle) * speed : 0.18 + Math.random() * 0.42,
+        size: isBurst ? 2.6 + Math.random() * 2.4 : 2.0 + Math.random() * 2.6,
+        isStar: Math.random() > 0.35, // ستاره چهارپر یا نقطه درخشان
+        rotation: Math.random() * Math.PI,
+        rotationSpeed: (Math.random() - 0.5) * 0.07,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.18 + Math.random() * 0.16,
+        swayOffset: Math.random() * Math.PI * 2,
+        colorIndex: Math.floor(Math.random() * 3),
+        life: 1,
+        decay: isBurst ? 0.02 + Math.random() * 0.014 : 0.016 + Math.random() * 0.014,
+      });
+
+      if (particles.length > 90) {
+        particles.shift();
       }
     };
 
-    const handleMouseLeave = () => {
-      points.length = 0;
-      currentPos = null;
+    const drawSparkle = (x, y, size, rotation) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.beginPath();
+      const inner = size * 0.26;
+      for (let i = 0; i < 8; i += 1) {
+        const r = i % 2 === 0 ? size : inner;
+        const a = (i * Math.PI) / 4;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const handleMouseMove = (e) => {
+      const now = performance.now();
+      // در هر حرکت، ۲ ذره در نقاط مختلف هاله اطراف موس ساخته می‌شود
+      if (now - lastSpawnTime > 22) {
+        spawnFairyDust(e.clientX, e.clientY, false);
+        spawnFairyDust(e.clientX, e.clientY, false);
+        lastSpawnTime = now;
+      }
+    };
+
+    const handleMouseDown = (e) => {
+      // موج کلیک
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        radius: 5,
+        maxRadius: 42,
+        life: 1,
+      });
+
+      // پخش شدن ذرات درخشان هنگام کلیک
+      for (let i = 0; i < 8; i += 1) {
+        spawnFairyDust(e.clientX, e.clientY, true);
+      }
     };
 
     const render = () => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       const isDark = document.documentElement.classList.contains('dark');
-      const rgb = isDark ? '56, 189, 248' : '33, 54, 104';
+      const darkPalette = ['255, 255, 255', '186, 230, 253', '125, 211, 252'];
+      const lightPalette = ['12, 24, 54', '37, 99, 235', '14, 165, 233'];
+      const palette = isDark ? darkPalette : lightPalette;
 
-      for (let i = points.length - 1; i >= 0; i -= 1) {
-        points[i].life -= 0.06;
-        if (points[i].life <= 0) {
-          points.splice(i, 1);
-        }
-      }
+      // ۱. رسم موج‌های کلیک
+      for (let i = ripples.length - 1; i >= 0; i -= 1) {
+        const r = ripples[i];
+        r.radius += (r.maxRadius - r.radius) * 0.14;
+        r.life -= 0.04;
 
-      if (points.length > 0 && currentPos) {
-        // اتصال آخرین نقطه دقیقاً به نوک فعلی کرسر برای حذف هرگونه فاصله
-        const head = points[points.length - 1];
-        head.x = currentPos.x;
-        head.y = currentPos.y;
-
-        if (points.length > 1) {
-          for (let i = 1; i < points.length; i += 1) {
-            const p0 = points[i - 1];
-            const p1 = points[i];
-            const progress = i / points.length;
-            // شفافیت بیشتر برای حس لطیف و شیشه‌ای
-            const alpha = progress * p1.life * (isDark ? 0.42 : 0.3);
-
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-            // ضخامت بیشتر که به سمت دم باریک می‌شود
-            ctx.lineWidth = Math.max(1, progress * 6.5);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.stroke();
-          }
+        if (r.life <= 0) {
+          ripples.splice(i, 1);
+          continue;
         }
 
-        // نقطه شروع دنباله دقیقاً روی نوک کرسر
+        const rippleRgb = isDark ? '125, 211, 252' : '33, 54, 104';
         ctx.beginPath();
-        ctx.arc(currentPos.x, currentPos.y, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${(head.life * (isDark ? 0.55 : 0.42)).toFixed(3)})`;
-        ctx.shadowColor = `rgba(${rgb}, 0.45)`;
-        ctx.shadowBlur = isDark ? 8 : 5;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${rippleRgb}, ${(r.life * (isDark ? 0.6 : 0.4)).toFixed(3)})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
       }
 
+      // ۲. رسم هاله‌ی گرد پریان
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
+        const p = particles[i];
+        p.twinklePhase += p.twinkleSpeed;
+        p.vy += 0.016; // ریزش آرام به سمت پایین
+        p.vx *= 0.985;
+        p.x += p.vx + Math.sin(p.twinklePhase + p.swayOffset) * 0.22;
+        p.y += p.vy;
+        p.rotation += p.rotationSpeed;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        const twinkle = 0.5 + 0.5 * Math.sin(p.twinklePhase);
+        const alpha = p.life * twinkle * (isDark ? 0.95 : 0.78);
+        const rgb = palette[p.colorIndex];
+        const currentSize = p.size * (0.45 + 0.55 * p.life);
+
+        ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+        ctx.shadowColor = `rgba(${rgb}, ${(alpha * 0.9).toFixed(3)})`;
+        ctx.shadowBlur = isDark ? 10 : 5;
+
+        if (p.isStar) {
+          drawSparkle(p.x, p.y, currentSize * 1.6, p.rotation);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, currentSize * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.shadowBlur = 0;
       rafId = requestAnimationFrame(render);
     };
 
     window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
     rafId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', handlePointerMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mousedown', handleMouseDown);
     };
   }, []);
 
