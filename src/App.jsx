@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Routes, Route, Navigate, Outlet, useParams, useNavigate, BrowserRouter, useLocation } from 'react-router-dom';
 import { useStore } from './store/useStore';
 
+
 // کامپوننت‌های مشترک از روت پوشه components
 import Footer from './components/Footer';
 import ProjectRequestModal from './components/ProjectRequestModal';
@@ -15,6 +16,7 @@ import ScrollToTop from './components/ScrollToTop';
 import AutoScrollTop from './components/AutoScrollTop';
 import Portfolio from './pages/Portfolio';
 import Preloader from './components/Preloader';
+import CustomCursor from './components/CustomCursor';
 
 function PublicLayout() {
   const { lang } = useParams();
@@ -74,10 +76,9 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       {/* پرلودر در بالاترین سطح ریشه قرار می‌گیرد تا روی هدر و تمام صفحات بیفتد */}
-      {/* <Preloader /> */}
-      
+      <Preloader />
       <AutoScrollTop />
-      
+      <CustomCursor />
       <Routes>
         <Route path="/" element={<Navigate to="/en" replace />} />
 

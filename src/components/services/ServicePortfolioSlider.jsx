@@ -105,32 +105,10 @@ function ContinuousDeckCard({
   onSelectCard,
   setCardRef,
 }) {
-  const videoRef = useRef(null);
-  const [videoFailed, setVideoFailed] = useState(false);
-
   const isEmpty = slot.isEmpty;
   const item = slot.item;
   const isWebsiteProject = !isEmpty && item?.category === 'website-design';
   const projectHref = isWebsiteProject ? `/${currentLang}/portfolio/${item.slug}` : '';
-
-  const pool =
-    CATEGORY_FALLBACKS[item?.category] || CATEGORY_FALLBACKS['website-design'];
-  const posterUrl = item ? resolvePortfolioImage(item.mainImage) || pool[0] : '';
-  const hasVideo = Boolean(!isEmpty && item?.previewVideo && !videoFailed);
-
-  useEffect(() => {
-    setVideoFailed(false);
-  }, [slot.uid]);
-
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid || !hasVideo) return;
-    if (isCentered) {
-      vid.play().catch(() => {});
-    } else {
-      vid.pause();
-    }
-  }, [isCentered, hasVideo]);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -214,23 +192,6 @@ function ContinuousDeckCard({
         alt={title}
         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       />
-
-      {hasVideo && (
-        <video
-          ref={videoRef}
-          key={item.previewVideo}
-          src={item.previewVideo}
-          poster={posterUrl}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onError={() => setVideoFailed(true)}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-            isCentered ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      )}
 
       <div
         aria-hidden="true"

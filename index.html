@@ -7,6 +7,28 @@
     <title>alpha-glow-agency</title>
   </head>
   <body style="background-color: rgb(37, 34, 34);">
+    <!-- فیلتر شکست نور لبه‌های Liquid Glass (در کل سایت یک‌بار لود می‌شود) -->
+    <svg style="position: fixed; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+      <defs>
+        <filter id="hairline-edge-refraction" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feImage
+            result="thinMap"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><radialGradient id='thinEdge' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='rgb(128,128,128)'/><stop offset='88%' stop-color='rgb(128,128,128)'/><stop offset='97%' stop-color='rgb(148,108,128)'/><stop offset='100%' stop-color='rgb(108,148,128)'/></radialGradient></defs><rect width='200' height='200' fill='url(%23thinEdge)'/></svg>"
+          />
+          <feGaussianBlur in="thinMap" stdDeviation="1" result="smoothThin" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="smoothThin"
+            scale="9"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

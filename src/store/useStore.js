@@ -40,4 +40,7 @@ export const useStore = create((set) => ({
         referenceProject: null,
       },
     }),
+  // وضعیت اتمام پرلودر برای شروع به‌موقع انیمیشن هیرو
+  isAppReady: false,
+  setAppReady: (ready) => set({ isAppReady: ready }),
 }));

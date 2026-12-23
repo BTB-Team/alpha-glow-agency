@@ -7,6 +7,7 @@ import AboutStats from '../home/AboutStats';
 export default function AboutMissionVision() {
   const { lang } = useParams();
   const currentLang = lang === 'fa' ? 'fa' : 'en';
+  const isRTL = currentLang === 'fa';
   const t = currentLang === 'en' ? en : fa;
 
   const data = t.aboutMissionVision;
@@ -30,72 +31,83 @@ export default function AboutMissionVision() {
   ];
 
   return (
-    <section className="relative w-full py-20 md:py-28 overflow-hidden bg-slate-50 dark:bg-[#030712] transition-colors duration-500">
-      {/* هاله‌های نوری ملایم در پس‌زمینه */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-72 h-72 bg-blue-500/10 dark:bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-72 h-72 bg-sky-400/10 dark:bg-sky-500/15 rounded-full blur-3xl pointer-events-none" />
+    <section
+      dir={isRTL ? 'rtl' : 'ltr'}
+      className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500"
+    >
+      {/* هاله نوری ملایم هم‌رنگ پالت اصلی پروژه */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[360px] rounded-full bg-[#213668]/6 dark:bg-[#213668]/25 blur-[140px]"
+      />
 
-      <div className="container-custom relative z-10 max-w-6xl mx-auto">
-        
+      <div className="container-custom relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
         {/* هدر سکشن */}
         <div className="flex flex-col items-center text-center mb-14 md:mb-16">
           <div className="flex items-center gap-4 mb-3">
             <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-r from-transparent via-blue-500 to-sky-400" />
-            <span className="text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-blue-900 dark:text-sky-300 font-body">
+            <span
+              className={`text-xs md:text-sm font-bold uppercase text-blue-900 dark:text-sky-300 font-body ${
+                isRTL ? 'tracking-[0.12em]' : 'tracking-[0.28em]'
+              }`}
+            >
               {data.badge}
             </span>
             <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-sky-400" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-[#0c1836] dark:text-white">
             <span>{data.titlePart1} </span>
-            <span className="bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
+            <span className="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
               {data.titleHighlight}
             </span>
           </h2>
         </div>
 
-        {/* شبکه دو ستونه کارت‌ها با کلاس alpha-glass-bar */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        {/* شبکه دو ستونه کارت‌ها با گلس اصلی پروژه */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {cards.map((card) => {
             const IconComponent = card.icon;
             return (
               <div
                 key={card.id}
-                className="alpha-glass-bar group relative rounded-[28px] p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden"
+                className="alpha-glass-control !rounded-2xl group relative p-7 sm:p-9 bg-white/80 dark:bg-white/[0.05] !border !border-[#0c1836]/15 dark:!border-white/15 hover:!border-[#0c1836]/35 dark:hover:!border-white/30 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  {/* هدر کارت: آیکون بزرگ و بولد بدون پس‌زمینه + عنوان */}
+                  {/* هدر کارت: آیکون هماهنگ با پالت اصلی + عنوان */}
                   <div className="flex items-center gap-4 mb-6">
-                    <IconComponent
-                      size={64}
-                      strokeWidth={2.5}
-                      className="text-blue-700 dark:text-sky-400 shrink-0 transition-transform duration-500 group-hover:scale-110"
-                    />
+                    <div className="w-14 h-14 rounded-2xl bg-[#0c1836]/[0.06] dark:bg-white/[0.08] border border-[#0c1836]/12 dark:border-white/15 flex items-center justify-center text-[#0c1836] dark:text-white shrink-0 transition-transform duration-300 group-hover:scale-105">
+                      <IconComponent size={28} strokeWidth={2} />
+                    </div>
 
                     <div className="flex flex-col items-start text-start">
-                      <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-blue-600 dark:text-sky-400 font-body mb-0.5">
+                      <span
+                        className={`text-[11px] sm:text-xs font-bold uppercase text-[#0c1836]/60 dark:text-sky-300 font-body mb-0.5 ${
+                          isRTL ? 'tracking-[0.08em]' : 'tracking-[0.2em]'
+                        }`}
+                      >
                         {card.tag}
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-black font-heading text-slate-900 dark:text-white tracking-tight">
+                      <h3 className="text-xl sm:text-2xl font-black font-heading text-[#0c1836] dark:text-white tracking-tight">
                         {card.title}
                       </h3>
                     </div>
                   </div>
 
-                  {/* متن مینیمال کارت */}
-                  <p className="font-body text-slate-600 dark:text-slate-300 text-xs sm:text-sm md:text-[15px] leading-7 sm:leading-8 text-justify">
+                  {/* متن کارت */}
+                  <p className="font-body text-slate-600 dark:text-slate-300 text-sm sm:text-[15px] leading-7 sm:leading-8 text-justify">
                     {card.description}
                   </p>
                 </div>
 
-                {/* خط دکوراتیو پایین کارت */}
-                <div className="w-12 h-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 mt-8 opacity-40 group-hover:w-20 group-hover:opacity-100 transition-all duration-500" />
+                {/* خط ظریف پایین کارت هم‌رنگ پالت */}
+                <div className="w-10 h-[2px] rounded-full bg-[#0c1836]/25 dark:bg-white/25 group-hover:w-16 group-hover:bg-[#0c1836] dark:group-hover:bg-white mt-7 transition-all duration-300" />
               </div>
             );
           })}
         </div>
-          <AboutStats/>
+
+        <AboutStats />
       </div>
     </section>
   );

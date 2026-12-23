@@ -2,7 +2,10 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import db from '/db.json';
 
-export default function FinalCTA() {
+const DEFAULT_FINAL_CTA_BG =
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80';
+
+export default function FinalCTA({ bgImage }) {
   const { lang } = useParams();
   const currentLang = lang === 'fa' ? 'fa' : 'en';
   const isRTL = currentLang === 'fa';
@@ -16,6 +19,7 @@ export default function FinalCTA() {
   const subtitle = ctaData.subtitle?.[currentLang] || ctaData.subtitle?.en;
   const primaryBtnText = ctaData.primaryBtnText?.[currentLang] || ctaData.primaryBtnText?.en;
   const secondaryBtnText = ctaData.secondaryBtnText?.[currentLang] || ctaData.secondaryBtnText?.en;
+  const resolvedBg = bgImage || ctaData.bgImage || DEFAULT_FINAL_CTA_BG;
 
   const handleOpenOrderModal = () => {
     window.dispatchEvent(
@@ -26,29 +30,50 @@ export default function FinalCTA() {
   };
 
   return (
-    <section className="relative w-full py-24 md:py-32 overflow-hidden select-none ">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] md:w-[750px] h-[250px] md:h-[350px] bg-blue-600/10 dark:bg-sky-500/10 rounded-full blur-[110px] pointer-events-none z-0" />
+    <section
+      dir={isRTL ? 'rtl' : 'ltr'}
+      className="relative w-full py-24 md:py-32 overflow-hidden select-none border-t border-slate-200 dark:border-slate-800"
+    >
+      {/* تصویر پس‌زمینه */}
+      <img
+        src={resolvedBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover object-center scale-105"
+      />
 
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-2xl h-[1px] bg-gradient-to-r from-transparent via-slate-300 dark:via-white/10 to-transparent" />
+      {/* لایه گرادیانت تیره برای خوانایی کامل متن */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-blue-950/90 via-blue-950/82 to-slate-950/95 dark:from-[#030712]/92 dark:via-slate-950/85 dark:to-[#030712]/96"
+      />
+
+      {/* خط نوری ظریف بالا */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/50 to-transparent"
+      />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 flex flex-col items-center text-center">
-        
-        <div className="flex items-center gap-4 mb-3">
-          <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-r from-transparent via-blue-500 to-sky-400" />
-          <span className="text-xs md:text-sm font-bold tracking-[0.28em] uppercase text-blue-900 dark:text-sky-300 font-body">
+        <div className="flex items-center gap-4 mb-4">
+          <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-r from-transparent via-blue-400 to-sky-400" />
+          <span
+            className={`text-xs md:text-sm font-bold uppercase text-sky-300 font-body ${
+              isRTL ? 'tracking-[0.12em]' : 'tracking-[0.28em]'
+            }`}
+          >
             {badge}
           </span>
-          <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-l from-transparent via-blue-500 to-sky-400" />
+          <span className="w-12 md:w-16 h-[1.5px] bg-gradient-to-l from-transparent via-blue-400 to-sky-400" />
         </div>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-slate-900 dark:text-white leading-[1.2] mb-4">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight text-white leading-[1.2] mb-4">
           <span>{titlePart1} </span>
-          <span className="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent font-heading">
-            {titleHighlight}
-          </span>
+          <span className="text-sky-300 font-heading">{titleHighlight}</span>
         </h2>
 
-        <p className="font-body text-slate-600 dark:text-slate-400 max-w-xl text-sm md:text-base leading-relaxed mb-9">
+        <p className="font-body text-slate-200/90 dark:text-slate-300 max-w-xl text-sm md:text-base leading-relaxed mb-9">
           {subtitle}
         </p>
 
@@ -57,7 +82,7 @@ export default function FinalCTA() {
           <button
             type="button"
             onClick={handleOpenOrderModal}
-            className="alpha-glass-control inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-blue-600/15 dark:bg-sky-500/15 backdrop-blur-md border border-blue-500/40 dark:border-sky-400/30 text-blue-950 dark:text-white font-body font-semibold text-xs sm:text-sm shadow-md shadow-blue-500/10 hover:bg-blue-600/25 dark:hover:bg-sky-500/25 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+            className="alpha-glass-bar inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-white font-body font-bold text-xs sm:text-sm shadow-xl transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
           >
             <span>{primaryBtnText}</span>
             {isRTL ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
@@ -67,13 +92,12 @@ export default function FinalCTA() {
           {secondaryBtnText && (
             <Link
               to={`/${currentLang}${ctaData.secondaryBtnLink}`}
-              className="alpha-glass-control inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-slate-900/5 dark:bg-white/5 backdrop-blur-md border border-slate-300/80 dark:border-white/10 text-slate-700 dark:text-slate-300 font-body font-medium text-xs sm:text-sm hover:bg-slate-900/10 dark:hover:bg-white/10 hover:text-slate-950 dark:hover:text-white hover:scale-[1.03] active:scale-[0.98] transition-all duration-300"
+              className="alpha-glass-bar inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-white font-body font-bold text-xs sm:text-sm shadow-xl transition-all duration-300 hover:-translate-y-0.5"
             >
               <span>{secondaryBtnText}</span>
             </Link>
           )}
         </div>
-
       </div>
     </section>
   );

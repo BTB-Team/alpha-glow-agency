@@ -1,123 +1,275 @@
+import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useStore } from '../../store/useStore';
-import Header from '../Header';
+// import Header from '../Header';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
-import { Sparkles, CheckCircle2 } from 'lucide-react';
-
-// ایمپورت ۸ تصویر اختصاصی هیرو با فرمت webp
-import heroDarkEn from '../../assets/images/home/hero-dark-en.webp';
-import heroLightEn from '../../assets/images/home/hero-light-en.webp';
-import heroDarkFa from '../../assets/images/home/hero-dark-fa.webp';
-import heroLightFa from '../../assets/images/home/hero-light-fa.webp';
-
-import heroMobileDarkEn from '../../assets/images/home/hero-mobile-dark-en.webp';
-import heroMobileLightEn from '../../assets/images/home/hero-mobile-light-en.webp';
-import heroMobileDarkFa from '../../assets/images/home/hero-mobile-dark-fa.webp';
-import heroMobileLightFa from '../../assets/images/home/hero-mobile-light-fa.webp';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export default function Hero() {
   const { lang } = useParams();
-  const { theme } = useStore();
+  const { theme, openProjectModal } = useStore();
   const currentLang = lang === 'fa' ? 'fa' : 'en';
   const isRTL = currentLang === 'fa';
   const t = currentLang === 'en' ? en : fa;
 
-  // انتخاب تصویر دسکتاپ بر اساس زبان و تم
-  const getDesktopImage = () => {
-    if (isRTL) {
-      return theme === 'dark' ? heroDarkFa : heroLightFa;
-    } else {
-      return theme === 'dark' ? heroDarkEn : heroLightEn;
-    }
+  const isDark = theme === 'dark';
+  const ArrowDir = isRTL ? ArrowLeft : ArrowRight;
+
+  const sectionRef = useRef(null);
+  const canvasRef = useRef(null);
+  const isDarkRef = useRef(isDark);
+  const mouseRef = useRef({ x: 0, y: 0, active: false });
+  const drawRef = useRef(null);
+
+  isDarkRef.current = isDark;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let tiles = [];
+
+    const R = 44;
+    const hexW = Math.sqrt(3) * R;
+    const rowStep = 1.5 * R;
+    const SPOTLIGHT_RADIUS = 240;
+
+    const buildGrid = () => {
+      const rect = section.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cols = Math.ceil(width / hexW) + 2;
+      const rows = Math.ceil(height / rowStep) + 2;
+
+      tiles = [];
+      for (let row = -1; row < rows; row++) {
+        for (let col = -1; col < cols; col++) {
+          const cx = col * hexW + (row % 2 !== 0 ? hexW / 2 : 0);
+          const cy = row * rowStep;
+          tiles.push({ cx, cy });
+        }
+      }
+    };
+
+    const drawHexagon = (cx, cy, radius) => {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 2;
+        const px = cx + radius * Math.cos(angle);
+        const py = cy + radius * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      // وقتی موس روی هیرو نیست، طرح زنبوری کاملاً نامرئی است
+      if (!mouseRef.current.active) return;
+
+      const { x, y } = mouseRef.current;
+      const dark = isDarkRef.current;
+
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, SPOTLIGHT_RADIUS);
+      if (dark) {
+        grad.addColorStop(0, 'rgba(186, 230, 253, 0.55)');
+        grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.22)');
+        grad.addColorStop(1, 'rgba(7, 18, 46, 0)');
+      } else {
+        grad.addColorStop(0, 'rgba(12, 24, 54, 0.42)');
+        grad.addColorStop(0.45, 'rgba(33, 54, 104, 0.16)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      }
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.3;
+
+      const maxDist = SPOTLIGHT_RADIUS + R;
+      for (let i = 0; i < tiles.length; i++) {
+        const tile = tiles[i];
+        const dx = tile.cx - x;
+        const dy = tile.cy - y;
+        if (dx * dx + dy * dy <= maxDist * maxDist) {
+          drawHexagon(tile.cx, tile.cy, R - 1);
+        }
+      }
+    };
+
+    drawRef.current = draw;
+    buildGrid();
+    draw();
+
+    const handleResize = () => {
+      buildGrid();
+      draw();
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    drawRef.current?.();
+  }, [isDark]);
+
+  const handleMouseMove = (e) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseRef.current = {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    };
+    drawRef.current?.();
   };
 
-  // انتخاب تصویر موبایل بر اساس زبان و تم
-  const getMobileImage = () => {
-    if (isRTL) {
-      return theme === 'dark' ? heroMobileDarkFa : heroMobileLightFa;
-    } else {
-      return theme === 'dark' ? heroMobileDarkEn : heroMobileLightEn;
-    }
+  const handleMouseLeave = () => {
+    mouseRef.current.active = false;
+    drawRef.current?.();
   };
+
+  // نام کامل برند به‌صورت مستقیم برای سئو و نمایش در h1
+  const brandTitle = isRTL ? 'آژانس الفا گلو' : 'Alpha Glow Agency';
+
+  const titlePart1 =
+    t.hero?.titlePart1 || (isRTL ? 'محل درخشش' : 'Where Brands');
+  const titleHighlight =
+    t.hero?.titleHighlight || (isRTL ? 'برند ها' : 'Start to Glow.');
+
+  const subtitleText =
+    t.hero?.subtitle ||
+    (isRTL
+      ? 'ما ایده‌ها را به برندهای قدرتمند، طراحی‌های ماندگار و تجربه‌های دیجیتالی تأثیرگذار تبدیل می‌کنیم.'
+      : 'We turn ideas into powerful brands, timeless designs, and digital experiences that make an impact.');
+
+  const primaryCta = t.hero?.ctaPrimary || (isRTL ? 'شروع پروژه' : 'Start a Project');
+  const secondaryCta = t.hero?.ctaSecondary || (isRTL ? 'مشاهده خدمات' : 'Explore Services');
+
+  const servicesList = isRTL
+    ? ['وبسایت', 'برندینگ', 'گرافیک', 'چاپ']
+    : ['Website', 'Branding', 'Graphic', 'Print'];
 
   return (
-    <section className="relative w-full h-screen flex flex-col justify-between overflow-hidden">
-      
-      {/* پس‌زمینه سینمایی هیرو با ۸ تصویر اختصاصی */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <img
-          src={getDesktopImage()}
-          alt="Alpha Glow Agency Workspace Desktop"
-          className="hidden md:block w-full h-full object-cover object-center transition-transform duration-700"
-        />
+    <section
+      ref={sectionRef}
+      dir={isRTL ? 'rtl' : 'ltr'}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#f4f7fc] dark:bg-[#050c20] text-[#0c1836] dark:text-white transition-colors duration-500"
+    >
+      {/* بوم طرح زنبوری که فقط در محدوده کرسر موس دیده می‌شود */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+      />
 
-        <img
-          src={getMobileImage()}
-          alt="Alpha Glow Agency Workspace Mobile"
-          className="md:hidden w-full h-full object-cover object-center transition-transform duration-700"
-        />
-        
-        {/* گرادیان هوشمند با وایب سرمه‌ای */}
-        <div 
-          className={`absolute inset-0 pointer-events-none transition-all duration-500 ${
-            isRTL 
-              ? 'bg-gradient-to-t from-slate-950/95 via-blue-950/60 to-transparent md:bg-gradient-to-l md:from-slate-950/90 md:via-blue-950/50 md:to-transparent' 
-              : 'bg-gradient-to-t from-slate-950/95 via-blue-950/60 to-transparent md:bg-gradient-to-r md:from-slate-950/90 md:via-blue-950/50 md:to-transparent'
-          }`} 
-        />
-      </div>
+      {/* گرادیان سرمه‌ای بالای صفحه (فقط لایت‌مود) برای خوانایی کامل هدر شیشه‌ای سفید */}
+      <div
+        aria-hidden="true"
+        className="dark:hidden pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-36 md:h-40 z-[3]"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(12, 24, 54, 0.92) 0%, rgba(22, 40, 84, 0.58) 46%, rgba(33, 54, 104, 0.16) 76%, rgba(33, 54, 104, 0) 100%)',
+        }}
+      />
 
-      {/* هدر شناور در بالای صفحه */}
-      <Header />
+      {/* <Header /> */}
 
-      {/* محتوای اصلی هیرو: پدینگ افقی یکسان با هدر (px-6 md:px-12) برای هماهنگی کامل تراز */}
-      <div className="w-full max-w-7xl mx-auto relative z-10 flex flex-col justify-center h-full pt-32 sm:pt-36 md:pt-28 px-6 md:px-12">
-        <div className="max-w-[310px] sm:max-w-md lg:max-w-2xl flex flex-col items-start text-start">
-          
-          {/* برچسب بالا */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full alpha-glass-control mb-3 md:mb-6 text-[11px] sm:text-sm font-semibold font-body text-white bg-blue-950/30 backdrop-blur-md border border-blue-400/30 shadow-sm">
-            <Sparkles size={14} className="text-blue-300" />
-            <span>{t.hero?.badge || (isRTL ? 'آژانس خلاق و دیجیتال مارکتینگ' : 'Creative & Digital Agency')}</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl lg:text-6xl font-black font-heading text-white leading-[1.15] tracking-tight mb-2.5 md:mb-6 drop-shadow-md">
-            {t.hero?.title || (isRTL ? 'محل درخشش برند ها' : 'Where Brands Start to Glow.')}
+      {/* محتوای مرکزی هیرو */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8 md:px-12 pt-32 sm:pt-36 md:pt-40 pb-12">
+        {/* ردیف ۱: نام کامل برند (بزرگ‌ترین متن صفحه داخل h1 برای سئو) */}
+        {/* ردیف ۱: خط گرادیانی + نام کامل برند داخل h1 */}
+        <div className="flex items-center justify-center gap-3.5 sm:gap-5 mb-4">
+          <span
+            aria-hidden="true"
+            className="w-10 sm:w-14 h-[1.5px] shrink-0 bg-gradient-to-r from-transparent via-blue-500 to-sky-400"
+          />
+          <h1 className="text-4xl sm:text-6xl lg:text-[76px] font-black font-heading tracking-tight leading-[1.1] text-[#0c1836] dark:text-white drop-shadow-[0_2px_18px_rgba(255,255,255,0.65)] dark:drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+            {brandTitle}
           </h1>
+          <span
+            aria-hidden="true"
+            className="w-10 sm:w-14 h-[1.5px] shrink-0 bg-gradient-to-l from-transparent via-blue-500 to-sky-400"
+          />
+        </div>
 
-          {/* متن توضیحات با شکست خط کنترل‌شده در تبلت/موبایل از کلمه designs به بعد */}
-          <p className="text-xs sm:text-sm lg:text-xl text-slate-100 font-body leading-relaxed mb-4 md:mb-8 drop-shadow">
-            {isRTL ? (
-              'ما ایده‌ها را به برندهای قدرتمند، طراحی‌های خیره‌کننده و تجربه‌های دیجیتالی تأثیرگذار تبدیل می‌کنیم.'
-            ) : (
-              <>
-                We turn ideas into powerful brands, stunning <span className="inline md:inline">designs,</span>
-                <br className="hidden sm:inline md:hidden" /> and digital experiences that make an impact.
-              </>
-            )}
-          </p>
+        {/* ردیف ۲: شعار اصلی دو-تُنه (کوچک‌تر از نام برند) */}
+        <h2 className="text-xl sm:text-3xl lg:text-[40px] font-extrabold font-heading tracking-tight leading-[1.2] text-[#172852] dark:text-white/90 mb-5">
+          <span>{titlePart1} </span>
+          <span className="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent">
+            {titleHighlight}
+          </span>
+        </h2>
 
-          {/* دکمه اقدام */}
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              to={`/${currentLang}/services`}
-              className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full alpha-glass-control text-white dark:text-white font-bold font-body text-xs sm:text-base bg-blue-900/30 dark:bg-blue-950/40 backdrop-blur-md border border-blue-400/30 hover:bg-blue-800/40 dark:hover:bg-blue-900/50 hover:border-blue-300 transition-all duration-300 shadow-sm"
-            >
-              {t.hero?.ctaSecondary || (isRTL ? 'مشاهده خدمات' : 'Explore Services')}
-            </Link>
-          </div>
+        {/* ردیف ۳: توضیحات کوتاه */}
+        <p className="max-w-2xl lg:max-w-none lg:whitespace-nowrap text-sm sm:text-base lg:text-lg text-[#172852] dark:text-white/85 font-medium font-body leading-relaxed mb-9">
+          {subtitleText}
+        </p>
 
-          {/* بخش ویژگی‌ها با فاصله متناسب تا کف موبایل */}
-          <div className="flex items-center gap-3 sm:gap-6 mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-white/20 text-[11px] sm:text-sm font-semibold font-body text-slate-200 flex-wrap">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={15} className="text-blue-400 shrink-0" />
-              <span>{isRTL ? 'وبسایت • گرافیک • برندینگ • چاپ' : 'Website • Graphic • Branding • Print'}</span>
-            </div>
-          </div>
+        {/* دکمه‌های شیشه‌ای */}
+        <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => openProjectModal({})}
+            className="alpha-glass-control group inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full font-bold font-body text-xs sm:text-base bg-white/80 hover:bg-white text-[#0c1836] !border !border-[#0c1836]/55 hover:!border-[#0c1836] ring-1 ring-[#213668]/20 shadow-[0_0_22px_rgba(12,24,54,0.22),0_8px_24px_rgba(12,24,54,0.12),inset_0_1px_2px_rgba(255,255,255,1)] dark:bg-white/15 dark:hover:bg-white/25 dark:text-white dark:!border-white/35 dark:hover:!border-white/65 dark:ring-white/15 dark:shadow-[0_0_24px_rgba(255,255,255,0.14),0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.35)] backdrop-blur-xl transition-all duration-300 hover:scale-[1.03] cursor-pointer"
+          >
+            <span>{primaryCta}</span>
+            <ArrowDir
+              size={17}
+              className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+            />
+          </button>
 
+          <Link
+            to={`/${currentLang}/services`}
+            className="alpha-glass-control group inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full font-semibold font-body text-xs sm:text-base bg-white/60 hover:bg-white/90 text-[#0c1836] !border !border-[#0c1836]/45 hover:!border-[#0c1836]/85 ring-1 ring-[#213668]/15 shadow-[0_0_18px_rgba(12,24,54,0.18),0_6px_20px_rgba(12,24,54,0.08),inset_0_1px_2px_rgba(255,255,255,0.95)] dark:bg-white/[0.06] dark:hover:bg-white/[0.14] dark:text-white dark:!border-white/25 dark:hover:!border-white/55 dark:ring-white/10 dark:shadow-[0_0_18px_rgba(255,255,255,0.1),0_10px_28px_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.22)] backdrop-blur-xl transition-all duration-300 hover:scale-[1.03]"
+          >
+            <span>{secondaryCta}</span>
+            <ArrowDir
+              size={17}
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+            />
+          </Link>
         </div>
       </div>
 
+      {/* نوار خدمات مینیمال در پایین هیرو */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 pb-6 sm:pb-8">
+        <div className="pt-4 sm:pt-5 border-t border-[#0c1836]/20 dark:border-white/20 flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-6 gap-y-2 text-xs sm:text-sm font-extrabold text-[#0c1836] dark:text-white font-body">
+          {servicesList.map((item, idx) => (
+            <div key={item} className="inline-flex items-center gap-5 sm:gap-6">
+              {idx > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#0c1836]/60 dark:bg-white/70"
+                />
+              )}
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
