@@ -183,7 +183,7 @@ export default function Footer() {
             <div className="flex flex-col gap-4">
               <Link to={`/${currentLang}`} className="inline-block">
                 <img
-                  src={`${import.meta.env.BASE_URL}${theme === 'dark' ? 'logo-white.svg' : 'logo-blue.svg'}`}
+                  src={`${import.meta.env.BASE_URL}${theme === 'dark' ? 'logo-white.webp' : 'logo-blue.svg'}`}
                   alt="Alpha Glow Agency"
                   className="h-12 md:h-16 w-auto object-contain transition-transform duration-300 hover:scale-105"
                   onError={(e) => {

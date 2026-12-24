@@ -20,7 +20,6 @@ export default function Hero() {
   const canvasRef = useRef(null);
   const isDarkRef = useRef(isDark);
   const mouseRef = useRef({ x: 0, y: 0, active: false });
-  const drawRef = useRef(null);
 
   isDarkRef.current = isDark;
 
@@ -32,9 +31,11 @@ export default function Hero() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    let rafId = null;
     let width = 0;
     let height = 0;
     let tiles = [];
+    const startTime = performance.now();
 
     const R = 44;
     const hexW = Math.sqrt(3) * R;
@@ -79,58 +80,93 @@ export default function Hero() {
       ctx.stroke();
     };
 
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      // وقتی موس روی هیرو نیست، طرح زنبوری کاملاً نامرئی است
-      if (!mouseRef.current.active) return;
-
-      const { x, y } = mouseRef.current;
+    const render = (now) => {
+      const elapsed = now - startTime;
       const dark = isDarkRef.current;
 
-      const grad = ctx.createRadialGradient(x, y, 0, x, y, SPOTLIGHT_RADIUS);
+      ctx.clearRect(0, 0, width, height);
+
+      // ۱. هاله نوری مرکزی با انیمیشن تنفس ظریف که طرح زنبوری وسط هیرو را نمایان می‌کند
+      const breathe = 0.5 + 0.5 * Math.sin((elapsed / 3200) * Math.PI * 2);
+      const centerX = width * 0.5;
+      const centerY = height * 0.48;
+      const centerRadius = Math.min(width, height) * (0.36 + breathe * 0.12);
+
+      const centerGrad = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        0,
+        centerX,
+        centerY,
+        centerRadius
+      );
+
       if (dark) {
-        grad.addColorStop(0, 'rgba(186, 230, 253, 0.55)');
-        grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.22)');
-        grad.addColorStop(1, 'rgba(7, 18, 46, 0)');
+        centerGrad.addColorStop(0, `rgba(186, 230, 253, ${0.26 + breathe * 0.16})`);
+        centerGrad.addColorStop(0.5, `rgba(56, 189, 248, ${0.11 + breathe * 0.08})`);
+        centerGrad.addColorStop(1, 'rgba(5, 12, 32, 0)');
       } else {
-        grad.addColorStop(0, 'rgba(12, 24, 54, 0.42)');
-        grad.addColorStop(0.45, 'rgba(33, 54, 104, 0.16)');
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        centerGrad.addColorStop(0, `rgba(12, 24, 54, ${0.2 + breathe * 0.12})`);
+        centerGrad.addColorStop(0.5, `rgba(33, 54, 104, ${0.08 + breathe * 0.06})`);
+        centerGrad.addColorStop(1, 'rgba(244, 247, 252, 0)');
       }
 
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.3;
+      ctx.strokeStyle = centerGrad;
+      ctx.lineWidth = 1.25;
 
-      const maxDist = SPOTLIGHT_RADIUS + R;
+      const maxCenterDist = centerRadius + R;
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
-        const dx = tile.cx - x;
-        const dy = tile.cy - y;
-        if (dx * dx + dy * dy <= maxDist * maxDist) {
+        const dx = tile.cx - centerX;
+        const dy = tile.cy - centerY;
+        if (dx * dx + dy * dy <= maxCenterDist * maxCenterDist) {
           drawHexagon(tile.cx, tile.cy, R - 1);
         }
       }
+
+      // ۲. طرح زنبوری در محدوده کرسر موس
+      if (mouseRef.current.active) {
+        const { x, y } = mouseRef.current;
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, SPOTLIGHT_RADIUS);
+
+        if (dark) {
+          grad.addColorStop(0, 'rgba(186, 230, 253, 0.55)');
+          grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.22)');
+          grad.addColorStop(1, 'rgba(7, 18, 46, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(12, 24, 54, 0.42)');
+          grad.addColorStop(0.45, 'rgba(33, 54, 104, 0.16)');
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.3;
+
+        const maxDist = SPOTLIGHT_RADIUS + R;
+        for (let i = 0; i < tiles.length; i++) {
+          const tile = tiles[i];
+          const dx = tile.cx - x;
+          const dy = tile.cy - y;
+          if (dx * dx + dy * dy <= maxDist * maxDist) {
+            drawHexagon(tile.cx, tile.cy, R - 1);
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(render);
     };
 
-    drawRef.current = draw;
     buildGrid();
-    draw();
+    rafId = requestAnimationFrame(render);
 
-    const handleResize = () => {
-      buildGrid();
-      draw();
-    };
-
+    const handleResize = () => buildGrid();
     window.addEventListener('resize', handleResize);
+
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
     };
   }, []);
-
-  useEffect(() => {
-    drawRef.current?.();
-  }, [isDark]);
 
   const handleMouseMove = (e) => {
     const rect = sectionRef.current?.getBoundingClientRect();
@@ -140,12 +176,10 @@ export default function Hero() {
       y: e.clientY - rect.top,
       active: true,
     };
-    drawRef.current?.();
   };
 
   const handleMouseLeave = () => {
     mouseRef.current.active = false;
-    drawRef.current?.();
   };
 
   // نام کامل برند به‌صورت مستقیم برای سئو و نمایش در h1
@@ -177,7 +211,7 @@ export default function Hero() {
       onMouseLeave={handleMouseLeave}
       className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#f4f7fc] dark:bg-[#050c20] text-[#0c1836] dark:text-white transition-colors duration-500"
     >
-      {/* بوم طرح زنبوری که فقط در محدوده کرسر موس دیده می‌شود */}
+      {/* بوم طرح زنبوری با هاله تنفسی مرکزی + افکت زیر موس */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -198,7 +232,6 @@ export default function Hero() {
 
       {/* محتوای مرکزی هیرو */}
       <div className="relative z-10 w-full max-w-5xl mx-auto flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8 md:px-12 pt-32 sm:pt-36 md:pt-40 pb-12">
-        {/* ردیف ۱: نام کامل برند (بزرگ‌ترین متن صفحه داخل h1 برای سئو) */}
         {/* ردیف ۱: خط گرادیانی + نام کامل برند داخل h1 */}
         <div className="flex items-center justify-center gap-3.5 sm:gap-5 mb-4">
           <span
