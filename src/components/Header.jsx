@@ -554,7 +554,7 @@ export default function Header() {
             className="flex items-center gap-3 group focus:outline-none"
           >
             <img
-              src={`${import.meta.env.BASE_URL}logo-white.webp`}
+              src={`${import.meta.env.BASE_URL}logo-white.svg`}
               alt="Alpha Glow Agency"
               className="h-10 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-200 contrast-200"
               onError={(e) => {
