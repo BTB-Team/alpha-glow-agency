@@ -52,7 +52,7 @@ export default function Preloader() {
       {/* بخش مرکزی: لوگوی اصلی و ثابت */}
       <div className="relative flex items-center justify-center mb-10">
         <img
-          src={`${import.meta.env.BASE_URL}logo-white.webp`}
+          src={`${import.meta.env.BASE_URL}logo-white.svg`}
           alt="Alpha Glow Agency"
           draggable="false"
           className="w-48 sm:w-56 md:w-64 h-auto object-contain"
