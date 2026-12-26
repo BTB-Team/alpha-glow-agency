@@ -224,16 +224,6 @@ export default function Hero() {
         }}
       />
 
-      {/* گرادیان سرمه‌ای بالای صفحه (فقط لایت‌مود) برای خوانایی کامل هدر شیشه‌ای سفید */}
-      <div
-        aria-hidden="true"
-        className="dark:hidden pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-36 md:h-40 z-[3]"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(12, 24, 54, 0.92) 0%, rgba(22, 40, 84, 0.58) 46%, rgba(33, 54, 104, 0.16) 76%, rgba(33, 54, 104, 0) 100%)',
-        }}
-      />
-
       {/* <Header /> */}
 
       {/* محتوای مرکزی هیرو */}
