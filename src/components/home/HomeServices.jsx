@@ -3,12 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowLeft,
-  Monitor,
+  Globe,
   PenTool,
   Printer,
   Sparkles,
   Layers,
 } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -18,7 +19,7 @@ function ServiceMinimalIcon({ type }) {
 
   switch (type) {
     case 'code-window':
-      return <Monitor {...iconProps} />;
+      return <Globe {...iconProps} />;
     case 'pen-bezier':
       return <PenTool {...iconProps} />;
     case 'printer':
@@ -95,7 +96,7 @@ function ServiceGlassCard({ service, currentLang }) {
         {/* نام خدمت با عمق سه‌بعدی */}
         <h3
           style={{ transform: 'translateZ(18px)' }}
-          className="relative z-10 text-lg sm:text-xl font-bold font-heading text-white tracking-tight"
+          className="relative z-10 text-xl sm:text-2xl font-bold text-white tracking-tight"
         >
           {title}
         </h3>
@@ -117,8 +118,11 @@ export default function HomeServices() {
   return (
     <section
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 sm:py-24 lg:py-28 overflow-hidden bg-[#0f204b] dark:bg-[#040917] text-white transition-colors duration-500"
+      className="relative w-full py-20 sm:py-24 lg:py-28 overflow-hidden bg-[#0f204b] dark:bg-alpha-darker text-white transition-colors duration-500"
     >
+      {/* پس‌زمینه شش‌ضلعی تعاملی (پشت کارت‌ها) */}
+      <HexBackground />
+
       {/* هاله نوری ملایم و صرفاً سرمه‌ای در پس‌زمینه */}
       <div
         aria-hidden="true"

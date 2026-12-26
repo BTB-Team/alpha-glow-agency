@@ -867,7 +867,7 @@
     "stats": [
       { "id": "projects", "value": "+350", "icon": "Briefcase" },
       { "id": "orders", "value": "+500", "icon": "Layers" },
-      { "id": "clients", "value": "+80", "icon": "Users" },
+      { "id": "clients", "value": "+200", "icon": "Users" },
       { "id": "experience", "value": "+1", "icon": "Calendar" }
     ]
   },  

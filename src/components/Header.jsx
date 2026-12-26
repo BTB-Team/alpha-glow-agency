@@ -25,7 +25,10 @@ export default function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeResultIdx, setActiveResultIdx] = useState(-1);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 
+  const lastScrollYRef = useRef(0);
   const menuContainerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const searchDesktopRef = useRef(null);
@@ -78,6 +81,38 @@ export default function Header() {
   const hasQuery = searchQuery.trim().length > 0;
   const totalMatches = searchResults.services.length + searchResults.portfolio.length;
   const ActionArrow = isRTL ? ArrowUpLeft : ArrowUpRight;
+
+  // رفتار هوشمند شبیه لینکدین: مخفی با اسکرول به پایین، نمایش با اسکرول به بالا
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollYRef.current;
+
+      setIsScrolled(currentY > 24);
+
+      // اگر منو یا سرچ باز باشد یا در بالای صفحه باشیم، هدر همیشه دیده شود
+      if (isMenuOpen || isSearchOpen || currentY <= 60) {
+        setIsHeaderVisible(true);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      // آستانه کوچک (6px) برای جلوگیری از لرزش با تاچ و ترک‌پد
+      if (delta > 6) {
+        setIsHeaderVisible(false);
+        lastScrollYRef.current = currentY;
+      } else if (delta < -6) {
+        setIsHeaderVisible(true);
+        lastScrollYRef.current = currentY;
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isMenuOpen, isSearchOpen]);
 
   // بستن منو و پاک کردن متن سرچ هنگام کلیک بیرون از سرچ‌بار
   useEffect(() => {
@@ -138,6 +173,7 @@ export default function Header() {
     setIsMenuOpen(false);
     setIsSearchOpen(false);
     setActiveResultIdx(-1);
+    setIsHeaderVisible(true);
   }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
@@ -482,21 +518,37 @@ export default function Header() {
   };
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-50 w-full pt-6 px-4 md:px-8">
-      <div className="max-w-7xl mx-auto relative">
+    <header
+      className={`fixed top-0 left-0 right-0 z-[100] w-full px-4 md:px-8 pointer-events-none transition-all duration-300 ease-out will-change-transform ${
+        isScrolled ? 'pt-3' : 'pt-6'
+      } ${
+        isHeaderVisible
+          ? 'translate-y-0 opacity-100'
+          : '-translate-y-full opacity-0'
+      }`}
+    >
+      <div
+        className={`max-w-7xl mx-auto relative ${
+          isHeaderVisible ? 'pointer-events-auto' : 'pointer-events-none'
+        }`}
+      >
         <div
           dir={isRTL ? 'rtl' : 'ltr'}
-          className="alpha-glass-bar flex items-center justify-between px-5 py-3"
+          className={`alpha-glass-bar flex items-center justify-between px-5 transition-all duration-300 ${
+            isScrolled
+              ? 'py-2.5 !bg-[#0c1836]/85 dark:!bg-[#071330]/85 backdrop-blur-xl !border-white/20 shadow-[0_14px_38px_rgba(2,6,23,0.45)]'
+              : 'py-3'
+          }`}
         >
-          {/* لوگو */}
+          {/* لوگو (کمی کوچک‌تر و متعادل‌تر) */}
           <Link
             to={`/${currentLang}`}
             className="flex items-center gap-3 group focus:outline-none"
           >
             <img
-              src={`${import.meta.env.BASE_URL}logo-white.svg`}
+              src={`${import.meta.env.BASE_URL}logo-white.webp`}
               alt="Alpha Glow Agency"
-              className="h-10 md:h-12 lg:h-14 md:-my-1 lg:-my-2 w-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-200 contrast-200"
+              className="h-8 md:h-10 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-200 contrast-200"
               onError={(e) => {
                 e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg`;
               }}
@@ -675,7 +727,7 @@ export default function Header() {
                 )}
               </button>
 
-              <nav
+                <nav
                 id="alpha-floating-nav"
                 dir={isRTL ? 'rtl' : 'ltr'}
                 aria-label={isRTL ? 'منوی اصلی' : 'Main Navigation'}
@@ -701,14 +753,14 @@ export default function Header() {
                           onClick={(e) => handleNavItemClick(e, item)}
                           className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 ${
                             active
-                              ? 'bg-sky-500/25 text-white font-bold border border-cyan-300/70 shadow-[0_0_18px_rgba(56,189,248,0.35),inset_0_1px_1px_rgba(255,255,255,0.4)]'
+                              ? 'bg-white/20 text-white font-bold border border-white/60 shadow-[0_0_18px_rgba(255,255,255,0.28),inset_0_1px_1px_rgba(255,255,255,0.5)]'
                               : 'text-white/90 font-semibold hover:text-white hover:bg-white/15 border border-transparent'
                           }`}
                         >
                           {active && (
                             <span
                               aria-hidden="true"
-                              className={`w-1 h-5 rounded-full bg-gradient-to-b from-white via-sky-300 to-cyan-400 shadow-[0_0_12px_rgba(56,189,248,0.9)] ${
+                              className={`w-1 h-5 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)] ${
                                 isRTL ? '-mr-1.5' : '-ml-1.5'
                               }`}
                             />
@@ -717,7 +769,7 @@ export default function Header() {
                             size={17}
                             className={
                               active
-                                ? 'text-white drop-shadow-[0_0_6px_rgba(56,189,248,0.8)]'
+                                ? 'text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.85)]'
                                 : 'text-white/85'
                             }
                           />

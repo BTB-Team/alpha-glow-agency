@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -131,8 +132,11 @@ export default function TestimonialsMarquee() {
   return (
     <section
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 overflow-hidden select-none transition-colors duration-500 bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10"
+      className="relative w-full py-20 md:py-28 overflow-hidden select-none transition-colors duration-500 bg-white dark:bg-alpha-darker border-t border-[#0c1836]/10 dark:border-white/10"
     >
+      {/* پس‌زمینه شش‌ضلعی تعاملی (پشت کارت‌ها) */}
+      <HexBackground />
+
       {/* هاله نوری ملایم هم‌رنگ پالت پروژه */}
       <div
         aria-hidden="true"
@@ -204,7 +208,7 @@ export default function TestimonialsMarquee() {
                 className="relative flex-shrink-0 w-[300px] sm:w-[340px] md:w-[370px] mx-3 sm:mx-4 pt-10 flex flex-col"
               >
                 {/* آواتار دایره‌ای بالا */}
-                <div className="relative z-20 mx-auto -mb-9 size-20 rounded-full bg-white dark:bg-[#07122e] p-1 border border-[#0c1836]/20 dark:border-white/25 shadow-sm flex items-center justify-center shrink-0">
+                <div className="relative z-20 mx-auto -mb-9 size-20 rounded-full bg-white dark:bg-alpha-darker p-1 border border-[#0c1836]/20 dark:border-white/25 shadow-sm flex items-center justify-center shrink-0">
                   {item.avatar ? (
                     <img
                       src={item.avatar}

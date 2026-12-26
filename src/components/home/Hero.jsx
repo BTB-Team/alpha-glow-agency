@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useStore } from '../../store/useStore';
-// import Header from '../Header';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -20,7 +19,6 @@ export default function Hero() {
   const canvasRef = useRef(null);
   const isDarkRef = useRef(isDark);
   const mouseRef = useRef({ x: 0, y: 0, active: false });
-  const drawRef = useRef(null);
 
   isDarkRef.current = isDark;
 
@@ -32,14 +30,18 @@ export default function Hero() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    let rafId = null;
     let width = 0;
     let height = 0;
     let tiles = [];
+    const startTime = performance.now();
 
+    // ابعاد شش‌ضلعی‌ها با درز مویی و ظریف (~1.3px)
     const R = 44;
+    const GAP = 1.3;
+    const tileRadius = R - GAP;
     const hexW = Math.sqrt(3) * R;
     const rowStep = 1.5 * R;
-    const SPOTLIGHT_RADIUS = 240;
 
     const buildGrid = () => {
       const rect = section.getBoundingClientRect();
@@ -76,61 +78,79 @@ export default function Hero() {
         else ctx.lineTo(px, py);
       }
       ctx.closePath();
-      ctx.stroke();
     };
 
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      // وقتی موس روی هیرو نیست، طرح زنبوری کاملاً نامرئی است
-      if (!mouseRef.current.active) return;
-
-      const { x, y } = mouseRef.current;
+    const render = (now) => {
+      const elapsed = now - startTime;
       const dark = isDarkRef.current;
 
-      const grad = ctx.createRadialGradient(x, y, 0, x, y, SPOTLIGHT_RADIUS);
+      // ۱. پس‌زمینه پایه زیر درزها
+      ctx.fillStyle = dark ? '#061333' : '#eaf0fa';
+      ctx.fillRect(0, 0, width, height);
+
+      // ۲. انیمیشن تنفس نوری مرکزی (سیکل ۳ ثانیه‌ای زنده)
+      const breathe = 0.5 + 0.5 * Math.sin((elapsed / 3000) * Math.PI * 2);
+      const breatheRadius = Math.min(width, height) * (0.42 + breathe * 0.18);
+      const centerGrad = ctx.createRadialGradient(
+        width * 0.5,
+        height * 0.48,
+        0,
+        width * 0.5,
+        height * 0.48,
+        breatheRadius
+      );
+
       if (dark) {
-        grad.addColorStop(0, 'rgba(186, 230, 253, 0.55)');
-        grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.22)');
-        grad.addColorStop(1, 'rgba(7, 18, 46, 0)');
+        centerGrad.addColorStop(0, `rgba(255, 255, 255, ${0.55 + breathe * 0.45})`);
+        centerGrad.addColorStop(0.42, `rgba(148, 178, 235, ${0.24 + breathe * 0.28})`);
+        centerGrad.addColorStop(1, 'rgba(11, 29, 69, 0)');
       } else {
-        grad.addColorStop(0, 'rgba(12, 24, 54, 0.42)');
-        grad.addColorStop(0.45, 'rgba(33, 54, 104, 0.16)');
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        centerGrad.addColorStop(0, `rgba(12, 24, 54, ${0.55 + breathe * 0.4})`);
+        centerGrad.addColorStop(0.45, `rgba(33, 54, 104, ${0.18 + breathe * 0.22})`);
+        centerGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      }
+      ctx.fillStyle = centerGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // ۳. نور تعاملی دنبال‌کننده کرسر
+      if (mouseRef.current.active) {
+        const { x, y } = mouseRef.current;
+        const mouseGrad = ctx.createRadialGradient(x, y, 0, x, y, 270);
+        if (dark) {
+          mouseGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+          mouseGrad.addColorStop(0.4, 'rgba(148, 178, 235, 0.5)');
+          mouseGrad.addColorStop(1, 'rgba(11, 29, 69, 0)');
+        } else {
+          mouseGrad.addColorStop(0, 'rgba(12, 24, 54, 0.95)');
+          mouseGrad.addColorStop(0.4, 'rgba(33, 54, 104, 0.4)');
+          mouseGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
+        ctx.fillStyle = mouseGrad;
+        ctx.fillRect(0, 0, width, height);
       }
 
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.3;
-
-      const maxDist = SPOTLIGHT_RADIUS + R;
+      // ۴. رسم تمام کاشی‌های شش‌ضلعی با رنگ جدید (#0b1d45)
+      ctx.fillStyle = dark ? '#0b1d45' : '#ffffff';
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
-        const dx = tile.cx - x;
-        const dy = tile.cy - y;
-        if (dx * dx + dy * dy <= maxDist * maxDist) {
-          drawHexagon(tile.cx, tile.cy, R - 1);
-        }
+        drawHexagon(tile.cx, tile.cy, tileRadius);
+        ctx.fill();
       }
+
+      rafId = requestAnimationFrame(render);
     };
 
-    drawRef.current = draw;
     buildGrid();
-    draw();
+    rafId = requestAnimationFrame(render);
 
-    const handleResize = () => {
-      buildGrid();
-      draw();
-    };
-
+    const handleResize = () => buildGrid();
     window.addEventListener('resize', handleResize);
+
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
     };
   }, []);
-
-  useEffect(() => {
-    drawRef.current?.();
-  }, [isDark]);
 
   const handleMouseMove = (e) => {
     const rect = sectionRef.current?.getBoundingClientRect();
@@ -140,12 +160,10 @@ export default function Hero() {
       y: e.clientY - rect.top,
       active: true,
     };
-    drawRef.current?.();
   };
 
   const handleMouseLeave = () => {
     mouseRef.current.active = false;
-    drawRef.current?.();
   };
 
   // نام کامل برند به‌صورت مستقیم برای سئو و نمایش در h1
@@ -175,13 +193,35 @@ export default function Hero() {
       dir={isRTL ? 'rtl' : 'ltr'}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#f4f7fc] dark:bg-[#050c20] text-[#0c1836] dark:text-white transition-colors duration-500"
+      className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#f4f7fc] dark:bg-alpha-dark text-[#0c1836] dark:text-white transition-colors duration-500"
     >
-      {/* بوم طرح زنبوری که فقط در محدوده کرسر موس دیده می‌شود */}
+      {/* بوم شش‌ضلعی‌ها + تنفس نوری مرکزی + نور زیر موس */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
+      />
+
+      {/* سایه محیطی نرم اطراف لبه‌ها (هماهنگ با #0b1d45) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background: isDark
+            ? 'radial-gradient(ellipse 78% 72% at 50% 48%, transparent 34%, rgba(11, 29, 69, 0.85) 100%)'
+            : 'radial-gradient(ellipse 78% 72% at 50% 48%, transparent 38%, rgba(244, 247, 252, 0.82) 100%)',
+        }}
+      />
+
+      {/* هاله محوشدگی نرم دقیقاً پشت متن‌ها برای خوانایی ۱۰۰٪ */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2]"
+        style={{
+          background: isDark
+            ? 'radial-gradient(ellipse 52% 42% at 50% 48%, rgba(11, 29, 69, 0.82) 0%, rgba(11, 29, 69, 0.54) 48%, transparent 82%)'
+            : 'radial-gradient(ellipse 52% 42% at 50% 48%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.65) 48%, transparent 82%)',
+        }}
       />
 
       {/* گرادیان سرمه‌ای بالای صفحه (فقط لایت‌مود) برای خوانایی کامل هدر شیشه‌ای سفید */}
@@ -198,7 +238,6 @@ export default function Hero() {
 
       {/* محتوای مرکزی هیرو */}
       <div className="relative z-10 w-full max-w-5xl mx-auto flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8 md:px-12 pt-32 sm:pt-36 md:pt-40 pb-12">
-        {/* ردیف ۱: نام کامل برند (بزرگ‌ترین متن صفحه داخل h1 برای سئو) */}
         {/* ردیف ۱: خط گرادیانی + نام کامل برند داخل h1 */}
         <div className="flex items-center justify-center gap-3.5 sm:gap-5 mb-4">
           <span

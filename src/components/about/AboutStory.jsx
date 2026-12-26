@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom';
+import HexBackground from '../../components/HexBackground';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
 
@@ -32,7 +33,10 @@ export default function AboutStory() {
   };
 
   return (
-    <section className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-[#030712] transition-colors duration-500">
+    <section className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-alpha-darker border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500">
+      {/* پس‌زمینه شش‌ضلعی تعاملی */}
+      <HexBackground />
+
       <div className="container-custom relative z-10 max-w-4xl mx-auto">
         
         {/* هدر سکشن */}
@@ -67,7 +71,7 @@ export default function AboutStory() {
           </div>
 
           {/* شعار پایانی جداشده با استایل هدینگ و رنگ گرادیان پروژه */}
-          <div className="w-full mt-12 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 text-center">
+          <div className="w-full mt-12 pt-8 border-t border-slate-200/80 dark:border-white/10 text-center">
             <h3 className="text-lg sm:text-xl md:text-2xl font-black font-heading leading-snug bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent">
               {story.closing}
             </h3>
