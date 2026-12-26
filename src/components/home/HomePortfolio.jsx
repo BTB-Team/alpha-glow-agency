@@ -14,6 +14,7 @@ import {
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
+import HexBackground from '../HexBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -446,7 +447,7 @@ export default function HomePortfolio() {
       dir={isRTL ? 'rtl' : 'ltr'}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 select-none"
+      className="relative w-full bg-white dark:bg-alpha-dark border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 select-none"
     >
       {/* هاله نوری ملایم پس‌زمینه */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -456,10 +457,13 @@ export default function HomePortfolio() {
       {/* قاب قفل‌شونده (Pin Wrapper) */}
       <div
         ref={pinWrapRef}
-        className="relative z-10 w-full py-14 md:py-20 flex flex-col justify-center"
+        className="relative z-10 w-full py-14 md:py-20 flex flex-col justify-center overflow-hidden"
       >
+        {/* پس‌زمینه شش‌ضلعی تعاملی (پشت کارت‌ها) */}
+        <HexBackground />
+
         {/* هدر سکشن + کنترل‌های دستی و نوار پیشرفت */}
-        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 mb-6 md:mb-8">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 mb-6 md:mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div className="text-start">
               {tp.badge && (
@@ -545,14 +549,14 @@ export default function HomePortfolio() {
         </div>
 
         {/* صحنه اصلی ریل پیوسته */}
-        <div className="relative w-full max-w-[1480px] mx-auto overflow-hidden">
+        <div className="relative z-10 w-full max-w-[1480px] mx-auto overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-r from-white dark:from-[#050c20] to-transparent z-[60]"
+            className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-r from-white dark:from-alpha-dark to-transparent z-[60]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-l from-white dark:from-[#050c20] to-transparent z-[60]"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-l from-white dark:from-alpha-dark to-transparent z-[60]"
           />
 
           <div className="relative w-full h-[435px] sm:h-[478px] lg:h-[510px]">

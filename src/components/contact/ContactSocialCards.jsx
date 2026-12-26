@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 
 const socialMeta = {
@@ -39,7 +40,10 @@ export default function ContactSocialCards() {
   if (!profiles.length) return null;
 
   return (
-    <section className="relative w-full py-12 md:py-20 overflow-hidden bg-slate-50 dark:bg-[#030712] transition-colors duration-500">
+    <section className="relative w-full py-12 md:py-20 overflow-hidden bg-slate-50 dark:bg-alpha-dark transition-colors duration-500">
+      {/* پس‌زمینه شش‌ضلعی تعاملی */}
+      <HexBackground />
+
       {/* هاله‌های نوری ملایم پس‌زمینه (فقط در لایت‌مود) */}
       <div className="dark:hidden absolute top-1/3 left-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="dark:hidden absolute bottom-1/4 right-1/4 w-80 h-80 bg-sky-400/15 rounded-full blur-[120px] pointer-events-none" />
@@ -115,7 +119,7 @@ export default function ContactSocialCards() {
                       }}
                     >
                       <div
-                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center border border-white dark:border-[#030712] text-white shadow-inner"
+                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center border border-white dark:border-alpha-dark text-white shadow-inner"
                         style={{ backgroundImage: meta.avatarBg }}
                       >
                         <svg

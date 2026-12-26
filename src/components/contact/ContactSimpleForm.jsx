@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
+import HexBackground from '../HexBackground';
 
 const sanitize = (val) =>
   String(val || '')
@@ -104,12 +105,19 @@ export default function ContactSimpleForm() {
   return (
     <section
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-16 md:py-24 overflow-hidden bg-slate-100 dark:bg-[#030712] transition-colors duration-500"
+      className="relative w-full py-16 md:py-24 overflow-hidden bg-slate-100 dark:bg-alpha-darker border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500"
     >
-      {/* هاله نوری ملایم هم‌رنگ پالت اصلی پروژه */}
+      {/* پس‌زمینه شش‌ضلعی تعاملی */}
+      <HexBackground />
+
+      {/* هاله نوری ملایم و سبک با radial-gradient */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] rounded-full bg-[#213668]/8 dark:bg-[#213668]/25 blur-[140px]"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 42% at 50% 50%, rgba(33, 54, 104, 0.22) 0%, transparent 72%)',
+        }}
       />
 
       {/* CTA تمام‌عرض ثبت سفارش پروژه (عریض‌تر از فرم) */}
@@ -314,10 +322,11 @@ export default function ContactSimpleForm() {
               </div>
 
               <div className="alpha-form-footer sm:justify-end">
+                  <div className="alpha-form-footer sm:justify-end">
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="group alpha-form-submit-btn"
+                  className="group alpha-form-submit-btn !bg-white hover:!bg-sky-50 !text-[#0c1836] !border !border-[#0c1836]/20 dark:!border-white shadow-[0_10px_25px_-8px_rgba(12,24,54,0.22)] dark:shadow-[0_12px_28px_-8px_rgba(56,189,248,0.25)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <span>
                     {isSending
@@ -344,6 +353,7 @@ export default function ContactSimpleForm() {
                     <path d="M7 7h10v10" />
                   </svg>
                 </button>
+              </div>
               </div>
             </form>
           )}

@@ -50,7 +50,7 @@ export default function PortfolioPage() {
       <PortfolioHero onScrollToWorks={handleScrollToWorks} />
 
       {/* ۲. دراپ‌داون فیلتر + صفحه‌بندی + میز کلاژ تعاملی */}
-      <div ref={worksSectionRef} className="pt-8 md:pt-10 scroll-mt-24">
+      <div ref={worksSectionRef} className=" scroll-mt-24">
         <PortfolioCollageStage />
       </div>
 

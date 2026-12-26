@@ -78,7 +78,7 @@ export default function App() {
       {/* پرلودر در بالاترین سطح ریشه قرار می‌گیرد تا روی هدر و تمام صفحات بیفتد */}
       <Preloader />
       <AutoScrollTop />
-      <CustomCursor />
+      {/* <CustomCursor /> */}
       <Routes>
         <Route path="/" element={<Navigate to="/en" replace />} />
 

@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
-// import founderImg from '../../assets/images/about/founder.webp';
 import founderImg from '../../assets/images/about/founder.webp';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -33,10 +33,22 @@ export default function AboutFounder() {
       : founderImg);
 
   return (
-    <section className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-[#030712] transition-colors duration-500">
-      {/* هاله‌های نوری ملایم پس‌زمینه */}
-      <div className="absolute top-1/3 left-10 w-72 h-72 bg-blue-500/10 dark:bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-sky-400/10 dark:bg-sky-500/15 rounded-full blur-3xl pointer-events-none" />
+    <section
+      dir={isRTL ? 'rtl' : 'ltr'}
+      className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-alpha-darker border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500"
+    >
+      {/* پس‌زمینه شش‌ضلعی تعاملی */}
+      <HexBackground />
+
+      {/* هاله‌های نوری ملایم و سبک با radial-gradient */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 40% 40% at 15% 35%, rgba(37, 99, 235, 0.12) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 88% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 70%)',
+        }}
+      />
 
       <div className="container-custom relative z-10 max-w-6xl mx-auto">
         
@@ -65,13 +77,13 @@ export default function AboutFounder() {
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full max-w-sm sm:max-w-md group">
               <div className="alpha-glass-bar relative rounded-[32px] p-3 sm:p-4 overflow-hidden shadow-xl">
-                <div className="relative aspect-[4/5] w-full rounded-[24px] overflow-hidden bg-slate-100 dark:bg-slate-900">
+                <div className="relative aspect-[4/5] w-full rounded-[24px] overflow-hidden bg-slate-100 dark:bg-alpha-dark">
                   <img
                     src={resolvedImage}
                     alt={name}
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#030712]/70 via-[#030712]/20 to-transparent pointer-events-none" />
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071330]/75 via-[#071330]/20 to-transparent pointer-events-none" />
                 </div>
               </div>
             </div>

@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -304,12 +305,20 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
       id="service-details-section"
       ref={sectionRef}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 bg-slate-50 dark:bg-[#030712] transition-colors duration-500 scroll-mt-6"
+      className="relative w-full py-20 md:py-28 bg-slate-50 dark:bg-alpha-darker border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 scroll-mt-6"
     >
-      {/* ظرف جداگانه برای هاله نوری هم‌رنگ پالت پروژه بدون تداخل با pin تایم‌لاین */}
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-[#213668]/6 dark:bg-[#213668]/20 blur-[130px]" />
-      </div>
+      {/* پس‌زمینه شش‌ضلعی تعاملی (سازگار با pin تایم‌لاین) */}
+      <HexBackground />
+
+      {/* ظرف جداگانه برای هاله نوری سبک بدون تداخل با pin تایم‌لاین */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 58% 34% at 50% 10%, rgba(33, 54, 104, 0.2) 0%, transparent 72%)',
+        }}
+      />
 
       <div className="container-custom max-w-6xl mx-auto px-4 sm:px-6 relative z-10 space-y-14 md:space-y-20">
         {/* ====================================================================
@@ -420,7 +429,7 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
             ۲. ویترین تعاملی تصاویر خدمت
            ==================================================================== */}
         <div className="w-full space-y-4">
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[560px] rounded-[28px] overflow-hidden bg-slate-200 dark:bg-[#050c20] border border-[#0c1836]/12 dark:border-white/15 shadow-[0_24px_64px_-16px_rgba(12,24,54,0.18)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)]">
+          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[560px] rounded-[28px] overflow-hidden bg-slate-200 dark:bg-alpha-dark border border-[#0c1836]/12 dark:border-white/15 shadow-[0_24px_64px_-16px_rgba(12,24,54,0.18)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)]">
             <div ref={mainPhotoRef} className="w-full h-full">
               <EditorialImage
                 key={`${service.slug}-${activePhotoIdx}`}
@@ -499,7 +508,7 @@ export default function ServiceOverviewEditorial({ activeService, onSelectServic
           </div>
         </div>
 
-            {/* ====================================================================
+        {/* ====================================================================
             ۳. تایم‌لاین زنده اختصاصی خدمت (پنهان تا وسط صفحه -> نمایان شدن نقطه به نقطه با اسکرول)
            ==================================================================== */}
         {stepCount > 0 && (

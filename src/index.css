@@ -20,14 +20,16 @@
   font-display: swap;
 }
 
-/* ۲. دیزاین‌توکن‌ها در Tailwind v4 */
 @theme {
   --font-vazir: 'Vazirmatn Local', system-ui, sans-serif;
   --font-inter: 'Inter Local', system-ui, sans-serif;
 
   --color-alpha-blue: #213668;
+  --color-alpha-dark: #0b1d45;
+  --color-alpha-darker: #071330;
   --color-alpha-light: #f8fafc;
 }
+
 
 /* ۳. اصلاح اساسی استایل‌های پس‌زمینه (حذف fixed مخرب) */
 body {
@@ -43,11 +45,20 @@ body {
   color: #0f172a;
 }
 
-/* استایل دارک مد اصلاح‌شده */
 .dark body {
-  background: linear-gradient(180deg, #0f172a 0%, #001138 50%, #0f172a 100%);
-  background-repeat: no-repeat;
+  background: var(--color-alpha-dark);
   color: #f1f5f9;
+}
+/* لایت‌مود: پس‌زمینه سرمه‌ای برند، متن سفید */
+::selection {
+  background-color: #0c1836;
+  color: #ffffff;
+}
+
+/* دارک‌مود: پس‌زمینه سفید، متن سرمه‌ای برند */
+.dark ::selection {
+  background-color: #ffffff;
+  color: #0c1836;
 }
 
 /* ۴. مدیریت فونت بر اساس جهت صفحه */

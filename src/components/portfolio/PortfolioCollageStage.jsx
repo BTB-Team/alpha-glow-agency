@@ -19,6 +19,7 @@ import {
   ArrowUpRight,
   Check,
 } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -432,48 +433,48 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
 /* ============================================================================
    کامپوننت مستقل دراپ‌داون شیشه‌ای فیلتر + صفحه‌بندی کنار آن + میز کلاژ + مودال
    ============================================================================ */
-  export default function PortfolioCollageStage() {
-    const { lang } = useParams();
-    const [searchParams, setSearchParams] = useSearchParams();
-  
-    const currentLang = lang === 'fa' ? 'fa' : 'en';
-    const isRTL = currentLang === 'fa';
-    const t = currentLang === 'en' ? en : fa;
-    const tp = t.portfolioPage;
-  
-    const categoryParam = searchParams.get('category');
-    const activeCategory = CATEGORY_KEYS.includes(categoryParam) ? categoryParam : 'all';
-    const searchQueryParam = (searchParams.get('q') || '').trim();
-    const projectSlugParam = searchParams.get('project');
-  
-    const [selectedProject, setSelectedProject] = useState(null);
-    const [isFilterOpen, setIsFilterOpen] = useState(false);
-    const [activeMobileCardId, setActiveMobileCardId] = useState(null);
-  
-    const topAnchorRef = useRef(null);
-    const filterDropdownRef = useRef(null);
-    const stageRef = useRef(null);
-    const boardRef = useRef(null);
-    const quickPanXRef = useRef(null);
-    const quickPanYRef = useRef(null);
-    const canPanRef = useRef(false);
-    const isPointerInsideStageRef = useRef(false);
-  
-    const allProjects = db?.portfolio || [];
-    const categoryProjects =
-      activeCategory === 'all'
-        ? allProjects
-        : allProjects.filter((project) => project.category === activeCategory);
-  
-    const filteredProjects = searchQueryParam
-      ? filterPortfolioByQuery(categoryProjects, searchQueryParam)
-      : categoryProjects;
-  
-    const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
-    const parsedPage = parseInt(searchParams.get('page') || '1', 10);
-    const currentPage = Math.min(
-      Math.max(1, Number.isNaN(parsedPage) ? 1 : parsedPage),
-      totalPages
+export default function PortfolioCollageStage() {
+  const { lang } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const currentLang = lang === 'fa' ? 'fa' : 'en';
+  const isRTL = currentLang === 'fa';
+  const t = currentLang === 'en' ? en : fa;
+  const tp = t.portfolioPage;
+
+  const categoryParam = searchParams.get('category');
+  const activeCategory = CATEGORY_KEYS.includes(categoryParam) ? categoryParam : 'all';
+  const searchQueryParam = (searchParams.get('q') || '').trim();
+  const projectSlugParam = searchParams.get('project');
+
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [activeMobileCardId, setActiveMobileCardId] = useState(null);
+
+  const topAnchorRef = useRef(null);
+  const filterDropdownRef = useRef(null);
+  const stageRef = useRef(null);
+  const boardRef = useRef(null);
+  const quickPanXRef = useRef(null);
+  const quickPanYRef = useRef(null);
+  const canPanRef = useRef(false);
+  const isPointerInsideStageRef = useRef(false);
+
+  const allProjects = db?.portfolio || [];
+  const categoryProjects =
+    activeCategory === 'all'
+      ? allProjects
+      : allProjects.filter((project) => project.category === activeCategory);
+
+  const filteredProjects = searchQueryParam
+    ? filterPortfolioByQuery(categoryProjects, searchQueryParam)
+    : categoryProjects;
+
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
+  const parsedPage = parseInt(searchParams.get('page') || '1', 10);
+  const currentPage = Math.min(
+    Math.max(1, Number.isNaN(parsedPage) ? 1 : parsedPage),
+    totalPages
   );
 
   const paginatedProjects = filteredProjects.slice(
@@ -579,7 +580,7 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // دسکتاپ: پخش آزاد روی میز + پن موس فقط در فاز کاوش + خروج ناگهانی
+      // دسکتاپ: پخش آزاد روی میز + پن موس + خروج بلافاصله بدون مکث اضافی
       mm.add('(min-width: 1024px)', () => {
         gsap.set(boardRef.current, { x: 0, y: 0 });
         quickPanXRef.current = gsap.quickTo(boardRef.current, 'x', {
@@ -632,17 +633,17 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
           scrollTrigger: {
             trigger: stageRef.current,
             start: 'top top',
-            end: () => `+=${window.innerHeight * 3.1}`,
+            end: () => `+=${window.innerHeight * 1.4}`,
             pin: true,
             pinSpacing: true,
-            scrub: 0.75,
+            scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onLeave: resetBoardToCenter,
             onLeaveBack: resetBoardToCenter,
             onUpdate: (self) => {
               const allowPan =
-                self.isActive && self.progress >= 0.25 && self.progress <= 0.76;
+                self.isActive && self.progress >= 0.35 && self.progress <= 0.68;
               canPanRef.current = allowPan;
               if (!allowPan) {
                 if (quickPanXRef.current) quickPanXRef.current(0);
@@ -652,8 +653,7 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
           },
         });
 
-        tl.to({}, { duration: 0.28 }, 0);
-
+        // فاز ۱: باز شدن سریع و روان کارت‌ها روی میز
         slots.forEach((slot, i) => {
           tl.to(
             slot,
@@ -662,15 +662,17 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
               y: 0,
               rotation: 0,
               scale: 1,
-              duration: 0.82,
+              duration: 0.75,
               ease: 'power3.out',
             },
-            0.28 + i * 0.016
+            i * 0.015
           );
         });
 
-        tl.to({}, { duration: 1.6 }, 1.15);
+        // مکث بسیار جزئی پیش از خروج
+        tl.to({}, { duration: 0.05 }, 0.85);
 
+        // فاز ۲: خروج سریع کارت‌ها به یک سمت بلافاصله با ادامه اسکرول
         slots.forEach((slot, i) => {
           tl.to(
             slot,
@@ -679,10 +681,10 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
               y: (i % 2 === 0 ? -1 : 1) * 45,
               rotation: sweepDir * (14 + (i % 4) * 4),
               opacity: 0,
-              duration: 0.72,
+              duration: 0.65,
               ease: 'power3.in',
             },
-            2.75 + i * 0.012
+            0.9 + i * 0.012
           );
         });
       });
@@ -814,7 +816,14 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
   const isWideBoard = paginatedProjects.length >= 4;
 
   return (
-    <div ref={topAnchorRef} dir={isRTL ? 'rtl' : 'ltr'} className="w-full scroll-mt-24">
+    <div
+      ref={topAnchorRef}
+      dir={isRTL ? 'rtl' : 'ltr'}
+      className="relative w-full pt-8 md:pt-10 bg-slate-50 dark:bg-alpha-darker transition-colors duration-500 scroll-mt-24"
+    >
+      {/* پس‌زمینه شش‌ضلعی تعاملی (سازگار با pin میز کلاژ) */}
+      <HexBackground />
+
       {/* نوار ابزار واحد: دراپ‌داون شیشه‌ای فیلتر + کپسول صفحه‌بندی کنار آن */}
       <section className="relative z-40 container-custom mb-8 md:mb-10 px-4">
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -866,7 +875,7 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
                         className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-body transition-all duration-150 cursor-pointer border ${
                           isActive
                             ? 'bg-blue-900 text-white border-blue-950 dark:bg-sky-500/25 dark:text-white dark:border-cyan-300/60 font-bold'
-                            : 'bg-transparent text-white hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10 border-transparent font-medium'
+                            : 'bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10 border-transparent font-medium'
                         }`}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
@@ -875,7 +884,7 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
                             className={`shrink-0 ${
                               isActive
                                 ? 'text-sky-300 dark:text-sky-300'
-                                : 'text-sky-300 dark:text-sky-400/85'
+                                : 'text-blue-900/70 dark:text-sky-400/85'
                             }`}
                           />
                           <span className="truncate">{tp.categories[key]}</span>
@@ -925,8 +934,8 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
 
       {/* میز تعاملی کارت‌ها (دسکتاپ: کلاژ آزاد | موبایل: استک پیش‌رونده ۵۰ درصدی) */}
       {paginatedProjects.length === 0 ? (
-        <section className="container-custom max-w-6xl mx-auto px-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl py-20 px-6 text-center flex flex-col items-center">
+        <section className="relative z-10 container-custom max-w-6xl mx-auto px-4 pb-16">
+          <div className="bg-white dark:bg-alpha-dark border border-slate-200 dark:border-white/10 rounded-3xl py-20 px-6 text-center flex flex-col items-center">
             <Layers className="w-10 h-10 mb-4 text-slate-400 dark:text-slate-600" />
             <p className="font-body text-slate-600 dark:text-slate-400 text-sm sm:text-base mb-6">
               {tp.emptyState}
@@ -952,7 +961,7 @@ function CollagePagination({ currentPage, totalPages, isRTL, onPageChange }) {
           onMouseEnter={handleStageMouseEnter}
           onMouseMove={handleStageMouseMove}
           onMouseLeave={handleStageMouseLeave}
-          className="relative w-full lg:h-screen lg:min-h-[780px] flex items-center justify-center overflow-x-clip lg:overflow-hidden pt-2 pb-16 sm:py-12 lg:py-0"
+          className="relative z-10 w-full lg:h-screen lg:min-h-[780px] flex items-center justify-center overflow-x-clip lg:overflow-hidden pt-2 pb-16 sm:py-12 lg:py-0"
         >
           <div
             ref={boardRef}
