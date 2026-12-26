@@ -36,9 +36,9 @@ export default function Hero() {
     let tiles = [];
     const startTime = performance.now();
 
-    // ابعاد کوچک‌تر و ظریف‌تر شش‌ضلعی‌ها هماهنگ با HexBackground
-    const R = 26;
-    const GAP = 1.1;
+    // ابعاد شش‌ضلعی‌ها با درز مویی و ظریف (~1.3px)
+    const R = 44;
+    const GAP = 1.3;
     const tileRadius = R - GAP;
     const hexW = Math.sqrt(3) * R;
     const rowStep = 1.5 * R;
@@ -115,7 +115,7 @@ export default function Hero() {
       // ۳. نور تعاملی دنبال‌کننده کرسر
       if (mouseRef.current.active) {
         const { x, y } = mouseRef.current;
-        const mouseGrad = ctx.createRadialGradient(x, y, 0, x, y, 240);
+        const mouseGrad = ctx.createRadialGradient(x, y, 0, x, y, 270);
         if (dark) {
           mouseGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
           mouseGrad.addColorStop(0.4, 'rgba(148, 178, 235, 0.5)');
