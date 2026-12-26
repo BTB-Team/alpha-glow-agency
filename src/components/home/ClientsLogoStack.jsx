@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
+import HexBackground from '../HexBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 export const CLIENTS_STACK_LIMITS = {
@@ -174,88 +175,86 @@ export default function ClientsLogoStack() {
     if (!stageRef.current || featuredClients.length <= 1) return;
 
     const totalTransitions = featuredClients.length - 1;
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(stageRef);
 
-      const setupStack = (scrollPerCard) => {
-        // اعمال چیدمان نامنظم اولیه روی پشته کارت‌ها
-        cardRefs.current.forEach((card, idx) => {
-          if (!card) return;
-          const pose = MESSY_STACK_POSES[idx % MESSY_STACK_POSES.length];
-          gsap.set(card, {
-            x: pose.x,
-            y: pose.y,
-            yPercent: 0,
-            rotation: pose.rotation,
-            scale: 1 - Math.min(idx, 4) * 0.012,
-            opacity: 1,
-          });
+    const setupStack = (scrollPerCard) => {
+      // اعمال چیدمان نامنظم اولیه روی پشته کارت‌ها
+      cardRefs.current.forEach((card, idx) => {
+        if (!card) return;
+        const pose = MESSY_STACK_POSES[idx % MESSY_STACK_POSES.length];
+        gsap.set(card, {
+          x: pose.x,
+          y: pose.y,
+          yPercent: 0,
+          rotation: pose.rotation,
+          scale: 1 - Math.min(idx, 4) * 0.012,
+          opacity: 1,
         });
+      });
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: stageRef.current,
-            start: 'top top',
-            end: () => `+=${totalTransitions * scrollPerCard}`,
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.7,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const idx = Math.min(
-                featuredClients.length - 1,
-                Math.round(self.progress * totalTransitions)
-              );
-              setActiveIndex(idx);
-            },
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stageRef.current,
+          start: 'top top',
+          end: () => `+=${totalTransitions * scrollPerCard}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.7,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const idx = Math.min(
+              featuredClients.length - 1,
+              Math.round(self.progress * totalTransitions)
+            );
+            setActiveIndex(idx);
           },
-        });
+        },
+      });
 
-        // برداشتن دانه به دانه کارت‌ها از روی پشته
-        for (let i = 0; i < totalTransitions; i += 1) {
-          const currentCard = cardRefs.current[i];
-          const nextCard = cardRefs.current[i + 1];
+      // برداشتن دانه به دانه کارت‌ها از روی پشته
+      for (let i = 0; i < totalTransitions; i += 1) {
+        const currentCard = cardRefs.current[i];
+        const nextCard = cardRefs.current[i + 1];
 
-          if (currentCard) {
-            tl.to(
-              currentCard,
-              {
-                yPercent: -145,
-                rotation: i % 2 === 0 ? -6 : 6,
-                opacity: 0.15,
-                duration: 1,
-                ease: 'power2.inOut',
-              },
-              i
-            );
-          }
-
-          if (nextCard) {
-            tl.to(
-              nextCard,
-              {
-                x: 0,
-                y: 0,
-                rotation: 0,
-                scale: 1,
-                duration: 0.9,
-                ease: 'power2.out',
-              },
-              i + 0.1
-            );
-          }
+        if (currentCard) {
+          tl.to(
+            currentCard,
+            {
+              yPercent: -145,
+              rotation: i % 2 === 0 ? -6 : 6,
+              opacity: 0.15,
+              duration: 1,
+              ease: 'power2.inOut',
+            },
+            i
+          );
         }
-      };
 
-      mm.add('(min-width: 1024px)', () => setupStack(440));
-      mm.add('(max-width: 1023px)', () => setupStack(340));
-    }, stageRef);
+        if (nextCard) {
+          tl.to(
+            nextCard,
+            {
+              x: 0,
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              duration: 0.9,
+              ease: 'power2.out',
+            },
+            i + 0.1
+          );
+        }
+      }
+    };
 
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 120);
+    mm.add('(min-width: 1024px)', () => setupStack(440));
+    mm.add('(max-width: 1023px)', () => setupStack(340));
+
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 250);
     return () => {
       clearTimeout(timer);
-      ctx.revert();
+      mm.revert();
     };
   }, [featuredClients.length]);
 
@@ -264,13 +263,16 @@ export default function ClientsLogoStack() {
   return (
     <section
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full bg-slate-100 dark:bg-[#030712] border-t border-slate-200/80 dark:border-white/10 transition-colors duration-500 select-none"
+      className="relative w-full bg-slate-100 dark:bg-alpha-dark border-t border-slate-200/80 dark:border-white/10 transition-colors duration-500 select-none"
     >
       {/* بخش ۱: پشته نامنظم کارت‌های پولاروید برای برندهای منتخب (isFeatured) */}
       <div
         ref={stageRef}
         className="relative w-full h-[88vh] min-h-[580px] flex flex-col justify-between overflow-hidden"
       >
+        {/* پس‌زمینه شش‌ضلعی تعاملی (پشت کارت‌ها) */}
+        <HexBackground />
+
         {/* هدر مینیمال */}
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 flex items-center justify-between gap-4 relative z-20">
           <div>
@@ -295,26 +297,26 @@ export default function ClientsLogoStack() {
         </div>
 
         {/* پشته کارت‌ها */}
-        <div className="relative flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+        <div className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center">
           <div className="relative w-[290px] sm:w-[370px] md:w-[410px] h-[350px] sm:h-[420px] md:h-[450px]">
             {featuredClients.map((client, idx) => {
               const name = getLocalized(client.name);
               return (
                 <div
-                    key={client.id}
-                    ref={(el) => {
-                        cardRefs.current[idx] = el;
-                    }}
-                    style={{ zIndex: featuredClients.length - idx }}
-                    className="absolute inset-0 will-change-transform p-4 sm:p-5 !bg-white dark:!bg-[#0b1326] border border-slate-200 dark:border-white/12 shadow-[0_12px_24px_-6px_rgba(12,24,54,0.09),0_4px_10px_-2px_rgba(12,24,54,0.05)] dark:shadow-[0_22px_50px_-14px_rgba(0,0,0,0.65)] flex flex-col justify-between"
-                    >
-                    {/* قاب لوگو (کاملاً غیرشفاف در لایت‌مود) */}
-                    <div className="w-full flex-1  bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-center p-5 overflow-hidden">
-                        <LogoImg
-                        fileName={client.logo}
-                        name={name}
-                        className="max-w-[78%] max-h-[78%] object-contain rounded-xl"
-                        />
+                  key={client.id}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  style={{ zIndex: featuredClients.length - idx }}
+                  className="absolute inset-0 will-change-transform p-4 sm:p-5 !bg-white dark:!bg-[#0b1326] border border-slate-200 dark:border-white/12 shadow-[0_12px_24px_-6px_rgba(12,24,54,0.09),0_4px_10px_-2px_rgba(12,24,54,0.05)] dark:shadow-[0_22px_50px_-14px_rgba(0,0,0,0.65)] flex flex-col justify-between"
+                >
+                  {/* قاب لوگو (کاملاً غیرشفاف در لایت‌مود) */}
+                  <div className="w-full flex-1 bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-center p-5 overflow-hidden">
+                    <LogoImg
+                      fileName={client.logo}
+                      name={name}
+                      className="max-w-[78%] max-h-[78%] object-contain rounded-xl"
+                    />
                   </div>
 
                   {/* فوتر مینیمال با فونت کوچک و تمیز */}

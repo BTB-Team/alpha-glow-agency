@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useStore } from '../store/useStore';
+import HexBackground from './HexBackground';
 import db from '../../db.json';
 import fa from '../locales/fa.json';
 import en from '../locales/en.json';
@@ -117,26 +118,14 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative w-full overflow-hidden pt-24 pb-12 bg-slate-50 dark:bg-[#030712] transition-colors duration-500">
+    <footer className="relative w-full overflow-hidden pt-24 pb-12 bg-slate-50 dark:bg-alpha-dark transition-colors duration-500">
+      {/* پس‌زمینه شش‌ضلعی تعاملی (پشت کارت شیشه‌ای فوتر) */}
+      <HexBackground />
+
       {/* خط جداکننده نوری ظریف در مرز بالایی فوتر (قرینه هیرو) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-slate-300/70 dark:via-sky-400/20 to-transparent"
-      />
-
-      {/* پس‌زمینه نقطه‌ای برای لایت‌مود */}
-      <div
-        aria-hidden="true"
-        className="dark:hidden pointer-events-none absolute inset-0 opacity-85"
-        style={{
-          backgroundImage:
-            'radial-gradient(rgba(30, 58, 138, 0.28) 1.35px, transparent 1.35px)',
-          backgroundSize: '28px 28px',
-          maskImage:
-            'radial-gradient(ellipse 80% 75% at 50% 52%, #000 45%, transparent 100%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 80% 75% at 50% 52%, #000 45%, transparent 100%)',
-        }}
       />
 
       {/* گرادیان ملایم سرمه‌ای برند در پایین صفحه (لایت‌مود) برای برجسته کردن شیشه بدون افت خوانایی */}
@@ -149,29 +138,14 @@ export default function Footer() {
         }}
       />
 
-      {/* پس‌زمینه نقطه‌ای برای دارک‌مود */}
+      {/* هاله نوری ملایم در پایین فوتر (دارک‌مود — بدون blur سنگین) */}
       <div
         aria-hidden="true"
-        className="hidden dark:block pointer-events-none absolute inset-0 opacity-55"
+        className="hidden dark:block pointer-events-none absolute inset-0 z-0"
         style={{
-          backgroundImage:
-            'radial-gradient(rgba(56, 189, 248, 0.24) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-          maskImage:
-            'radial-gradient(ellipse 75% 70% at 50% 65%, #000 35%, transparent 100%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 75% 70% at 50% 65%, #000 35%, transparent 100%)',
+          background:
+            'radial-gradient(ellipse 60% 45% at 50% 100%, rgba(56, 189, 248, 0.14) 0%, rgba(29, 78, 216, 0.12) 40%, transparent 75%)',
         }}
-      />
-
-      {/* هاله‌های نوری پس‌زمینه (فقط در دارک‌مود — قرینه هیرو در پایین فوتر) */}
-      <div
-        aria-hidden="true"
-        className="hidden dark:block pointer-events-none absolute -bottom-28 left-1/2 -translate-x-1/2 w-[520px] sm:w-[760px] h-[300px] sm:h-[380px] rounded-full blur-[110px] bg-sky-500/18"
-      />
-      <div
-        aria-hidden="true"
-        className="hidden dark:block pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-[320px] sm:w-[460px] h-[180px] rounded-full blur-[95px] bg-blue-700/20"
       />
 
       <div className="container-custom relative z-10">

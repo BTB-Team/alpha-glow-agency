@@ -28,7 +28,7 @@ export default function Preloader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[999999] flex flex-col items-center justify-center bg-[#001138] transition-opacity duration-700 select-none ${
+      className={`fixed inset-0 z-[999999] flex flex-col items-center justify-center bg-alpha-dark transition-opacity duration-700 select-none ${
         fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >

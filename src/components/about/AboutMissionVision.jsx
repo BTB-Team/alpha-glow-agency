@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { Target, Eye } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
 import AboutStats from '../home/AboutStats';
@@ -33,12 +34,19 @@ export default function AboutMissionVision() {
   return (
     <section
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500"
+      className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-alpha-dark border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500"
     >
-      {/* هاله نوری ملایم هم‌رنگ پالت اصلی پروژه */}
+      {/* پس‌زمینه شش‌ضلعی تعاملی (پشت کارت‌ها) */}
+      <HexBackground />
+
+      {/* هاله نوری ملایم و سبک در پس‌زمینه */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[360px] rounded-full bg-[#213668]/6 dark:bg-[#213668]/25 blur-[140px]"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 42% at 50% 50%, rgba(33, 54, 104, 0.22) 0%, transparent 72%)',
+        }}
       />
 
       <div className="container-custom relative z-10 max-w-6xl mx-auto px-5 sm:px-6">
@@ -107,7 +115,7 @@ export default function AboutMissionVision() {
           })}
         </div>
 
-        <AboutStats />
+        <AboutStats embedded />
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { HelpCircle, ArrowLeft, ArrowRight } from 'lucide-react';
+import HexBackground from './HexBackground';
 import db from '../../db.json';
 import fa from '../locales/fa.json';
 import en from '../locales/en.json';
@@ -225,8 +226,11 @@ export default function FAQSection({ activeService = null, id }) {
     <section
       id={resolvedId}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 bg-white dark:bg-[#050c20] border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 scroll-mt-24"
+      className="relative w-full py-20 md:py-28 overflow-hidden bg-white dark:bg-alpha-darker border-t border-[#0c1836]/10 dark:border-white/10 transition-colors duration-500 scroll-mt-24"
     >
+      {/* پس‌زمینه شش‌ضلعی تعاملی (پشت محتوا) */}
+      <HexBackground />
+
       <div className="container-custom max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
         {/* هدر وسط‌چین تک‌ستونه */}
         <div className="flex flex-col items-center text-center mb-10 md:mb-14">
