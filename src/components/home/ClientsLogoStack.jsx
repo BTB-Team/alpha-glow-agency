@@ -53,7 +53,7 @@ function LogoImg({ fileName, name, className = '' }) {
 
   if (!src || failed) {
     return (
-      <span className="font-heading font-semibold text-xs text-[#0c1836]/75 dark:text-white/80 text-center px-2 select-none">
+      <span className="font-heading font-semibold text-xs text-white/85 dark:text-white/80 text-center px-2 select-none">
         {name}
       </span>
     );
@@ -111,7 +111,7 @@ function ClientsMarquee({ clients, currentLang }) {
         {[...row1, ...row1].map((c, idx) => (
           <div
             key={`r1-${c.id}-${idx}`}
-            className="w-28 h-20 sm:w-32 sm:h-24 rounded-xl bg-white dark:bg-[#0b1326] border border-slate-200/80 dark:border-white/10 flex items-center justify-center p-3 shrink-0 shadow-[0_4px_12px_-4px_rgba(12,24,54,0.06)] dark:shadow-none"
+            className="w-28 h-20 sm:w-32 sm:h-24 rounded-xl bg-[#0c1836] dark:bg-[#0b1326] border border-white/15 dark:border-white/10 flex items-center justify-center p-3 shrink-0 shadow-[0_6px_16px_-4px_rgba(12,24,54,0.22)] dark:shadow-none"
           >
             <LogoImg
               fileName={c.logo}
@@ -130,7 +130,7 @@ function ClientsMarquee({ clients, currentLang }) {
         {[...row2, ...row2].map((c, idx) => (
           <div
             key={`r2-${c.id}-${idx}`}
-            className="w-28 h-20 sm:w-32 sm:h-24 rounded-xl bg-white dark:bg-[#0b1326] border border-slate-200/80 dark:border-white/10 flex items-center justify-center p-3 shrink-0 shadow-[0_4px_12px_-4px_rgba(12,24,54,0.06)] dark:shadow-none"
+            className="w-28 h-20 sm:w-32 sm:h-24 rounded-xl bg-[#0c1836] dark:bg-[#0b1326] border border-white/15 dark:border-white/10 flex items-center justify-center p-3 shrink-0 shadow-[0_6px_16px_-4px_rgba(12,24,54,0.22)] dark:shadow-none"
           >
             <LogoImg
               fileName={c.logo}
@@ -153,7 +153,7 @@ export default function ClientsLogoStack() {
 
   const clients = Array.isArray(db?.clientLogos) ? db.clientLogos : [];
 
-// انتخاب لوگوهای ویژه توسط ادمین (حداکثر ۸ کارت) + فال‌بک به ۶ مورد اول
+  // انتخاب لوگوهای ویژه توسط ادمین (حداکثر ۸ کارت) + فال‌بک به ۶ مورد اول
   const featuredClients = useMemo(() => {
     const selected = clients.filter((c) => Boolean(c.isFeatured));
     if (selected.length) {
@@ -212,7 +212,7 @@ export default function ClientsLogoStack() {
         },
       });
 
-      // برداشتن دانه به دانه کارت‌ها از روی پشته
+      // برداشتن دانه به دانه کارت‌ها از روی پشته و محو کامل پیش از رسیدن به بالای صفحه
       for (let i = 0; i < totalTransitions; i += 1) {
         const currentCard = cardRefs.current[i];
         const nextCard = cardRefs.current[i + 1];
@@ -221,9 +221,9 @@ export default function ClientsLogoStack() {
           tl.to(
             currentCard,
             {
-              yPercent: -145,
+              yPercent: -190,
               rotation: i % 2 === 0 ? -6 : 6,
-              opacity: 0.15,
+              opacity: 0,
               duration: 1,
               ease: 'power2.inOut',
             },
@@ -308,10 +308,10 @@ export default function ClientsLogoStack() {
                     cardRefs.current[idx] = el;
                   }}
                   style={{ zIndex: featuredClients.length - idx }}
-                  className="absolute inset-0 will-change-transform p-4 sm:p-5 !bg-white dark:!bg-[#0b1326] border border-slate-200 dark:border-white/12 shadow-[0_12px_24px_-6px_rgba(12,24,54,0.09),0_4px_10px_-2px_rgba(12,24,54,0.05)] dark:shadow-[0_22px_50px_-14px_rgba(0,0,0,0.65)] flex flex-col justify-between"
+                  className="absolute inset-0 will-change-transform p-4 sm:p-5 !bg-[#0c1836] dark:!bg-[#0b1326] border border-white/15 dark:border-white/12 shadow-[0_18px_40px_-10px_rgba(12,24,54,0.35),0_6px_16px_-4px_rgba(12,24,54,0.2)] dark:shadow-[0_22px_50px_-14px_rgba(0,0,0,0.65)] flex flex-col justify-between"
                 >
-                  {/* قاب لوگو (کاملاً غیرشفاف در لایت‌مود) */}
-                  <div className="w-full flex-1 bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] flex items-center justify-center p-5 overflow-hidden">
+                  {/* قاب لوگو */}
+                  <div className="w-full flex-1 bg-white/[0.06] dark:bg-white/[0.03] border border-white/10 dark:border-white/[0.06] flex items-center justify-center p-5 overflow-hidden">
                     <LogoImg
                       fileName={client.logo}
                       name={name}
@@ -321,10 +321,10 @@ export default function ClientsLogoStack() {
 
                   {/* فوتر مینیمال با فونت کوچک و تمیز */}
                   <div className="pt-3.5 px-1 flex items-center justify-between gap-3">
-                    <span className="text-xs sm:text-[13px] font-semibold font-body text-[#0c1836]/90 dark:text-white/90 truncate">
+                    <span className="text-xs sm:text-[13px] font-semibold font-body text-white/95 dark:text-white/90 truncate">
                       {name}
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400 font-body shrink-0">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50 dark:text-slate-400 font-body shrink-0">
                       ALPHA GLOW
                     </span>
                   </div>

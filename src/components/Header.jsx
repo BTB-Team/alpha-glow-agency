@@ -534,15 +534,21 @@ export default function Header() {
       >
         <div
           dir={isRTL ? 'rtl' : 'ltr'}
-          className={`alpha-glass-bar flex items-center justify-between px-5 transition-all duration-300 ${
-            isScrolled
-              ? 'py-2.5 !bg-[#0c1836]/85 dark:!bg-[#071330]/85 backdrop-blur-xl !border-white/20 shadow-[0_14px_38px_rgba(2,6,23,0.45)]'
-              : theme === 'dark'
-                ? 'py-3'
-                : 'py-3 !bg-[#0c1836]/85 backdrop-blur-xl !border-white/20 shadow-[0_14px_38px_rgba(2,6,23,0.35)]'
+          className={`flex items-center justify-between px-5 transition-all duration-300 ${
+            theme === 'dark'
+              ? `alpha-glass-bar ${
+                  isScrolled
+                    ? 'py-2.5 !bg-[#071330]/85 backdrop-blur-xl !border-white/20 shadow-[0_14px_38px_rgba(2,6,23,0.45)]'
+                    : 'py-3'
+                }`
+              : `rounded-full bg-alpha-dark border border-white/10 ${
+                  isScrolled
+                    ? 'py-2.5 shadow-[0_14px_38px_rgba(12,24,54,0.38)]'
+                    : 'py-3 shadow-[0_12px_32px_rgba(12,24,54,0.28)]'
+                }`
           }`}
         >
-          {/* لوگو (کمی کوچک‌تر و متعادل‌تر) */}
+          {/* لوگو */}
           <Link
             to={`/${currentLang}`}
             className="flex items-center gap-3 group focus:outline-none"
@@ -550,7 +556,7 @@ export default function Header() {
             <img
               src={`${import.meta.env.BASE_URL}logo-white.webp`}
               alt="Alpha Glow Agency"
-              className="h-8 md:h-10 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-200 contrast-200"
+              className="h-10 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-200 contrast-200"
               onError={(e) => {
                 e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg`;
               }}
