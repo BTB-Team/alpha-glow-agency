@@ -49,6 +49,17 @@ body {
   background: var(--color-alpha-dark);
   color: #f1f5f9;
 }
+/* لایت‌مود: پس‌زمینه سرمه‌ای برند، متن سفید */
+::selection {
+  background-color: #0c1836;
+  color: #ffffff;
+}
+
+/* دارک‌مود: پس‌زمینه سفید، متن سرمه‌ای برند */
+.dark ::selection {
+  background-color: #ffffff;
+  color: #0c1836;
+}
 
 /* ۴. مدیریت فونت بر اساس جهت صفحه */
 html[dir="rtl"],

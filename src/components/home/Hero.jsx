@@ -36,9 +36,9 @@ export default function Hero() {
     let tiles = [];
     const startTime = performance.now();
 
-    // ابعاد شش‌ضلعی‌ها با درز مویی و ظریف (~1.3px)
-    const R = 44;
-    const GAP = 1.3;
+    // ابعاد کوچک‌تر و ظریف‌تر شش‌ضلعی‌ها هماهنگ با HexBackground
+    const R = 26;
+    const GAP = 1.1;
     const tileRadius = R - GAP;
     const hexW = Math.sqrt(3) * R;
     const rowStep = 1.5 * R;
@@ -115,7 +115,7 @@ export default function Hero() {
       // ۳. نور تعاملی دنبال‌کننده کرسر
       if (mouseRef.current.active) {
         const { x, y } = mouseRef.current;
-        const mouseGrad = ctx.createRadialGradient(x, y, 0, x, y, 270);
+        const mouseGrad = ctx.createRadialGradient(x, y, 0, x, y, 240);
         if (dark) {
           mouseGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
           mouseGrad.addColorStop(0.4, 'rgba(148, 178, 235, 0.5)');
@@ -221,16 +221,6 @@ export default function Hero() {
           background: isDark
             ? 'radial-gradient(ellipse 52% 42% at 50% 48%, rgba(11, 29, 69, 0.82) 0%, rgba(11, 29, 69, 0.54) 48%, transparent 82%)'
             : 'radial-gradient(ellipse 52% 42% at 50% 48%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.65) 48%, transparent 82%)',
-        }}
-      />
-
-      {/* گرادیان سرمه‌ای بالای صفحه (فقط لایت‌مود) برای خوانایی کامل هدر شیشه‌ای سفید */}
-      <div
-        aria-hidden="true"
-        className="dark:hidden pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-36 md:h-40 z-[3]"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(12, 24, 54, 0.92) 0%, rgba(22, 40, 84, 0.58) 46%, rgba(33, 54, 104, 0.16) 76%, rgba(33, 54, 104, 0) 100%)',
         }}
       />
 

@@ -10,6 +10,7 @@ import {
   ArrowRight,
   Compass,
 } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -169,8 +170,10 @@ export default function ServiceDeliverablesSpotlight({
     <section
       ref={sectionRef}
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="relative w-full py-20 md:py-28 overflow-hidden bg-[#0c1836] dark:bg-[#030712] border-t border-white/10 transition-colors duration-500"
+      className="relative w-full py-20 md:py-28 overflow-hidden bg-[#0c1836] dark:bg-alpha-dark border-t border-white/10 transition-colors duration-500"
     >
+      {/* پس‌زمینه شش‌ضلعی تعاملی (با خطوط روشن در هر دو تم) */}
+      <HexBackground alwaysDark />
 
       <div className="container-custom max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* هدر وسط‌چین سکشن */}
