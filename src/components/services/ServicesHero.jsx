@@ -342,18 +342,8 @@ export default function ServicesHero({ activeService, onSelectService }) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       aria-label={isRTL ? 'معرفی خدمات الفاگلو' : 'Alpha Glow Services Hero'}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] lg:min-h-[740px] lg:max-h-[980px] overflow-hidden flex items-center justify-center pt-28 pb-10 sm:pt-32 sm:pb-12 px-4 sm:px-8 lg:px-12 bg-slate-50 dark:bg-[#030712] transition-colors duration-500 select-none"
+      className="relative w-full min-h-[100svh] lg:h-[100svh] lg:min-h-[740px] lg:max-h-[980px] overflow-hidden flex items-center justify-center pt-28 pb-10 sm:pt-32 sm:pb-12 px-4 sm:px-8 lg:px-12 bg-slate-50 dark:bg-alpha-dark transition-colors duration-500 select-none"
     >
-      {/* گرادیان سرمه‌ای تیره زیر هدر (فقط لایت‌مود) هماهنگ با PortfolioHero و AboutHero */}
-      <div
-        aria-hidden="true"
-        className="dark:hidden pointer-events-none absolute inset-x-0 top-0 h-36 sm:h-40 md:h-44 z-[1]"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(15, 29, 64, 0.94) 0%, rgba(23, 37, 84, 0.84) 46%, rgba(33, 54, 104, 0.42) 70%, rgba(33, 54, 104, 0.1) 86%, rgba(33, 54, 104, 0) 100%)',
-        }}
-      />
-
       {/* هاله نوری مرکزی پس‌زمینه هم‌رنگ پالت پروژه */}
       <div
         aria-hidden="true"
@@ -480,19 +470,19 @@ export default function ServicesHero({ activeService, onSelectService }) {
       </div>
 
       {/* قاب اصلی شیشه مات هماهنگ با گلس پروژه */}
-        <div className="alpha-glass-control relative z-10 w-full max-w-[1120px] min-h-[500px] sm:min-h-[540px] lg:h-[68vh] lg:min-h-[520px] lg:max-h-[640px] !rounded-[24px] sm:!rounded-[30px] p-6 sm:p-10 lg:p-14 flex flex-col justify-between !bg-white/82 dark:!bg-[#050c20]/65 backdrop-blur-[32px] backdrop-saturate-150 !border !border-[#0c1836]/15 dark:!border-white/15 shadow-[0_30px_90px_-20px_rgba(12,24,54,0.16),inset_0_1px_1.5px_rgba(255,255,255,0.9)] dark:shadow-[0_35px_95px_-20px_rgba(0,0,0,0.75),inset_0_1px_1.5px_rgba(255,255,255,0.18)] overflow-hidden transition-colors duration-500">
-      {/* درخشش بسیار ملایم روی لبه بالایی شیشه */}
+      <div className="alpha-glass-control relative z-10 w-full max-w-[1120px] min-h-[500px] sm:min-h-[540px] lg:h-[68vh] lg:min-h-[520px] lg:max-h-[640px] !rounded-[24px] sm:!rounded-[30px] p-6 sm:p-10 lg:p-14 flex flex-col justify-between !bg-white/88 dark:!bg-[#132554]/42 backdrop-blur-[32px] backdrop-saturate-150 !border !border-[#0c1836]/15 dark:!border-white/22 shadow-[0_30px_90px_-20px_rgba(12,24,54,0.16),inset_0_1px_1.5px_rgba(255,255,255,0.95)] dark:shadow-[0_35px_95px_-20px_rgba(2,6,23,0.65),inset_0_1px_1.5px_rgba(255,255,255,0.28)] overflow-hidden transition-colors duration-500">
+        {/* درخشش بسیار ملایم روی لبه بالایی شیشه */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/90 dark:via-sky-300/40 to-transparent pointer-events-none"
+          className="absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/95 dark:via-sky-200/55 to-transparent pointer-events-none"
         />
 
         {/* ردیف بالای قاب: نشانگر برند + انتخابگر مینیمال ۴ خدمت */}
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-[#0c1836]/12 dark:border-white/12">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-[#0c1836]/12 dark:border-white/15">
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-[#0c1836] dark:bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.65)]" />
             <span
-              className={`font-body !text-[12px] sm:!text-[13px] font-bold uppercase text-[#0c1836] dark:text-white/85 ${
+              className={`font-body !text-[12px] sm:!text-[13px] font-bold uppercase text-[#0c1836] dark:text-white/90 ${
                 isRTL ? 'tracking-[0.12em]' : 'tracking-[0.26em]'
               }`}
             >
@@ -500,10 +490,10 @@ export default function ServicesHero({ activeService, onSelectService }) {
             </span>
           </div>
 
-            <nav
-              aria-label={isRTL ? 'انتخاب خدمت' : 'Select Service'}
-              className="flex flex-wrap items-center gap-x-1 gap-y-2 sm:gap-x-1.5 p-1.5 rounded-full bg-white/80 dark:bg-white/[0.06] border border-[#0c1836]/10 dark:border-white/10 backdrop-blur-md"
-            >
+          <nav
+            aria-label={isRTL ? 'انتخاب خدمت' : 'Select Service'}
+            className="flex flex-wrap items-center gap-x-1 gap-y-2 sm:gap-x-1.5 p-1.5 rounded-full bg-white/85 dark:bg-white/[0.1] border border-[#0c1836]/10 dark:border-white/15 backdrop-blur-md"
+          >
             {services.map((srv, idx) => {
               const isActive = srv.slug === current.slug;
               return (
@@ -514,7 +504,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
                     className={`relative px-3 py-1.5 rounded-full font-body !text-[12px] sm:!text-[13px] transition-all duration-300 cursor-pointer ${
                       isActive
                         ? 'font-bold text-white bg-[#0c1836] dark:bg-white dark:text-[#0c1836] shadow-sm'
-                        : 'font-semibold text-[#0c1836]/75 hover:text-[#0c1836] hover:bg-[#0c1836]/[0.06] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/10'
+                        : 'font-semibold text-[#0c1836]/75 hover:text-[#0c1836] hover:bg-[#0c1836]/[0.06] dark:text-white/80 dark:hover:text-white dark:hover:bg-white/15'
                     }`}
                   >
                     {getLocalized(srv.title)}
@@ -523,7 +513,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
                   {idx < services.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="hidden sm:inline-block mx-1 w-[1px] h-3.5 bg-[#0c1836]/20 dark:bg-white/20"
+                      className="hidden sm:inline-block mx-1 w-[1px] h-3.5 bg-[#0c1836]/20 dark:bg-white/25"
                     />
                   )}
                 </div>
@@ -556,7 +546,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
               {title}
             </h1>
 
-            <p className="glass-hero-copy font-body !text-[15px] sm:!text-[16px] !leading-relaxed text-slate-700 dark:text-slate-300 mb-7 max-w-md">
+            <p className="glass-hero-copy font-body !text-[15px] sm:!text-[16px] !leading-relaxed text-slate-700 dark:text-slate-200 mb-7 max-w-md">
               {shortDesc}
             </p>
 
@@ -582,7 +572,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
                   th.exploreDetails ||
                   (isRTL ? 'مشاهده جزئیات' : 'Explore Details')
                 }
-                className="alpha-glass-control inline-flex items-center gap-1.5 px-5 py-3 rounded-full !bg-white/90 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/25 hover:!border-[#0c1836] dark:!bg-white/[0.06] dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/20 dark:hover:!border-white font-body font-semibold !text-[13px] transition-all duration-300 cursor-pointer"
+                className="alpha-glass-control inline-flex items-center gap-1.5 px-5 py-3 rounded-full !bg-white/90 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/25 hover:!border-[#0c1836] dark:!bg-white/[0.1] dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/25 dark:hover:!border-white font-body font-semibold !text-[13px] transition-all duration-300 cursor-pointer"
               >
                 <span>
                   {th.exploreDetails || (isRTL ? 'جزئیات' : 'Details')}
@@ -599,7 +589,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
                 type="button"
                 onClick={() => handleStep(-1)}
                 aria-label={isRTL ? 'خدمت قبلی' : 'Previous service'}
-                className="alpha-glass-control w-10 h-10 rounded-full bg-white/80 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.06] dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/15 dark:hover:!border-white flex items-center justify-center transition-all duration-300 cursor-pointer active:scale-95"
+                className="alpha-glass-control w-10 h-10 rounded-full bg-white/80 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.1] dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/20 dark:hover:!border-white flex items-center justify-center transition-all duration-300 cursor-pointer active:scale-95"
               >
                 <PrevIcon size={17} />
               </button>
@@ -607,7 +597,7 @@ export default function ServicesHero({ activeService, onSelectService }) {
                 type="button"
                 onClick={() => handleStep(1)}
                 aria-label={isRTL ? 'خدمت بعدی' : 'Next service'}
-                className="alpha-glass-control w-10 h-10 rounded-full bg-white/80 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.06] dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/15 dark:hover:!border-white flex items-center justify-center transition-all duration-300 cursor-pointer active:scale-95"
+                className="alpha-glass-control w-10 h-10 rounded-full bg-white/80 hover:!bg-[#0c1836] text-[#0c1836] hover:text-white !border !border-[#0c1836]/20 hover:!border-[#0c1836] dark:bg-white/[0.1] dark:hover:!bg-white dark:text-white dark:hover:text-[#0c1836] dark:!border-white/20 dark:hover:!border-white flex items-center justify-center transition-all duration-300 cursor-pointer active:scale-95"
               >
                 <NextIcon size={17} />
               </button>
@@ -617,8 +607,8 @@ export default function ServicesHero({ activeService, onSelectService }) {
               <span className="font-body !text-[13px] font-bold tracking-[0.2em] text-[#0c1836] dark:text-sky-300">
                 {String(activeIndex + 1).padStart(2, '0')}
               </span>
-              <span className="w-8 h-[1px] bg-[#0c1836]/25 dark:bg-white/25" />
-              <span className="font-body !text-[12px] font-medium tracking-[0.18em] text-[#0c1836]/55 dark:text-white/45">
+              <span className="w-8 h-[1px] bg-[#0c1836]/25 dark:bg-white/30" />
+              <span className="font-body !text-[12px] font-medium tracking-[0.18em] text-[#0c1836]/55 dark:text-white/55">
                 {String(services.length).padStart(2, '0')}
               </span>
             </div>

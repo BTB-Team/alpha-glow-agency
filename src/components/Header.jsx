@@ -537,7 +537,9 @@ export default function Header() {
           className={`alpha-glass-bar flex items-center justify-between px-5 transition-all duration-300 ${
             isScrolled
               ? 'py-2.5 !bg-[#0c1836]/85 dark:!bg-[#071330]/85 backdrop-blur-xl !border-white/20 shadow-[0_14px_38px_rgba(2,6,23,0.45)]'
-              : 'py-3'
+              : theme === 'dark'
+                ? 'py-3'
+                : 'py-3 !bg-[#0c1836]/85 backdrop-blur-xl !border-white/20 shadow-[0_14px_38px_rgba(2,6,23,0.35)]'
           }`}
         >
           {/* لوگو (کمی کوچک‌تر و متعادل‌تر) */}

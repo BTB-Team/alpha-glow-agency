@@ -2,7 +2,8 @@ import { useEffect, useId, useRef } from 'react';
 
 export default function HexBackground({
   className = '',
-  radius = 270,
+  radius = 145,
+  alwaysDark = false,
 }) {
   const layerRef = useRef(null);
   const patternId = useId();
@@ -53,32 +54,40 @@ export default function HexBackground({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 ${className}`}
       style={{
-        WebkitMaskImage: `radial-gradient(${radius}px circle at var(--hx, -999px) var(--hy, -999px), black 0%, rgba(0,0,0,0.5) 42%, transparent 100%)`,
-        maskImage: `radial-gradient(${radius}px circle at var(--hx, -999px) var(--hy, -999px), black 0%, rgba(0,0,0,0.5) 42%, transparent 100%)`,
+        WebkitMaskImage: `radial-gradient(${radius}px circle at var(--hx, -999px) var(--hy, -999px), black 0%, rgba(0,0,0,0.45) 40%, transparent 100%)`,
+        maskImage: `radial-gradient(${radius}px circle at var(--hx, -999px) var(--hy, -999px), black 0%, rgba(0,0,0,0.45) 40%, transparent 100%)`,
       }}
     >
-      {/* هاله نوری ملایم زیر کرسر (هماهنگ با نور هیرو) */}
+      {/* هاله نوری ملایم زیر کرسر */}
       <div
-        className="absolute inset-0 bg-[#1e3a8a]/[0.06] dark:bg-sky-300/[0.08]"
+        className={`absolute inset-0 ${
+          alwaysDark
+            ? 'bg-sky-300/[0.08]'
+            : 'bg-[#1e3a8a]/[0.06] dark:bg-sky-300/[0.08]'
+        }`}
       />
 
-      {/* شبکه شش‌ضلعی با اندازه متعادل (R = 32) و درخشش مشابه درزهای هیرو */}
+      {/* شبکه شش‌ضلعی فیکس هم‌اندازه هیرو (R = 26) */}
       <svg
-        className="w-full h-full text-[#0c1836]/[0.32] dark:text-white/[0.55]"
+        className={`w-full h-full ${
+          alwaysDark
+            ? 'text-white/[0.55]'
+            : 'text-[#0c1836]/[0.32] dark:text-white/[0.55]'
+        }`}
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <pattern
             id={patternId}
-            width="55.426"
-            height="96"
+            width="45.033"
+            height="78"
             patternUnits="userSpaceOnUse"
           >
             <path
-              d="M27.713 0 L55.426 16 L55.426 48 L27.713 64 L0 48 L0 16 Z M27.713 64 L27.713 96"
+              d="M22.517 0 L45.033 13 L45.033 39 L22.517 52 L0 39 L0 13 Z M22.517 52 L22.517 78"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.25"
+              strokeWidth="1.1"
             />
           </pattern>
         </defs>

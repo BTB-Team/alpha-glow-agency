@@ -46,16 +46,6 @@ export default function AboutHero() {
       {/* پس‌زمینه شش‌ضلعی تعاملی */}
       <HexBackground />
 
-      {/* گرادیان سرمه‌ای تیره برند زیر هدر (فقط لایت‌مود) برای خوانایی کامل لوگو و آیکون‌های سفید */}
-      <div
-        aria-hidden="true"
-        className="dark:hidden pointer-events-none absolute inset-x-0 top-0 h-36 sm:h-40 md:h-44 z-[1]"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(15, 29, 64, 0.94) 0%, rgba(23, 37, 84, 0.84) 46%, rgba(33, 54, 104, 0.42) 70%, rgba(33, 54, 104, 0.1) 86%, rgba(33, 54, 104, 0) 100%)',
-        }}
-      />
-
       {/* هاله نوری ملایم در بالای هیرو (فقط در دارک‌مود — بدون blur سنگین) */}
       <div
         aria-hidden="true"

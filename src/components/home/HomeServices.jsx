@@ -121,7 +121,7 @@ export default function HomeServices() {
       className="relative w-full py-20 sm:py-24 lg:py-28 overflow-hidden bg-[#0f204b] dark:bg-alpha-darker text-white transition-colors duration-500"
     >
       {/* پس‌زمینه شش‌ضلعی تعاملی (پشت کارت‌ها) */}
-      <HexBackground />
+      <HexBackground alwaysDark/>
 
       {/* هاله نوری ملایم و صرفاً سرمه‌ای در پس‌زمینه */}
       <div

@@ -6,7 +6,6 @@ import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
 
-
 const iconMap = {
   Briefcase,
   Layers,
@@ -76,7 +75,8 @@ function AnimatedCounter({ value, shouldStart, duration = 1600 }) {
   );
 }
 
-export default function AboutStats({ embedded = false }) {  const { lang } = useParams();
+export default function AboutStats({ embedded = false }) {
+  const { lang } = useParams();
   const currentLang = lang === 'fa' ? 'fa' : 'en';
   const isRTL = currentLang === 'fa';
   const t = currentLang === 'en' ? en : fa;
@@ -115,16 +115,16 @@ export default function AboutStats({ embedded = false }) {  const { lang } = use
         return (
           <div
             key={stat.id}
-            className="alpha-glass-control group relative overflow-hidden h-full rounded-2xl px-4 py-4 sm:px-5 sm:py-5 bg-white/80 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-[#162d5e]/70 !border !border-[#0c1836]/15 hover:!border-[#0c1836]/45 dark:!border-white/15 dark:hover:!border-[#3b5998]/70 shadow-[0_8px_24px_rgba(12,24,54,0.06)] hover:shadow-[0_14px_32px_rgba(12,24,54,0.16)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.3)] dark:hover:shadow-[0_14px_34px_rgba(12,24,54,0.65)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-start justify-between gap-2.5 sm:gap-4"
+            className="alpha-glass-control group relative overflow-hidden h-full rounded-2xl px-4 py-4 sm:px-5 sm:py-5 bg-white/80 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-sky-400/[0.08] !border !border-[#0c1836]/15 hover:!border-[#0c1836]/45 dark:!border-white/15 dark:hover:!border-sky-400/45 shadow-[0_8px_24px_rgba(12,24,54,0.06)] hover:shadow-[0_14px_32px_rgba(12,24,54,0.16)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.3)] dark:hover:shadow-[0_0_24px_rgba(56,189,248,0.18),0_14px_34px_rgba(2,6,23,0.55)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-start justify-between gap-2.5 sm:gap-4"
           >
-            {/* لایت سرمه‌ای زیر کارت هنگام هاور */}
+            {/* لایت زیر کارت هنگام هاور (سرمه‌ای در لایت‌مود، آبی ظریف در دارک‌مود) */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0c1836] dark:via-[#4a6eb5] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#0c1836] dark:via-sky-400/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 w-3/4 h-12 rounded-full bg-[#0c1836]/20 dark:bg-[#2a4a8c]/55 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              className="pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 w-3/4 h-12 rounded-full bg-[#0c1836]/20 dark:bg-sky-400/25 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
 
             {/* عدد بالارونده و عنوان */}
@@ -145,7 +145,7 @@ export default function AboutStats({ embedded = false }) {  const { lang } = use
             </div>
 
             {/* آیکن شیشه‌ای */}
-            <div className="relative z-10 self-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl alpha-glass-control bg-[#0c1836]/[0.05] dark:bg-white/[0.08] !border !border-[#0c1836]/12 dark:!border-white/15 flex items-center justify-center text-[#0c1836] dark:text-sky-300 shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <div className="relative z-10 self-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl alpha-glass-control bg-[#0c1836]/[0.05] dark:bg-white/[0.08] !border !border-[#0c1836]/12 dark:!border-white/15 dark:group-hover:!border-sky-400/40 flex items-center justify-center text-[#0c1836] dark:text-sky-300 shrink-0 transition-all duration-300 group-hover:scale-105">
               <StatIcon className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.8} />
             </div>
           </div>

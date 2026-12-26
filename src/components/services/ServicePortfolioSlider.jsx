@@ -10,6 +10,7 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
+import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -92,8 +93,8 @@ function PortfolioThumbImage({ fileName, category, variantIdx = 0, alt, classNam
 }
 
 /* کارت یکپارچه روی ریل پیوسته:
-   - لایه بیرونی فقط موقعیت‌دهی absolute و انیمیشن ریل را مدیریت می‌کند
-   - لایه داخلی کلاس alpha-glass-bar و نور دنبال‌کننده موس را دارد */
+- لایه بیرونی فقط موقعیت‌دهی absolute و انیمیشن ریل را مدیریت می‌کند
+- لایه داخلی کلاس alpha-glass-bar و نور دنبال‌کننده موس را دارد */
 function ContinuousDeckCard({
   slot,
   slotIndex,
@@ -592,12 +593,20 @@ export default function ServicePortfolioSlider({ activeService }) {
       dir={isRTL ? 'rtl' : 'ltr'}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full bg-slate-100 dark:bg-[#030712] border-t border-slate-200/80 dark:border-white/10 transition-colors duration-500 select-none"
+      className="relative w-full bg-slate-100 dark:bg-alpha-darker border-t border-slate-200/80 dark:border-white/10 transition-colors duration-500 select-none"
     >
-      {/* ظرف جداگانه هاله نوری تا با pin تداخل ایجاد نشود */}
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[420px] rounded-full bg-blue-500/10 dark:bg-sky-500/12 blur-[140px]" />
-      </div>
+      {/* پس‌زمینه شش‌ضلعی تعاملی (سازگار با pin اسلایدر) */}
+      <HexBackground />
+
+      {/* ظرف جداگانه هاله نوری سبک تا با pin تداخل ایجاد نشود */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 52% 42% at 50% 50%, rgba(56, 189, 248, 0.1) 0%, transparent 72%)',
+        }}
+      />
 
       {/* پاپ‌آپ یادآور شیشه‌ای */}
       <div
@@ -605,9 +614,7 @@ export default function ServicePortfolioSlider({ activeService }) {
         className={`pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
           showToast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         }`}
-      >      
-      
-      </div>
+      />
 
       {/* قاب قفل‌شونده (Pin Wrapper): ارتفاع متعادل تا کل هدر، کارت‌ها و دکمه پایانی هم‌زمان در کادر بمانند */}
       <div
@@ -692,11 +699,11 @@ export default function ServicePortfolioSlider({ activeService }) {
         <div className="relative w-full max-w-[1480px] mx-auto overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-r from-slate-100 dark:from-[#030712] to-transparent z-[60]"
+            className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-r from-slate-100 dark:from-alpha-darker to-transparent z-[60]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-l from-slate-100 dark:from-[#030712] to-transparent z-[60]"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 lg:w-32 bg-gradient-to-l from-slate-100 dark:from-alpha-darker to-transparent z-[60]"
           />
 
           <div className="relative w-full h-[435px] sm:h-[478px] lg:h-[510px]">
