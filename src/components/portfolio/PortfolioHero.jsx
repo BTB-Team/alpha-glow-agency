@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import gsap from 'gsap';
-import HexBackground from '../HexBackground';
 import db from '../../../db.json';
 import fa from '../../locales/fa.json';
 import en from '../../locales/en.json';
@@ -95,17 +94,44 @@ export default function PortfolioHero() {
       dir={isRTL ? 'rtl' : 'ltr'}
       className="relative w-full overflow-hidden bg-slate-50 dark:bg-alpha-dark pt-36 sm:pt-40 md:pt-44 pb-10 sm:pb-14 md:pb-16 transition-colors duration-500"
     >
-      {/* پس‌زمینه شش‌ضلعی تعاملی */}
-      <HexBackground />
-
-      {/* هاله نوری ملایم در بالای هیرو (فقط در دارک‌مود — بدون blur سنگین) */}
+      {/* پس‌زمینه نقطه‌ای برای لایت‌مود */}
       <div
         aria-hidden="true"
-        className="hidden dark:block pointer-events-none absolute inset-0 z-0"
+        className="dark:hidden pointer-events-none absolute inset-0 opacity-85"
         style={{
-          background:
-            'radial-gradient(ellipse 60% 45% at 50% 0%, rgba(56, 189, 248, 0.14) 0%, rgba(29, 78, 216, 0.12) 40%, transparent 75%)',
+          backgroundImage:
+            'radial-gradient(rgba(30, 58, 138, 0.28) 1.35px, transparent 1.35px)',
+          backgroundSize: '28px 28px',
+          maskImage:
+            'radial-gradient(ellipse 80% 75% at 50% 48%, #000 45%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 80% 75% at 50% 48%, #000 45%, transparent 100%)',
         }}
+      />
+
+      {/* پس‌زمینه نقطه‌ای برای دارک‌مود (بدون تغییر) */}
+      <div
+        aria-hidden="true"
+        className="hidden dark:block pointer-events-none absolute inset-0 opacity-55"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(56, 189, 248, 0.24) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+          maskImage:
+            'radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 100%)',
+        }}
+      />
+
+      {/* هاله‌های نوری پس‌زمینه (فقط در دارک‌مود) */}
+      <div
+        aria-hidden="true"
+        className="hidden dark:block pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] sm:w-[760px] h-[300px] sm:h-[380px] rounded-full blur-[110px] bg-sky-500/18"
+      />
+      <div
+        aria-hidden="true"
+        className="hidden dark:block pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[320px] sm:w-[460px] h-[180px] rounded-full blur-[95px] bg-blue-700/20"
       />
 
       {/* محتوای دو‌ستونه هیرو */}
